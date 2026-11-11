@@ -2,12 +2,17 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../features/profile/domain/profile.dart';
+
 import '../core/widgets/placeholder_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/profile/data/profile_repository.dart';
+import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
 import '../features/settings/ui/settings/settings_view.dart';
 import '../l10n/app_localizations.dart';
 import 'customer_shell.dart';
+import 'splash/splash_view.dart';
 
 part 'router.g.dart';
 
@@ -15,6 +20,7 @@ part 'router.g.dart';
 abstract final class Routes {
   static const splash = '/';
   static const login = '/login';
+  static const onboardingProfile = '/onboarding/profile';
   static const home = '/home';
   static const bookings = '/bookings';
   static const chats = '/chats';
@@ -23,28 +29,27 @@ abstract final class Routes {
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
-  // 登入狀態改變時讓路由重新判斷 redirect（不重建整個 router，保留導航狀態）
+  // 登入狀態或個人資料改變時讓路由重新判斷 redirect（不重建 router，保留導航狀態）
   final refresh = ValueNotifier(0);
   ref.listen(authUserProvider, (_, _) => refresh.value++);
+  ref.listen(myProfileProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: refresh,
-    redirect: (context, state) {
-      final loggedIn = ref.read(authRepositoryProvider).currentUser != null;
-      final location = state.matchedLocation;
-      // S01：依登入狀態導向
-      if (location == Routes.splash) {
-        return loggedIn ? Routes.home : Routes.login;
-      }
-      if (!loggedIn) return location == Routes.login ? null : Routes.login;
-      if (location == Routes.login) return Routes.home;
-      return null;
-    },
+    redirect: (context, state) => _redirect(
+      location: state.matchedLocation,
+      loggedIn: ref.read(authRepositoryProvider).currentUser != null,
+      profile: ref.read(myProfileProvider),
+    ),
     routes: [
-      GoRoute(path: Routes.splash, redirect: (_, _) => null),
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashView()),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginView()),
+      GoRoute(
+        path: Routes.onboardingProfile,
+        builder: (_, _) => const OnboardingProfileView(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
             CustomerShell(navigationShell: shell),
@@ -64,6 +69,30 @@ GoRouter router(Ref ref) {
       ),
     ],
   );
+}
+
+/// 導向規則：
+/// - 未登入 → /login
+/// - 已登入、個人資料讀取中或失敗 → /（S01 顯示讀取中／重試）
+/// - 已登入、名稱為空 → /onboarding/profile（S03）
+/// - 已登入、資料完整，但在 / 、/login、/onboarding → /home
+String? _redirect({
+  required String location,
+  required bool loggedIn,
+  required AsyncValue<Profile?> profile,
+}) {
+  if (!loggedIn) return location == Routes.login ? null : Routes.login;
+
+  final current = profile.value;
+  if (current == null) return location == Routes.splash ? null : Routes.splash;
+
+  if (current.needsOnboarding) {
+    return location == Routes.onboardingProfile
+        ? null
+        : Routes.onboardingProfile;
+  }
+  const entryRoutes = {Routes.splash, Routes.login, Routes.onboardingProfile};
+  return entryRoutes.contains(location) ? Routes.home : null;
 }
 
 StatefulShellBranch _placeholderBranch(
