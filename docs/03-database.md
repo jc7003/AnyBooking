@@ -277,7 +277,7 @@ create index on notifications (user_id, created_at desc);
 | bookings | 客人本人或該店擁有者 | — **（僅 RPC）** | — **（僅 RPC）** | — |
 | booking_events | 同 bookings | — | — | — |
 | conversations | 客人本人或該店擁有者 | — **（由 trigger 建立）** | — **（已讀用 RPC）** | — |
-| messages | 對話參與者 | 對話參與者，`kind='text'`、`sender_id = auth.uid()`，且未被封鎖 | — | — |
+| messages | 對話參與者 | — **（僅 RPC `send_message`，見 [08 §1.2](08-chat-and-time-off.md)）** | — | — |
 | shop_blocks | 擁有者 | 擁有者 | — | 擁有者 |
 | reports | — | 自己 | — | — |
 | devices | 自己 | 自己 | 自己 | 自己 |
