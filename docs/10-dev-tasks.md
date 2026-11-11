@@ -36,7 +36,7 @@
 | [x] 2.5 | Migration：bookings、booking_events（含 exclusion constraint） | pgTAP：重疊的有效預約會失敗，已取消的不會 |
 | [x] 2.6 | Migration：conversations、messages、shop_blocks、reports | — |
 | [x] 2.7 | Migration：devices、notifications | — |
-| 2.8 | Migration：跨表的 RLS policy（例如有預約／對話關係才能看到對方）+ `public_profiles` view + 全部表的 RLS 總檢查 | **pgTAP：每張表至少一個「看不到別人資料」的測試** |
+| [x] 2.8 | Migration：跨表的 RLS policy（例如有預約／對話關係才能看到對方）+ `public_profiles` view + 全部表的 RLS 總檢查 | **pgTAP：每張表至少一個「看不到別人資料」的測試** |
 | 2.9 | `seed.sql`：2 家店、3 位客人、服務、營業時間 | 本機重設後有資料可以測試 |
 | 2.10 | App：Email 登入／登出 | 真機可以登入 |
 | 2.11 | App：Google 登入、Apple 登入 | 兩種都可以在真機登入 |
