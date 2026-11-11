@@ -7,12 +7,12 @@
 
 - [ ] 申請 Apple Developer Program
 - [ ] 申請 Google Play Console 開發者帳號
-- [ ] 建立 Firebase 專案 `barber-booking-dev`、`barber-booking-prod`（只啟用 Cloud Messaging）
-- [ ] 建立 Supabase 專案 `barber-booking-dev`（區域 Tokyo）
+- [ ] 建立 Firebase 專案 `anybooking-dev`、`anybooking-prod`（只啟用 Cloud Messaging）
+- [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
 - [ ] 購買網域
-- [ ] 決定 App 名稱與 Bundle ID
+- [ ] 決定 Bundle ID（例：`com.jc7003.anybooking`）
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI
-- [ ] 決定 App 名稱與網域（[11 待決事項](11-open-questions.md) Q11）
+- [ ] 決定網域（[11 待決事項](11-open-questions.md) Q13）
 
 ## M1 專案骨架
 

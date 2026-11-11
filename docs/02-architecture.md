@@ -99,11 +99,11 @@ RPC 改變預約狀態
 | 環境 | Supabase 專案 | Firebase 專案 | App 進入點 |
 |---|---|---|---|
 | local | Supabase CLI（Docker） | dev | `main_dev.dart` |
-| dev | `barber-booking-dev`（Tokyo） | dev | `main_dev.dart` |
-| prod | `barber-booking-prod`（Tokyo，Pro 方案） | prod | `main_prod.dart` |
+| dev | `anybooking-dev`（Tokyo） | dev | `main_dev.dart` |
+| prod | `anybooking-prod`（Tokyo，Pro 方案） | prod | `main_prod.dart` |
 
 - Supabase URL / anon key 以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
-- iOS / Android 以 flavor 區分 bundle id：`com.<you>.barberbooking.dev`、`com.<you>.barberbooking`
+- iOS / Android 以 flavor 區分 bundle id：`com.<you>.anybooking.dev`、`com.<you>.anybooking`
 
 ## 7. 部署
 
