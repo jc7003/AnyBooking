@@ -12,7 +12,7 @@
 - [ ] 購買網域
 - [ ] 決定 App 名稱與 Bundle ID
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI
-- [ ] 確認 [11 待決事項](11-open-questions.md) 中的暫定預設
+- [ ] 決定 App 名稱與網域（[11 待決事項](11-open-questions.md) Q11）
 
 ## M1 專案骨架
 
