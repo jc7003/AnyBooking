@@ -5,9 +5,9 @@
 
 ## M0 準備（你自己做，不寫程式）
 
-- [ ] 申請 Apple Developer Program
+- [ ] 申請 Apple Developer Program（延後：目前沒有 iPhone，先做 Android；約在 M5 前 1～2 週申請）
 - [x] 申請 Google Play Console 開發者帳號
-- [ ] 建立 Firebase 專案 `anybooking-dev`、`anybooking-prod`（只啟用 Cloud Messaging）
+- [x] 建立 Firebase 專案 `anybooking`（單一專案，dev／prod 以不同 App 區分；只用 Cloud Messaging）
 - [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
 - [x] 購買網域：anybooking.page（Cloudflare）
 - [ ] 決定 Bundle ID（例：`com.jc7003.anybooking`）
@@ -111,7 +111,7 @@
 | 8.4 | 刪除帳號：`delete_my_account` + Edge Function `delete-account` | 刪除後對方看到「已刪除的使用者」 |
 | 8.5 | Crashlytics、基本事件分析 | — |
 | 8.6 | App 圖示、啟動畫面、商店截圖與說明 | — |
-| 8.7 | 建立 prod 環境（Supabase Pro、Firebase prod），套用 migration | — |
+| 8.7 | 建立 prod 環境（Supabase Pro、Firebase prod App），套用 migration | — |
 | 8.8 | TestFlight、Google Play 封閉測試 | 測試人員可以安裝 |
 
 ## M9 試營運

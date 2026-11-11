@@ -32,6 +32,8 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 | 行事曆偏好存在**手機本地** | 行事曆屬於這支手機，不是帳號 |
 | 對話：**一位客人 ↔ 一家店一個對話串**，預約狀態變化以系統訊息插入 | 歷史集中；只有預約過的客人能發起對話，避免騷擾 |
 | Supabase 區域選 **Tokyo** | 離台灣最近 |
+| Firebase 只建**一個專案** `anybooking`，dev／prod 以不同 App（package name）區分 | Firebase 只用來推播，分兩個專案的好處不大；代價是 dev／prod 共用同一個 FCM 服務帳號 |
+| **先做 Android**，Apple Developer 延後申請（2026-11-11） | 目前手邊沒有 iPhone；Apple 登入、iOS 推播、TestFlight 等需要付費帳號的任務延後，約在 M5 前 1～2 週再申請 |
 | 網站放 **Cloudflare Pages** | 網域在 Cloudflare 購買，DNS、SSL、網站在同一個地方，免費版就夠用 |
 
 ## 4. 已確定的名稱與帳號
@@ -42,7 +44,8 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 | GitHub repo | `jc7003/AnyBooking`（私人） |
 | 網域 | `anybooking.page`（Cloudflare Registrar，自動續約，2026-11-11 購買） |
 | 客服信箱（規劃） | `support@anybooking.page`（Cloudflare Email Routing 轉寄） |
-| Supabase / Firebase 專案名稱（規劃） | `anybooking-dev`、`anybooking-prod` |
+| Supabase 專案名稱（規劃） | `anybooking-dev`、`anybooking-prod` |
+| Firebase 專案 | `anybooking`（已建立，Spark 方案；dev／prod 為同專案內不同 App） |
 | Bundle ID（建議） | `com.jc7003.anybooking`，dev 加 `.dev` |
 | 本機專案路徑 | `~/Documents/claude_projects/AnyBookingPage` |
 
@@ -53,7 +56,8 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 - [x] 購買網域 `anybooking.page`
 - [x] 推送到 GitHub
 - [x] Google Play Console 開發者帳號
-- [ ] M0 其餘準備工作：Apple Developer、Supabase 專案、Firebase 專案、開發工具安裝
+- [x] Firebase 專案 `anybooking`
+- [ ] M0 其餘準備工作：Supabase 專案、Bundle ID、開發工具安裝（Apple Developer 延後）
 - [ ] M1 之後的開發：照 `docs/10-dev-tasks.md` 依序進行
 
 ## 6. 時程預估

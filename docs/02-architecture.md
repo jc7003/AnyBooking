@@ -105,9 +105,11 @@ RPC 改變預約狀態
 
 | 環境 | Supabase 專案 | Firebase 專案 | App 進入點 |
 |---|---|---|---|
-| local | Supabase CLI（Docker） | dev | `main_dev.dart` |
-| dev | `anybooking-dev`（Tokyo） | dev | `main_dev.dart` |
-| prod | `anybooking-prod`（Tokyo，Pro 方案） | prod | `main_prod.dart` |
+| local | Supabase CLI（Docker） | `anybooking`（dev App） | `main_dev.dart` |
+| dev | `anybooking-dev`（Tokyo） | `anybooking`（dev App） | `main_dev.dart` |
+| prod | `anybooking-prod`（Tokyo，Pro 方案） | `anybooking`（prod App） | `main_prod.dart` |
+
+- Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），以 `flutterfire configure` 產生設定
 
 - Supabase URL / anon key 以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
 - iOS / Android 以 flavor 區分 bundle id：`com.<you>.anybooking.dev`、`com.<you>.anybooking`
