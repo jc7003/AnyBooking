@@ -5,16 +5,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:anybooking/features/profile/data/profile_repository.dart';
+
 import 'helpers/fake_auth_repository.dart';
+import 'helpers/fake_profile_repository.dart';
 
 Future<FakeAuthRepository> pumpApp(
   WidgetTester tester, {
   AuthUser? user,
+  String displayName = '測試用戶',
 }) async {
   final repository = FakeAuthRepository(signedInAs: user);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        authRepositoryProvider.overrideWithValue(repository),
+        profileRepositoryProvider.overrideWithValue(
+          FakeProfileRepository(displayName: displayName),
+        ),
+      ],
       child: const AnyBookingApp(),
     ),
   );
@@ -65,6 +74,44 @@ void main() {
       await tester.tap(navTab(tab));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, tab), findsOneWidget);
+    }
+  });
+
+  testWidgets('users without a name must complete S03 before entering', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1'),
+      displayName: '',
+    );
+    expect(find.widgetWithText(AppBar, '建立個人資料'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.tap(find.byKey(const Key('onboarding.submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('請輸入名稱'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('onboarding.name')), 'Owen');
+    await tester.tap(find.byKey(const Key('onboarding.submit')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
+  });
+
+  testWidgets('settings lists every S07 item', (tester) async {
+    await pumpApp(tester, user: const AuthUser(id: 'u1'));
+    await tester.tap(navTab('設定'));
+    await tester.pumpAndSettle();
+    for (final label in [
+      '個人資料',
+      '通知',
+      '行事曆同步',
+      '切換為店家',
+      '隱私權政策',
+      '登出',
+      '刪除帳號',
+    ]) {
+      expect(find.text(label), findsOneWidget, reason: label);
     }
   });
 }
