@@ -29,3 +29,7 @@ supabase/.branches/
 # Node (web/)
 node_modules/
 web/dist/
+
+# App 環境設定（含 Supabase URL / key），只提交範本
+app/env/*.json
+!app/env/example.json
