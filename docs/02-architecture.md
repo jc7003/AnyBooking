@@ -91,7 +91,7 @@ RPC 改變預約狀態
 | 路由 / deep link | `go_router` |
 | Model | `freezed`、`json_serializable` |
 | 推播 | `firebase_core`、`firebase_messaging`、`flutter_local_notifications` |
-| 行事曆寫入 | `device_calendar`（靜默寫入，需權限） |
+| 行事曆寫入 | `device_calendar`（靜默寫入，需權限）；套件選擇待決，見 [11 Q14](11-open-questions.md) |
 | 月曆 UI | `table_calendar` |
 | 時間 / 時區 | `intl`、`timezone` |
 | 本機儲存 | `shared_preferences`（行事曆同步對照表、使用者偏好） |
