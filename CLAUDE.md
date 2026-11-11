@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 目前狀態
 
-目前只有規格文件（`docs/`），`/app`、`/supabase`、`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（從 M1.1 開始）。以下指令是規格中規劃的用法，骨架建好後若有不同，請更新本節。
+M1（專案骨架）與 M2（資料庫與帳號）已完成：`/supabase` 有 schema、RLS、pgTAP 測試與 seed；`/app` 有登入、建立個人資料、設定頁骨架。`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（M3 店家設定）。本機測試帳號見 `supabase/seed.sql`。
 
 ## 常用指令
 
