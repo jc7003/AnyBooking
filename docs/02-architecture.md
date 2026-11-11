@@ -68,10 +68,33 @@ RPC 改變預約狀態
     features/
       auth/  shop/  booking/  slots/  settings/
       chat/  notifications/  calendar_sync/  profile/
-        data/                repository、DTO
-        domain/              model
-        presentation/        畫面、widget、provider
+        data/                Repository（唯一呼叫 Supabase 的地方）、DTO
+        domain/              Model（freezed）
+        ui/<畫面>/            <畫面>_view.dart、<畫面>_view_model.dart、該畫面專用 widget
   test/
+```
+
+### 4.1 App 架構：MVVM
+
+採用 Flutter 官方架構指南的 MVVM，ViewModel 以 Riverpod 的 `Notifier`／`AsyncNotifier`（`@riverpod` 產生）實作。
+
+```
+View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supabase
+  ▲                    │
+  └──── 狀態（state）──┘  狀態改變時 View 自動重繪
+```
+
+| 層 | 負責 | 不可以 |
+|---|---|---|
+| View（`*_view.dart`） | 顯示 ViewModel 的狀態、把使用者操作轉成 ViewModel 的方法呼叫、導航 | 包含商業邏輯、直接呼叫 Repository 或 Supabase |
+| ViewModel（`*_view_model.dart`） | 畫面狀態（含載入中／錯誤）、處理使用者操作、組合多個 Repository 的資料 | 引用 `BuildContext` 或 widget、直接呼叫 Supabase |
+| Repository（`data/`） | 存取 Supabase、DTO 與 Model 轉換、錯誤碼轉成 App 的例外 | 持有畫面狀態 |
+| Model（`domain/`） | 不可變的資料結構（freezed） | 依賴 Flutter 或 Supabase |
+
+- 一個畫面一組 View + ViewModel；跨畫面共用的狀態（例如登入者）放在 Repository 對應的 provider
+- ViewModel 要有單元測試，以假的 Repository（override provider）測試
+
+```
 /supabase
   config.toml
   migrations/                依時間排序的 SQL（只新增，不修改已套用的檔案）
