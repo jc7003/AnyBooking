@@ -18,7 +18,7 @@
 | # | 任務 | 完成條件 |
 |---|---|---|
 | [x] 1.1 | `supabase init`，設定 `config.toml`（Auth providers、時區） | `supabase start` 可以在本機啟動 |
-| 1.2 | `flutter create app`，加入套件、資料夾結構（見 [02 §4](02-architecture.md)） | `flutter analyze` 無錯誤 |
+| [x] 1.2 | `flutter create app`，加入套件、資料夾結構（見 [02 §4](02-architecture.md)） | `flutter analyze` 無錯誤 |
 | 1.3 | dev / prod flavor 與 env 設定（`--dart-define-from-file`） | 兩個 flavor 都能在模擬器啟動 |
 | 1.4 | 設定 go_router、Riverpod、主題（字型、顏色）、zh-TW 語系 | 空白的底部導覽列可以切換 |
 | 1.5 | 錯誤處理基礎：RPC 錯誤碼 → 中文訊息的對照 | 有單元測試 |
