@@ -26,4 +26,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get comingSoon => '建置中';
+
+  @override
+  String get errorNotAuthenticated => '請重新登入';
+
+  @override
+  String get errorNotAllowed => '你沒有權限執行此操作';
+
+  @override
+  String get errorNotFound => '找不到資料';
+
+  @override
+  String get errorServiceNotAvailable => '此服務目前無法預約';
+
+  @override
+  String get errorInvalidSlot => '時段不正確';
+
+  @override
+  String get errorOutOfWindow => '此日期尚未開放預約';
+
+  @override
+  String get errorCutoffPassed => '已超過此時段的預約截止時間';
+
+  @override
+  String get errorSlotUnavailable => '此時段已被預約，請選擇其他時段';
+
+  @override
+  String get errorDailyLimitReached => '你已達此店家當日的預約上限';
+
+  @override
+  String get errorBlocked => '目前無法預約此店家';
+
+  @override
+  String get errorInvalidState => '此預約狀態已變更，請重新整理';
+
+  @override
+  String get errorReasonRequired => '請填寫原因';
+
+  @override
+  String get errorInvalidInput => '輸入資料不正確';
+
+  @override
+  String get errorNetwork => '網路連線異常，請檢查網路後再試一次';
+
+  @override
+  String get errorUnknown => '發生錯誤，請稍後再試';
 }

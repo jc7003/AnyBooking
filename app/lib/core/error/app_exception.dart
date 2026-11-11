@@ -1,0 +1,34 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'app_error_code.dart';
+
+/// Repository 對外拋出的唯一例外型別。ViewModel 只需要處理這一種。
+class AppException implements Exception {
+  const AppException(this.code, {this.cause});
+
+  final AppErrorCode code;
+
+  /// 原始錯誤，方便除錯；不要顯示給使用者。
+  final Object? cause;
+
+  /// 業務規則錯誤：RPC 以 `raise exception using errcode = 'P0001', message = '<錯誤碼>'` 拋出。
+  static const businessRuleErrcode = 'P0001';
+
+  /// 把 Supabase／網路等任何錯誤轉成 [AppException]。
+  factory AppException.from(Object error) {
+    return switch (error) {
+      AppException() => error,
+      PostgrestException(code: businessRuleErrcode, :final message) =>
+        AppException(AppErrorCode.fromBackendCode(message), cause: error),
+      SocketException() ||
+      TimeoutException() => AppException(AppErrorCode.network, cause: error),
+      _ => AppException(AppErrorCode.unknown, cause: error),
+    };
+  }
+
+  @override
+  String toString() => 'AppException(${code.name}, cause: $cause)';
+}

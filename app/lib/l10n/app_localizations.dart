@@ -129,6 +129,96 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'建置中'**
   String get comingSoon;
+
+  /// No description provided for @errorNotAuthenticated.
+  ///
+  /// In zh, this message translates to:
+  /// **'請重新登入'**
+  String get errorNotAuthenticated;
+
+  /// No description provided for @errorNotAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'你沒有權限執行此操作'**
+  String get errorNotAllowed;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到資料'**
+  String get errorNotFound;
+
+  /// No description provided for @errorServiceNotAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'此服務目前無法預約'**
+  String get errorServiceNotAvailable;
+
+  /// No description provided for @errorInvalidSlot.
+  ///
+  /// In zh, this message translates to:
+  /// **'時段不正確'**
+  String get errorInvalidSlot;
+
+  /// No description provided for @errorOutOfWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'此日期尚未開放預約'**
+  String get errorOutOfWindow;
+
+  /// No description provided for @errorCutoffPassed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已超過此時段的預約截止時間'**
+  String get errorCutoffPassed;
+
+  /// No description provided for @errorSlotUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'此時段已被預約，請選擇其他時段'**
+  String get errorSlotUnavailable;
+
+  /// No description provided for @errorDailyLimitReached.
+  ///
+  /// In zh, this message translates to:
+  /// **'你已達此店家當日的預約上限'**
+  String get errorDailyLimitReached;
+
+  /// No description provided for @errorBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法預約此店家'**
+  String get errorBlocked;
+
+  /// No description provided for @errorInvalidState.
+  ///
+  /// In zh, this message translates to:
+  /// **'此預約狀態已變更，請重新整理'**
+  String get errorInvalidState;
+
+  /// No description provided for @errorReasonRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請填寫原因'**
+  String get errorReasonRequired;
+
+  /// No description provided for @errorInvalidInput.
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入資料不正確'**
+  String get errorInvalidInput;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'網路連線異常，請檢查網路後再試一次'**
+  String get errorNetwork;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'發生錯誤，請稍後再試'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate
