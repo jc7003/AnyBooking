@@ -28,7 +28,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 2.1 | Migration：extensions、enums | `supabase db reset` 成功 |
+| [x] 2.1 | Migration：extensions、enums | `supabase db reset` 成功 |
 | 2.2 | Migration：profiles + auth trigger | 註冊後自動有 profile |
 | 2.3 | Migration：shops、shop_settings + trigger | 建立店家時自動產生設定與 share_code |
 | 2.4 | Migration：services、business_hours、time_off（含約束） | pgTAP：時長非 30 倍數、營業時段重疊會失敗 |
