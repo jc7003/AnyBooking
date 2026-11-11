@@ -2,6 +2,7 @@
 
 > 每個任務的大小，都是「一次交給 AI、一個 PR 或一組 commit 可以完成」。依序進行，前一個里程碑完成前不要開始下一個。
 > 任務完成後，在此文件把 `[ ]` 改成 `[x]`，並一起 commit。
+> M2 的每張表在建立的 migration 中就開啟 RLS 並加上「只涉及該表」的 policy 與測試；需要跨表判斷的 policy 在 2.8 補上。
 
 ## M0 準備（你自己做，不寫程式）
 
@@ -35,7 +36,7 @@
 | 2.5 | Migration：bookings、booking_events（含 exclusion constraint） | pgTAP：重疊的有效預約會失敗，已取消的不會 |
 | 2.6 | Migration：conversations、messages、shop_blocks、reports | — |
 | 2.7 | Migration：devices、notifications | — |
-| 2.8 | Migration：全部 RLS policy + `public_profiles` view | **pgTAP：每張表至少一個「看不到別人資料」的測試** |
+| 2.8 | Migration：跨表的 RLS policy（例如有預約／對話關係才能看到對方）+ `public_profiles` view + 全部表的 RLS 總檢查 | **pgTAP：每張表至少一個「看不到別人資料」的測試** |
 | 2.9 | `seed.sql`：2 家店、3 位客人、服務、營業時間 | 本機重設後有資料可以測試 |
 | 2.10 | App：Email 登入／登出 | 真機可以登入 |
 | 2.11 | App：Google 登入、Apple 登入 | 兩種都可以在真機登入 |

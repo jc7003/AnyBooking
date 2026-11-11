@@ -134,7 +134,7 @@ App 端自行判斷（不是後端錯誤碼）：
 
 | Trigger | 時機 | 動作 |
 |---|---|---|
-| `on_auth_user_created` | `auth.users` AFTER INSERT | 建立 `profiles` |
+| `on_auth_user_created` | `auth.users` AFTER INSERT | 建立 `profiles`；`display_name` 取 metadata 的 `full_name` 或 `name`，都沒有則為 `''` |
 | `on_shop_created` | `shops` AFTER INSERT | 建立預設 `shop_settings`、產生 `share_code` |
 | `on_booking_event` | `booking_events` AFTER INSERT | 依事件寫入 `notifications` 與系統 `messages`（見 [04 §3](04-booking-state-machine.md)） |
 | `set_updated_at` | 各表 BEFORE UPDATE | 更新 `updated_at` |

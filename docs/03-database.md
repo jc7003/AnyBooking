@@ -36,7 +36,8 @@ create table profiles (
   id           uuid primary key,          -- = auth.users.id。刻意不加 FK cascade：
                                           -- 刪除帳號時 auth 使用者會被刪除，但匿名化的
                                           -- profile 要保留，歷史預約與對話才不會斷掉
-  display_name text not null,
+  display_name text not null,             -- 註冊時帶入 Google/Apple 名稱，沒有則為 ''；
+                                          -- 為 '' 表示尚未完成 S03 建立個人資料
   avatar_path  text,                      -- Storage 路徑
   phone        text,
   created_at   timestamptz not null default now(),
