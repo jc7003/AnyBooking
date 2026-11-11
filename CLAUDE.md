@@ -1,7 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # AI 開發守則
 
 本專案以 AI 輔助開發。每次開始工作前，先讀本檔，再讀與任務相關的 `docs/` 文件。
 第一次接手本專案時，先讀 `docs/00-handoff.md`（決策原因、開發者背景、目前進度）。
+
+開發者看得懂 Flutter／Dart 但不精通，負責審查與真機測試：涉及 Riverpod 資料流、SQL／RLS、iOS 原生設定時，要多說明做了什麼、為什麼。
+
+## 目前狀態
+
+目前只有規格文件（`docs/`），`/app`、`/supabase`、`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（從 M1.1 開始）。以下指令是規格中規劃的用法，骨架建好後若有不同，請更新本節。
+
+## 常用指令
+
+```bash
+# Supabase（本機需 Docker）
+supabase start                       # 啟動本機 Supabase
+supabase db reset                    # 重跑全部 migration + seed.sql
+supabase migration new <name>        # 新增 migration
+supabase test db                     # 跑全部 pgTAP 測試（supabase/tests/）
+supabase test db supabase/tests/<file>.sql   # 只跑單一測試檔
+
+# Flutter（在 /app 底下）
+dart run build_runner build --delete-conflicting-outputs   # 產生 freezed / riverpod / json 程式碼
+flutter analyze
+flutter test
+flutter test test/<path>_test.dart --plain-name "<test name>"   # 單一測試
+flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/dev.json
+
+# 部署
+supabase db push --linked
+supabase functions deploy send-push
+```
+
+`env/*.json`（Supabase URL / anon key）不進版控，範本為 `env/example.json`。
+
+## 架構重點（細節見 `docs/02-architecture.md`）
+
+- **寫入分三類**：單純讀取與自有資料寫入 → App 直接查表、靠 RLS；有商業規則的寫入 → 只能經由 RPC；外部服務 → Edge Function。`bookings`、`time_off`、`messages`（系統訊息）、`notifications` App 不可直接 INSERT/UPDATE/DELETE
+- **通知管線**：RPC 改變預約狀態 → 寫 `booking_events` → trigger 寫 `notifications` + 系統訊息 → Database Webhook → Edge Function `send-push` → FCM（token 失效時刪除）
+- **定時工作**（逾時失效、標記完成、提醒）由 pg_cron 呼叫 SQL 函式，函式要接受 `p_now` 以便測試
+- **時段**：對齊 30 分鐘格線；「待確認」就佔用時段；建立預約時把店家規則存成快照；重複預約由 exclusion constraint 在資料庫層擋下（`docs/05`、`docs/04`）
+- **行事曆**：`device_calendar` 靜默寫入，在 App 開啟／回到前景時同步，偏好存在手機本地（`docs/07 §3`）
+- **環境**：local（Supabase CLI）/ dev / prod，App 以 flavor 與 `main_dev.dart`、`main_prod.dart` 區分
 
 ## 規格優先
 
