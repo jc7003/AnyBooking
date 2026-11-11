@@ -44,15 +44,16 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 | 客服信箱（規劃） | `support@anybooking.page`（Cloudflare Email Routing 轉寄） |
 | Supabase / Firebase 專案名稱（規劃） | `anybooking-dev`、`anybooking-prod` |
 | Bundle ID（建議） | `com.jc7003.anybooking`，dev 加 `.dev` |
-| 本機專案路徑 | `~/Documents/claude_project/AnyBookingPage` |
+| 本機專案路徑 | `~/Documents/claude_projects/AnyBookingPage` |
 
 ## 5. 目前進度
 
 - [x] 需求討論與規格文件（`docs/01`～`docs/11`、`CLAUDE.md`）
 - [x] 所有待決事項已定案（`docs/11`）
 - [x] 購買網域 `anybooking.page`
-- [ ] 推送到 GitHub（尚未完成）
-- [ ] M0 其餘準備工作：Apple Developer、Google Play、Supabase 專案、Firebase 專案、開發工具安裝
+- [x] 推送到 GitHub
+- [x] Google Play Console 開發者帳號
+- [ ] M0 其餘準備工作：Apple Developer、Supabase 專案、Firebase 專案、開發工具安裝
 - [ ] M1 之後的開發：照 `docs/10-dev-tasks.md` 依序進行
 
 ## 6. 時程預估
@@ -75,6 +76,5 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 
 ## 8. 下一步建議
 
-1. 推送到 GitHub
-2. 完成 M0 準備工作（Apple Developer 審核需要幾天，最先申請）
-3. 從 `docs/10-dev-tasks.md` 的 M1.1 開始
+1. 完成 M0 準備工作
+2. 從 `docs/10-dev-tasks.md` 的 M1.1 開始

@@ -6,7 +6,7 @@
 ## M0 準備（你自己做，不寫程式）
 
 - [ ] 申請 Apple Developer Program
-- [ ] 申請 Google Play Console 開發者帳號
+- [x] 申請 Google Play Console 開發者帳號
 - [ ] 建立 Firebase 專案 `anybooking-dev`、`anybooking-prod`（只啟用 Cloud Messaging）
 - [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
 - [x] 購買網域：anybooking.page（Cloudflare）
