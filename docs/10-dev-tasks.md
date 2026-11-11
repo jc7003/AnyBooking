@@ -10,7 +10,7 @@
 - [x] 建立 Firebase 專案 `anybooking`（單一專案，dev／prod 以不同 App 區分；只用 Cloud Messaging）
 - [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
 - [x] 購買網域：anybooking.page（Cloudflare）
-- [ ] 決定 Bundle ID（例：`com.jc7003.anybooking`）
+- [x] 決定 Bundle ID：`com.jc7003.anybooking`（dev：`com.jc7003.anybooking.dev`）
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI
 
 ## M1 專案骨架

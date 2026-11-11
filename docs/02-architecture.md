@@ -132,10 +132,10 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | dev | `anybooking-dev`（Tokyo） | `anybooking`（dev App） | `main_dev.dart` |
 | prod | `anybooking-prod`（Tokyo，Pro 方案） | `anybooking`（prod App） | `main_prod.dart` |
 
-- Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），以 `flutterfire configure` 產生設定
+- Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），Firebase 專案 ID `anybooking-eee7b`。Android 設定檔 `google-services.json` 放在 `app/android/app/src/<flavor>/`（不進版控）
 
 - Supabase URL / publishable key（新版 Supabase 對 anon key 的名稱）以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
-- iOS / Android 以 flavor 區分 bundle id：`com.<you>.anybooking.dev`、`com.<you>.anybooking`
+- iOS / Android 以 flavor 區分 bundle id：`com.jc7003.anybooking.dev`、`com.jc7003.anybooking`
 
 ## 7. 部署
 
