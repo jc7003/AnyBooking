@@ -25,7 +25,35 @@ void main() {
   tearDown(() => container.dispose());
 
   test('starts in sign-in mode with no errors', () {
-    expect(state(), const LoginState());
+    expect(state(), const LoginState(googleAvailable: true));
+  });
+
+  test('google button hidden when not configured', () {
+    repository.googleAvailable = false;
+    container.invalidate(loginViewModelProvider);
+    expect(state().googleAvailable, isFalse);
+  });
+
+  test('google sign-in signs the user in', () async {
+    await viewModel().signInWithGoogle();
+    expect(repository.calls, ['google']);
+    expect(repository.currentUser?.id, 'google-user');
+    expect(state().isSubmitting, isFalse);
+    expect(state().error, isNull);
+  });
+
+  test('cancelling google sign-in shows no error', () async {
+    repository.googleCancels = true;
+    await viewModel().signInWithGoogle();
+    expect(repository.currentUser, isNull);
+    expect(state().error, isNull);
+    expect(state().isSubmitting, isFalse);
+  });
+
+  test('google sign-in failure shows the error', () async {
+    repository.nextError = const AppException(AppErrorCode.network);
+    await viewModel().signInWithGoogle();
+    expect(state().error, AppErrorCode.network);
   });
 
   test(
@@ -60,6 +88,7 @@ void main() {
     viewModel().toggleMode();
     expect(state().mode, LoginMode.signUp);
     expect(state().error, isNull);
+    expect(state().googleAvailable, isTrue);
   });
 
   test('sign-up that needs email confirmation shows the message and returns to sign-in', () async {

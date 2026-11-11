@@ -19,6 +19,23 @@ class FakeAuthRepository implements AuthRepository {
 
   final calls = <String>[];
 
+  bool googleAvailable = true;
+
+  /// Google 登入時使用者是否取消
+  bool googleCancels = false;
+
+  @override
+  bool get isGoogleSignInAvailable => googleAvailable;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    calls.add('google');
+    _throwIfNeeded();
+    if (googleCancels) return false;
+    _setUser(const AuthUser(id: 'google-user', email: 'g@test.dev'));
+    return true;
+  }
+
   @override
   AuthUser? get currentUser => _user;
 
