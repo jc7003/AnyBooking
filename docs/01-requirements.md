@@ -119,7 +119,7 @@
 
 ## 8. 店家分享
 
-- 每家店有唯一的分享代碼，網址為 `https://<domain>/s/<share_code>`
+- 每家店有唯一的分享代碼，網址為 `https://anybooking.page/s/<share_code>`
 - 已安裝 App：直接開啟該店頁面。未安裝：顯示店家簡介與下載按鈕
 - 店家端可以產生 QR Code
 

@@ -9,10 +9,9 @@
 - [ ] 申請 Google Play Console 開發者帳號
 - [ ] 建立 Firebase 專案 `anybooking-dev`、`anybooking-prod`（只啟用 Cloud Messaging）
 - [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
-- [ ] 購買網域
+- [x] 購買網域：anybooking.page（Cloudflare）
 - [ ] 決定 Bundle ID（例：`com.jc7003.anybooking`）
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI
-- [ ] 決定網域（[11 待決事項](11-open-questions.md) Q13）
 
 ## M1 專案骨架
 
@@ -106,7 +105,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 8.1 | `/web` 靜態網站：首頁、隱私權政策、服務條款 | 部署到正式網域 |
+| 8.1 | `/web` 靜態網站：首頁、隱私權政策、服務條款 | 部署到 anybooking.page |
 | 8.2 | 店家分享頁 `/s/:shareCode` + deep link 驗證檔 | 點連結可以直接開啟 App |
 | 8.3 | App：deep link 處理、M11 分享與 QR Code | — |
 | 8.4 | 刪除帳號：`delete_my_account` + Edge Function `delete-account` | 刪除後對方看到「已刪除的使用者」 |

@@ -1,5 +1,11 @@
 # 02 系統架構
 
+## 0. 網域
+
+- 正式網域：`anybooking.page`（Cloudflare Registrar，DNS 也由 Cloudflare 管理）
+- `.page` 由 Google 管理並強制 HTTPS，Cloudflare 自動提供憑證
+- 客服信箱：`support@anybooking.page`（Cloudflare Email Routing 轉寄）
+
 ## 1. 架構圖
 
 ```
@@ -19,6 +25,7 @@
 └────────────────────────────────────────────────────────────┘
 
 ┌────────── 靜態網站（Vercel 或 Cloudflare Pages）──────────┐
+│  https://anybooking.page
 │  /privacy  /terms                                          │
 │  /.well-known/apple-app-site-association                   │
 │  /.well-known/assetlinks.json                              │
