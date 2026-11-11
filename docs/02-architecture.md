@@ -140,6 +140,16 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
   - `env/prod.json`：雲端 `anybooking-prod`
 - iOS / Android 以 flavor 區分 bundle id：`com.jc7003.anybooking.dev`、`com.jc7003.anybooking`
 
+### 6.1 Google 登入設定
+
+- App 以 `google_sign_in` 取得 Google ID token，再呼叫 Supabase `signInWithIdToken`（不經瀏覽器）
+- env 檔的 `GOOGLE_WEB_CLIENT_ID`（Web 用戶端 ID，可公開）；未設定時登入頁不顯示 Google 按鈕
+- Google Cloud（Firebase 專案 `anybooking-eee7b` 同一個 GCP 專案）需建立：
+  - OAuth 用戶端「網頁應用程式」→ 其 ID 填入 env 與 Supabase
+  - OAuth 用戶端「Android」× 2：package name `com.jc7003.anybooking.dev`／`com.jc7003.anybooking`，各填對應簽章的 SHA-1
+- Supabase Dashboard → Authentication → Sign In / Providers → Google：啟用，Client IDs 填 Web 用戶端 ID（多個以逗號分隔），Client Secret 填 Web 用戶端密鑰
+- Apple 登入：延後到申請 Apple Developer 之後
+
 ## 7. 部署
 
 | 項目 | 指令 / 方式 |
