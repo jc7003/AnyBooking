@@ -22,7 +22,7 @@
 | [x] 1.3 | dev / prod flavor 與 env 設定（`--dart-define-from-file`） | 兩個 flavor 都能在模擬器啟動（Android 完成；iOS flavor 延後到開始做 iOS 時） |
 | [x] 1.4 | 設定 go_router、Riverpod、主題（字型、顏色）、zh-TW 語系 | 空白的底部導覽列可以切換 |
 | [x] 1.5 | 錯誤處理基礎：RPC 錯誤碼 → 中文訊息的對照 | 有單元測試 |
-| 1.6 | GitHub Actions：analyze + test | PR 上會自動執行 |
+| [x] 1.6 | GitHub Actions：analyze + test | PR 上會自動執行 |
 
 ## M2 資料庫與帳號
 
