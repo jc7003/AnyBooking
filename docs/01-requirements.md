@@ -125,7 +125,8 @@
 
 ## 9. 帳號
 
-- 登入方式：Email（magic link 或密碼）、Google、Apple
+- 登入方式：Email（密碼；magic link 需要 deep link，視需要在 M8.3 之後加入）、Google、Apple
+- Email 註冊：Email + 密碼（至少 6 碼）；雲端環境需點驗證信後才能登入
 - App 內可以刪除帳號（上架必要）。刪除時，未來的預約一併取消並通知對方
 - 介面語言：繁體中文（zh-TW）。時區：店家時區預設 `Asia/Taipei`
 
