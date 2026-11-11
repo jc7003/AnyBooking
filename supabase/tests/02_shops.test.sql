@@ -1,6 +1,8 @@
 -- M2.3 shops、shop_settings
 begin;
 create extension if not exists pgtap with schema extensions;
+-- 清空 seed.sql 的資料，讓測試從空的狀態開始（交易結束會 rollback，seed 不受影響）
+truncate public.profiles cascade;
 select plan(18);
 
 -- 測試輔助：切換身分

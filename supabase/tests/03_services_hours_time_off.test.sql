@@ -1,6 +1,8 @@
 -- M2.4 services、business_hours、time_off
 begin;
 create extension if not exists pgtap with schema extensions;
+-- 清空 seed.sql 的資料，讓測試從空的狀態開始（交易結束會 rollback，seed 不受影響）
+truncate public.profiles cascade;
 select plan(20);
 
 create function pg_temp.login(uid uuid) returns void language plpgsql as $$
