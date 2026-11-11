@@ -111,7 +111,7 @@ RPC 改變預約狀態
 
 - Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），以 `flutterfire configure` 產生設定
 
-- Supabase URL / anon key 以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
+- Supabase URL / publishable key（新版 Supabase 對 anon key 的名稱）以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
 - iOS / Android 以 flavor 區分 bundle id：`com.<you>.anybooking.dev`、`com.<you>.anybooking`
 
 ## 7. 部署
