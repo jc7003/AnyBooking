@@ -18,7 +18,7 @@
 | App | Flutter（iOS / Android） |
 | 後端 | Supabase（Auth、PostgreSQL、RPC、Realtime、Storage、Edge Functions、pg_cron） |
 | 推播 | Firebase Cloud Messaging |
-| 網站 | 靜態網站（Vercel 或 Cloudflare Pages） |
+| 網站 | 靜態網站（Cloudflare Pages） |
 
 ## Repo 結構
 

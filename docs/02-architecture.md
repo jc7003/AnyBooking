@@ -24,7 +24,7 @@
 │  Edge Functions  send-push ─────────────────────► FCM ┘      │
 └────────────────────────────────────────────────────────────┘
 
-┌────────── 靜態網站（Vercel 或 Cloudflare Pages）──────────┐
+┌────────────── 靜態網站（Cloudflare Pages）──────────────┐
 │  https://anybooking.page
 │  /privacy  /terms                                          │
 │  /.well-known/apple-app-site-association                   │
@@ -121,7 +121,7 @@ RPC 改變預約狀態
 | 資料庫 | `supabase db push --linked` |
 | Edge Function | `supabase functions deploy send-push` |
 | Edge Function 密鑰 | `supabase secrets set FCM_SERVICE_ACCOUNT=...` |
-| 網站 | push 到 main 時由 Vercel / Cloudflare Pages 自動部署 |
+| 網站 | push 到 main 時由 Cloudflare Pages 自動部署 |
 | App | 先 TestFlight / Google Play 封閉測試，之後再正式上架 |
 
 之後可以加 GitHub Actions：PR 時跑 `flutter analyze`、`flutter test`、`supabase test db`。
