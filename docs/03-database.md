@@ -33,7 +33,9 @@ create type message_kind as enum ('text', 'system');
 
 ```sql
 create table profiles (
-  id           uuid primary key references auth.users(id) on delete cascade,
+  id           uuid primary key,          -- = auth.users.id。刻意不加 FK cascade：
+                                          -- 刪除帳號時 auth 使用者會被刪除，但匿名化的
+                                          -- profile 要保留，歷史預約與對話才不會斷掉
   display_name text not null,
   avatar_path  text,                      -- Storage 路徑
   phone        text,
