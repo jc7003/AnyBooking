@@ -33,7 +33,7 @@
 | [x] 2.2 | Migration：profiles + auth trigger | 註冊後自動有 profile |
 | [x] 2.3 | Migration：shops、shop_settings + trigger | 建立店家時自動產生設定與 share_code |
 | [x] 2.4 | Migration：services、business_hours、time_off（含約束） | pgTAP：時長非 30 倍數、營業時段重疊會失敗 |
-| 2.5 | Migration：bookings、booking_events（含 exclusion constraint） | pgTAP：重疊的有效預約會失敗，已取消的不會 |
+| [x] 2.5 | Migration：bookings、booking_events（含 exclusion constraint） | pgTAP：重疊的有效預約會失敗，已取消的不會 |
 | 2.6 | Migration：conversations、messages、shop_blocks、reports | — |
 | 2.7 | Migration：devices、notifications | — |
 | 2.8 | Migration：跨表的 RLS policy（例如有預約／對話關係才能看到對方）+ `public_profiles` view + 全部表的 RLS 總檢查 | **pgTAP：每張表至少一個「看不到別人資料」的測試** |
