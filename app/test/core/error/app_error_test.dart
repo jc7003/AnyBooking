@@ -93,8 +93,59 @@ void main() {
     });
   });
 
-  test('app-side codes have messages', () {
-    expect(AppErrorCode.network.message(l10n), isNotEmpty);
-    expect(AppErrorCode.unknown.message(l10n), isNotEmpty);
+  group('auth errors (docs/06 §1)', () {
+    const cases = {
+      'invalid_credentials': ('Email 或密碼錯誤', AppErrorCode.invalidCredentials),
+      'user_already_exists': (
+        '此 Email 已經註冊，請直接登入',
+        AppErrorCode.emailAlreadyRegistered,
+      ),
+      'email_exists': (
+        '此 Email 已經註冊，請直接登入',
+        AppErrorCode.emailAlreadyRegistered,
+      ),
+      'email_not_confirmed': ('請先到信箱點擊驗證連結', AppErrorCode.emailNotConfirmed),
+    };
+    for (final MapEntry(key: code, value: (text, expected)) in cases.entries) {
+      test('$code maps to "$text"', () {
+        final e = AppException.from(
+          AuthApiException('x', statusCode: '400', code: code),
+        );
+        expect(e.code, expected);
+        expect(e.code.message(l10n), text);
+      });
+    }
+
+    test('weak password', () {
+      final e = AppException.from(
+        AuthWeakPasswordException(
+          message: 'x',
+          statusCode: '422',
+          reasons: const ['length'],
+        ),
+      );
+      expect(e.code, AppErrorCode.weakPassword);
+      expect(e.code.message(l10n), '密碼至少需要 6 個字元');
+    });
+
+    test('retryable fetch failure is a network error', () {
+      expect(
+        AppException.from(AuthRetryableFetchException(message: 'offline')).code,
+        AppErrorCode.network,
+      );
+    });
+
+    test('unrecognised auth code is unknown', () {
+      expect(
+        AppException.from(AuthApiException('x', code: 'something_new')).code,
+        AppErrorCode.unknown,
+      );
+    });
+  });
+
+  test('every error code has a non-empty message', () {
+    for (final code in AppErrorCode.values) {
+      expect(code.message(l10n), isNotEmpty, reason: code.name);
+    }
   });
 }

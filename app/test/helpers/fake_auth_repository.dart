@@ -1,0 +1,67 @@
+import 'dart:async';
+
+import 'package:anybooking/core/error/app_exception.dart';
+import 'package:anybooking/features/auth/data/auth_repository.dart';
+import 'package:anybooking/features/auth/domain/auth_user.dart';
+
+/// 測試用：在記憶體中模擬登入，不連 Supabase。
+class FakeAuthRepository implements AuthRepository {
+  FakeAuthRepository({AuthUser? signedInAs}) : _user = signedInAs;
+
+  AuthUser? _user;
+  final _changes = StreamController<AuthUser?>.broadcast();
+
+  /// 設定後，下一次操作會丟出這個錯誤
+  AppException? nextError;
+
+  /// 註冊結果
+  SignUpResult signUpResult = SignUpResult.signedIn;
+
+  final calls = <String>[];
+
+  @override
+  AuthUser? get currentUser => _user;
+
+  @override
+  Stream<AuthUser?> authStateChanges() => _changes.stream;
+
+  void _throwIfNeeded() {
+    final error = nextError;
+    if (error != null) {
+      nextError = null;
+      throw error;
+    }
+  }
+
+  void _setUser(AuthUser? user) {
+    _user = user;
+    _changes.add(user);
+  }
+
+  @override
+  Future<void> signIn({required String email, required String password}) async {
+    calls.add('signIn:$email');
+    _throwIfNeeded();
+    _setUser(AuthUser(id: 'user-1', email: email));
+  }
+
+  @override
+  Future<SignUpResult> signUp({
+    required String email,
+    required String password,
+  }) async {
+    calls.add('signUp:$email');
+    _throwIfNeeded();
+    if (signUpResult == SignUpResult.signedIn) {
+      _setUser(AuthUser(id: 'user-1', email: email));
+    }
+    return signUpResult;
+  }
+
+  @override
+  Future<void> signOut() async {
+    calls.add('signOut');
+    _throwIfNeeded();
+    _setUser(null);
+  }
+}

@@ -1,0 +1,84 @@
+import 'package:anybooking/core/error/app_error_code.dart';
+import 'package:anybooking/core/error/app_exception.dart';
+import 'package:anybooking/features/auth/data/auth_repository.dart';
+import 'package:anybooking/features/auth/ui/login/login_view_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/fake_auth_repository.dart';
+
+void main() {
+  late FakeAuthRepository repository;
+  late ProviderContainer container;
+
+  LoginViewModel viewModel() => container.read(loginViewModelProvider.notifier);
+  LoginState state() => container.read(loginViewModelProvider);
+
+  setUp(() {
+    repository = FakeAuthRepository();
+    container = ProviderContainer(
+      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+    );
+    // 保持 autoDispose 的 ViewModel 存活
+    container.listen(loginViewModelProvider, (_, _) {});
+  });
+  tearDown(() => container.dispose());
+
+  test('starts in sign-in mode with no errors', () {
+    expect(state(), const LoginState());
+  });
+
+  test(
+    'invalid email and short password are rejected without calling the server',
+    () async {
+      await viewModel().submit(email: 'not-an-email', password: '123');
+      expect(state().emailError, LoginFieldError.emailInvalid);
+      expect(state().passwordError, LoginFieldError.passwordTooShort);
+      expect(repository.calls, isEmpty);
+    },
+  );
+
+  test('signs in with trimmed email', () async {
+    await viewModel().submit(email: '  a@test.dev ', password: 'password123');
+    expect(repository.calls, ['signIn:a@test.dev']);
+    expect(repository.currentUser?.email, 'a@test.dev');
+    expect(state().isSubmitting, isFalse);
+    expect(state().error, isNull);
+  });
+
+  test('wrong password shows invalidCredentials', () async {
+    repository.nextError = const AppException(AppErrorCode.invalidCredentials);
+    await viewModel().submit(email: 'a@test.dev', password: 'wrongpass');
+    expect(state().error, AppErrorCode.invalidCredentials);
+    expect(state().isSubmitting, isFalse);
+    expect(repository.currentUser, isNull);
+  });
+
+  test('toggleMode switches to sign-up and clears errors', () async {
+    repository.nextError = const AppException(AppErrorCode.network);
+    await viewModel().submit(email: 'a@test.dev', password: 'password123');
+    viewModel().toggleMode();
+    expect(state().mode, LoginMode.signUp);
+    expect(state().error, isNull);
+  });
+
+  test('sign-up that needs email confirmation shows the message and returns to sign-in', () async {
+    repository.signUpResult = SignUpResult.confirmationRequired;
+    viewModel().toggleMode();
+    await viewModel().submit(email: 'new@test.dev', password: 'password123');
+    expect(repository.calls, ['signUp:new@test.dev']);
+    expect(state().confirmationSent, isTrue);
+    expect(state().mode, LoginMode.signIn);
+    expect(repository.currentUser, isNull);
+  });
+
+  test('sign-up with an existing email shows emailAlreadyRegistered', () async {
+    repository.nextError = const AppException(
+      AppErrorCode.emailAlreadyRegistered,
+    );
+    viewModel().toggleMode();
+    await viewModel().submit(email: 'a@test.dev', password: 'password123');
+    expect(state().error, AppErrorCode.emailAlreadyRegistered);
+    expect(state().mode, LoginMode.signUp);
+  });
+}
