@@ -25,6 +25,13 @@
 | `REASON_REQUIRED` | 請填寫原因 |
 | `INVALID_INPUT` | 輸入資料不正確 |
 
+App 端自行判斷（不是後端錯誤碼）：
+
+| 情況 | App 顯示 |
+|---|---|
+| 網路連線失敗、逾時 | 網路連線異常，請檢查網路後再試一次 |
+| 其他無法辨識的錯誤 | 發生錯誤，請稍後再試 |
+
 ## 2. 時段查詢
 
 ### `get_available_slots(p_shop_id, p_service_id, p_date) → jsonb`
