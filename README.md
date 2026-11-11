@@ -34,6 +34,7 @@ CLAUDE.md   AI 開發守則（AI 每次開發前必讀）
 
 | 文件 | 內容 |
 |---|---|
+| [00 交接紀錄](docs/00-handoff.md) | 決策原因、目前進度（新接手者先讀） |
 | [01 功能需求與商業規則](docs/01-requirements.md) | 所有功能與規則的唯一依據 |
 | [02 系統架構](docs/02-architecture.md) | 各元件分工、環境、部署 |
 | [03 資料庫結構](docs/03-database.md) | 資料表、約束、索引、RLS |
