@@ -8,7 +8,7 @@
 - [ ] 申請 Apple Developer Program（延後：目前沒有 iPhone，先做 Android；約在 M5 前 1～2 週申請）
 - [x] 申請 Google Play Console 開發者帳號
 - [x] 建立 Firebase 專案 `anybooking`（單一專案，dev／prod 以不同 App 區分；只用 Cloud Messaging）
-- [ ] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo）
+- [x] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo，Project ID `xvjorlbgdhtwujfaaqka`）
 - [x] 購買網域：anybooking.page（Cloudflare）
 - [x] 決定 Bundle ID：`com.jc7003.anybooking`（dev：`com.jc7003.anybooking.dev`）
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI

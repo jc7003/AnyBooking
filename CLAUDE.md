@@ -28,7 +28,7 @@ dart run build_runner build --delete-conflicting-outputs   # 產生 freezed / ri
 flutter analyze
 flutter test
 flutter test test/<path>_test.dart --plain-name "<test name>"   # 單一測試
-flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/dev.json
+flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/local.json   # 連本機 Supabase；env/dev.json 連雲端 dev
 
 # 部署
 supabase db push --linked

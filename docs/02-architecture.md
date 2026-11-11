@@ -134,7 +134,10 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 
 - Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），Firebase 專案 ID `anybooking-eee7b`。Android 設定檔 `google-services.json` 放在 `app/android/app/src/<flavor>/`（不進版控）
 
-- Supabase URL / publishable key（新版 Supabase 對 anon key 的名稱）以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
+- Supabase URL / publishable key（新版 Supabase 對 anon key 的名稱）以 `--dart-define-from-file=env/<檔名>.json` 傳入，env 檔不進版控，提供 `env/example.json`
+  - `env/local.json`：本機 Supabase（Android 模擬器用 `http://10.0.2.2:54321`）
+  - `env/dev.json`：雲端 `anybooking-dev`
+  - `env/prod.json`：雲端 `anybooking-prod`
 - iOS / Android 以 flavor 區分 bundle id：`com.jc7003.anybooking.dev`、`com.jc7003.anybooking`
 
 ## 7. 部署
