@@ -40,5 +40,18 @@
   "logoutConfirmTitle": "確定要登出嗎？",
   "cancel": "取消",
   "loginOr": "或",
-  "loginWithGoogle": "使用 Google 登入"
+  "loginWithGoogle": "使用 Google 登入",
+  "retry": "重試",
+  "onboardingTitle": "建立個人資料",
+  "onboardingIntro": "店家會看到你的名稱，方便確認預約。",
+  "profileNameLabel": "名稱",
+  "profileNameRequired": "請輸入名稱",
+  "profilePhoneLabel": "電話（選填）",
+  "onboardingSubmit": "完成",
+  "settingsProfile": "個人資料",
+  "settingsNotifications": "通知",
+  "settingsCalendarSync": "行事曆同步",
+  "settingsSwitchToMerchant": "切換為店家",
+  "settingsPrivacyPolicy": "隱私權政策",
+  "settingsDeleteAccount": "刪除帳號"
 }

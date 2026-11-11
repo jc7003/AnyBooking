@@ -339,6 +339,84 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'使用 Google 登入'**
   String get loginWithGoogle;
+
+  /// No description provided for @retry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重試'**
+  String get retry;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'建立個人資料'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家會看到你的名稱，方便確認預約。'**
+  String get onboardingIntro;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'名稱'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入名稱'**
+  String get profileNameRequired;
+
+  /// No description provided for @profilePhoneLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'電話（選填）'**
+  String get profilePhoneLabel;
+
+  /// No description provided for @onboardingSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get onboardingSubmit;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In zh, this message translates to:
+  /// **'個人資料'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsCalendarSync.
+  ///
+  /// In zh, this message translates to:
+  /// **'行事曆同步'**
+  String get settingsCalendarSync;
+
+  /// No description provided for @settingsSwitchToMerchant.
+  ///
+  /// In zh, this message translates to:
+  /// **'切換為店家'**
+  String get settingsSwitchToMerchant;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In zh, this message translates to:
+  /// **'隱私權政策'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除帳號'**
+  String get settingsDeleteAccount;
 }
 
 class _AppLocalizationsDelegate

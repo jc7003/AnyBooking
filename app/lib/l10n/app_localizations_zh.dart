@@ -131,4 +131,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginWithGoogle => '使用 Google 登入';
+
+  @override
+  String get retry => '重試';
+
+  @override
+  String get onboardingTitle => '建立個人資料';
+
+  @override
+  String get onboardingIntro => '店家會看到你的名稱，方便確認預約。';
+
+  @override
+  String get profileNameLabel => '名稱';
+
+  @override
+  String get profileNameRequired => '請輸入名稱';
+
+  @override
+  String get profilePhoneLabel => '電話（選填）';
+
+  @override
+  String get onboardingSubmit => '完成';
+
+  @override
+  String get settingsProfile => '個人資料';
+
+  @override
+  String get settingsNotifications => '通知';
+
+  @override
+  String get settingsCalendarSync => '行事曆同步';
+
+  @override
+  String get settingsSwitchToMerchant => '切換為店家';
+
+  @override
+  String get settingsPrivacyPolicy => '隱私權政策';
+
+  @override
+  String get settingsDeleteAccount => '刪除帳號';
 }
