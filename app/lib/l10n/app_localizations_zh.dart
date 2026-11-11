@@ -71,4 +71,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorUnknown => '發生錯誤，請稍後再試';
+
+  @override
+  String get errorInvalidCredentials => 'Email 或密碼錯誤';
+
+  @override
+  String get errorEmailAlreadyRegistered => '此 Email 已經註冊，請直接登入';
+
+  @override
+  String get errorWeakPassword => '密碼至少需要 6 個字元';
+
+  @override
+  String get errorEmailNotConfirmed => '請先到信箱點擊驗證連結';
+
+  @override
+  String get loginTitle => '登入';
+
+  @override
+  String get signUpTitle => '註冊';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => '密碼';
+
+  @override
+  String get loginButton => '登入';
+
+  @override
+  String get signUpButton => '註冊';
+
+  @override
+  String get switchToSignUp => '還沒有帳號？註冊';
+
+  @override
+  String get switchToSignIn => '已經有帳號？登入';
+
+  @override
+  String get emailInvalid => '請輸入正確的 Email';
+
+  @override
+  String get passwordTooShort => '密碼至少需要 6 個字元';
+
+  @override
+  String get signUpConfirmationSent => '已寄出驗證信，請到信箱點擊連結後再登入';
+
+  @override
+  String get logoutButton => '登出';
+
+  @override
+  String get logoutConfirmTitle => '確定要登出嗎？';
+
+  @override
+  String get cancel => '取消';
 }

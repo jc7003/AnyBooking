@@ -219,6 +219,114 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'發生錯誤，請稍後再試'**
   String get errorUnknown;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In zh, this message translates to:
+  /// **'Email 或密碼錯誤'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailAlreadyRegistered.
+  ///
+  /// In zh, this message translates to:
+  /// **'此 Email 已經註冊，請直接登入'**
+  String get errorEmailAlreadyRegistered;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'密碼至少需要 6 個字元'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorEmailNotConfirmed.
+  ///
+  /// In zh, this message translates to:
+  /// **'請先到信箱點擊驗證連結'**
+  String get errorEmailNotConfirmed;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登入'**
+  String get loginTitle;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'註冊'**
+  String get signUpTitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'密碼'**
+  String get passwordLabel;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'登入'**
+  String get loginButton;
+
+  /// No description provided for @signUpButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'註冊'**
+  String get signUpButton;
+
+  /// No description provided for @switchToSignUp.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有帳號？註冊'**
+  String get switchToSignUp;
+
+  /// No description provided for @switchToSignIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'已經有帳號？登入'**
+  String get switchToSignIn;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入正確的 Email'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'密碼至少需要 6 個字元'**
+  String get passwordTooShort;
+
+  /// No description provided for @signUpConfirmationSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已寄出驗證信，請到信箱點擊連結後再登入'**
+  String get signUpConfirmationSent;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'登出'**
+  String get logoutButton;
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定要登出嗎？'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @cancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

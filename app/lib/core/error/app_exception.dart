@@ -17,12 +17,33 @@ class AppException implements Exception {
   /// 業務規則錯誤：RPC 以 `raise exception using errcode = 'P0001', message = '<錯誤碼>'` 拋出。
   static const businessRuleErrcode = 'P0001';
 
+  /// Supabase Auth 錯誤碼 → [AppErrorCode]
+  static const _authCodes = {
+    'invalid_credentials': AppErrorCode.invalidCredentials,
+    'user_already_exists': AppErrorCode.emailAlreadyRegistered,
+    'email_exists': AppErrorCode.emailAlreadyRegistered,
+    'weak_password': AppErrorCode.weakPassword,
+    'email_not_confirmed': AppErrorCode.emailNotConfirmed,
+  };
+
   /// 把 Supabase／網路等任何錯誤轉成 [AppException]。
   factory AppException.from(Object error) {
     return switch (error) {
       AppException() => error,
       PostgrestException(code: businessRuleErrcode, :final message) =>
         AppException(AppErrorCode.fromBackendCode(message), cause: error),
+      AuthRetryableFetchException() => AppException(
+        AppErrorCode.network,
+        cause: error,
+      ),
+      AuthWeakPasswordException() => AppException(
+        AppErrorCode.weakPassword,
+        cause: error,
+      ),
+      AuthException(:final code) => AppException(
+        _authCodes[code] ?? AppErrorCode.unknown,
+        cause: error,
+      ),
       SocketException() ||
       TimeoutException() => AppException(AppErrorCode.network, cause: error),
       _ => AppException(AppErrorCode.unknown, cause: error),

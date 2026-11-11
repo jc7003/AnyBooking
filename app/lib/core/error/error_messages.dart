@@ -17,6 +17,10 @@ extension AppErrorCodeMessage on AppErrorCode {
     AppErrorCode.invalidState => l10n.errorInvalidState,
     AppErrorCode.reasonRequired => l10n.errorReasonRequired,
     AppErrorCode.invalidInput => l10n.errorInvalidInput,
+    AppErrorCode.invalidCredentials => l10n.errorInvalidCredentials,
+    AppErrorCode.emailAlreadyRegistered => l10n.errorEmailAlreadyRegistered,
+    AppErrorCode.weakPassword => l10n.errorWeakPassword,
+    AppErrorCode.emailNotConfirmed => l10n.errorEmailNotConfirmed,
     AppErrorCode.network => l10n.errorNetwork,
     AppErrorCode.unknown => l10n.errorUnknown,
   };
