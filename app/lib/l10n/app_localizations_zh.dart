@@ -125,4 +125,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cancel => '取消';
+
+  @override
+  String get loginOr => '或';
+
+  @override
+  String get loginWithGoogle => '使用 Google 登入';
 }

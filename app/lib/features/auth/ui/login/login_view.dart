@@ -108,6 +108,30 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   : ref.read(loginViewModelProvider.notifier).toggleMode,
               child: Text(isSignIn ? l10n.switchToSignUp : l10n.switchToSignIn),
             ),
+            if (state.googleAvailable) ...[
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(l10n.loginOr),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                key: const Key('login.google'),
+                onPressed: state.isSubmitting
+                    ? null
+                    : ref
+                          .read(loginViewModelProvider.notifier)
+                          .signInWithGoogle,
+                icon: const Icon(Icons.account_circle_outlined),
+                label: Text(l10n.loginWithGoogle),
+              ),
+            ],
           ],
         ),
       ),

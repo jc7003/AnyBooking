@@ -11,6 +11,11 @@ class Env {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
+  /// Google 登入用的 Web 用戶端 ID（可公開）。空字串 = 不提供 Google 登入。
+  static const googleWebClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+  );
+
   static bool get isProd => appEnv == 'prod';
 
   /// 啟動時檢查：設定缺漏、或進入點與 env 檔不一致（例如用 dev 設定跑正式版）時直接中止。

@@ -26,6 +26,9 @@ abstract class LoginState with _$LoginState {
 
     /// 註冊成功但需要先點驗證信
     @Default(false) bool confirmationSent,
+
+    /// 是否顯示 Google 登入按鈕
+    @Default(false) bool googleAvailable,
   }) = _LoginState;
 }
 
@@ -35,14 +38,37 @@ class LoginViewModel extends _$LoginViewModel {
   static const minPasswordLength = 6;
 
   @override
-  LoginState build() => const LoginState();
+  LoginState build() => LoginState(
+    googleAvailable: ref.read(authRepositoryProvider).isGoogleSignInAvailable,
+  );
 
   void toggleMode() {
     state = LoginState(
       mode: state.mode == LoginMode.signIn
           ? LoginMode.signUp
           : LoginMode.signIn,
+      googleAvailable: state.googleAvailable,
     );
+  }
+
+  Future<void> signInWithGoogle() async {
+    if (state.isSubmitting) return;
+    state = state.copyWith(
+      isSubmitting: true,
+      emailError: null,
+      passwordError: null,
+      error: null,
+      confirmationSent: false,
+    );
+    try {
+      // 使用者取消時回傳 false：回到原畫面，不顯示錯誤
+      await ref.read(authRepositoryProvider).signInWithGoogle();
+      if (!ref.mounted) return;
+      state = state.copyWith(isSubmitting: false);
+    } on AppException catch (e) {
+      if (!ref.mounted) return;
+      state = state.copyWith(isSubmitting: false, error: e.code);
+    }
   }
 
   Future<void> submit({required String email, required String password}) async {

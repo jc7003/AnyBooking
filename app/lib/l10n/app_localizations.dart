@@ -327,6 +327,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'取消'**
   String get cancel;
+
+  /// No description provided for @loginOr.
+  ///
+  /// In zh, this message translates to:
+  /// **'或'**
+  String get loginOr;
+
+  /// No description provided for @loginWithGoogle.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用 Google 登入'**
+  String get loginWithGoogle;
 }
 
 class _AppLocalizationsDelegate

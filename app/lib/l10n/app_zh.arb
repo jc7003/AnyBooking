@@ -38,5 +38,7 @@
   "signUpConfirmationSent": "已寄出驗證信，請到信箱點擊連結後再登入",
   "logoutButton": "登出",
   "logoutConfirmTitle": "確定要登出嗎？",
-  "cancel": "取消"
+  "cancel": "取消",
+  "loginOr": "或",
+  "loginWithGoogle": "使用 Google 登入"
 }

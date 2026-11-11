@@ -1,6 +1,9 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthUser;
 
+import '../../../core/config/env.dart';
+import '../../../core/error/app_error_code.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/supabase/supabase_client_provider.dart';
 import '../domain/auth_user.dart';
@@ -29,13 +32,23 @@ abstract interface class AuthRepository {
     required String password,
   });
 
+  /// 是否有設定 Google 登入（env 的 GOOGLE_WEB_CLIENT_ID）
+  bool get isGoogleSignInAvailable;
+
+  /// Google 登入。使用者取消時回傳 false，不視為錯誤。
+  Future<bool> signInWithGoogle();
+
   Future<void> signOut();
 }
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._client);
+  SupabaseAuthRepository(this._client, {required this.googleWebClientId});
 
   final SupabaseClient _client;
+
+  /// Google 登入用的 Web 用戶端 ID；空字串 = 未設定
+  final String googleWebClientId;
+  Future<void>? _googleInit;
 
   GoTrueClient get _auth => _client.auth;
 
@@ -62,7 +75,39 @@ class SupabaseAuthRepository implements AuthRepository {
   });
 
   @override
-  Future<void> signOut() => _guard(_auth.signOut);
+  bool get isGoogleSignInAvailable => googleWebClientId.isNotEmpty;
+
+  @override
+  Future<bool> signInWithGoogle() => _guard(() async {
+    final google = GoogleSignIn.instance;
+    // initialize 只能呼叫一次；serverClientId 讓 Android 回傳 ID token
+    await (_googleInit ??= google.initialize(
+      serverClientId: googleWebClientId,
+    ));
+
+    final GoogleSignInAccount account;
+    try {
+      account = await google.authenticate();
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return false;
+      rethrow;
+    }
+
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw const AppException(AppErrorCode.unknown);
+    await _auth.signInWithIdToken(
+      provider: OAuthProvider.google,
+      idToken: idToken,
+    );
+    return true;
+  });
+
+  @override
+  Future<void> signOut() => _guard(() async {
+    await _auth.signOut();
+    // 下次登入時可以選擇其他 Google 帳號
+    if (_googleInit != null) await GoogleSignIn.instance.signOut();
+  });
 
   static AuthUser? _toAuthUser(User? user) =>
       user == null ? null : AuthUser(id: user.id, email: user.email);
@@ -77,8 +122,10 @@ class SupabaseAuthRepository implements AuthRepository {
 }
 
 @Riverpod(keepAlive: true)
-AuthRepository authRepository(Ref ref) =>
-    SupabaseAuthRepository(ref.watch(supabaseClientProvider));
+AuthRepository authRepository(Ref ref) => SupabaseAuthRepository(
+  ref.watch(supabaseClientProvider),
+  googleWebClientId: Env.googleWebClientId,
+);
 
 /// 目前登入的使用者；登入狀態改變時更新。
 @Riverpod(keepAlive: true)
