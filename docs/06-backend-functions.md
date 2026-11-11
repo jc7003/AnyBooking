@@ -1,0 +1,169 @@
+# 06 後端函式規格
+
+## 1. 共通規則
+
+- 所有 RPC 都是 `security definer`、`set search_path = public`，函式開頭以 `auth.uid()` 取得呼叫者，未登入一律回傳 `NOT_AUTHENTICATED`
+- 錯誤以 `raise exception using errcode = 'P0001', message = '<錯誤碼>'` 拋出，App 端解析 message 對應到中文提示
+- 改變預約狀態的函式一律：`select ... for update` 鎖定 → 檢查狀態 → 更新 → 寫入 `booking_events`
+- 時間參數一律傳 ISO 8601 含時區的 `timestamptz`；日期參數為店家時區的 `date`
+
+### 錯誤碼
+
+| 錯誤碼 | App 顯示 |
+|---|---|
+| `NOT_AUTHENTICATED` | 請重新登入 |
+| `NOT_ALLOWED` | 你沒有權限執行此操作 |
+| `NOT_FOUND` | 找不到資料 |
+| `SERVICE_NOT_AVAILABLE` | 此服務目前無法預約 |
+| `INVALID_SLOT` | 時段不正確 |
+| `OUT_OF_WINDOW` | 此日期尚未開放預約 |
+| `CUTOFF_PASSED` | 已超過此時段的預約截止時間 |
+| `SLOT_UNAVAILABLE` | 此時段已被預約，請選擇其他時段 |
+| `DAILY_LIMIT_REACHED` | 你已達此店家當日的預約上限 |
+| `BLOCKED` | 目前無法預約此店家 |
+| `INVALID_STATE` | 此預約狀態已變更，請重新整理 |
+| `REASON_REQUIRED` | 請填寫原因 |
+| `INVALID_INPUT` | 輸入資料不正確 |
+
+## 2. 時段查詢
+
+### `get_available_slots(p_shop_id, p_service_id, p_date) → jsonb`
+### `get_available_dates(p_shop_id, p_service_id, p_month) → jsonb`
+見 [05 時段計算](05-slot-algorithm.md)。
+
+## 3. 預約操作
+
+### `create_booking(p_shop_id uuid, p_service_id uuid, p_starts_at timestamptz, p_note text) → bookings`
+1. 檢查呼叫者不是此店擁有者（`NOT_ALLOWED`）
+2. 呼叫內部函式 `_check_slot`（與時段查詢共用），對應錯誤碼：
+   `SERVICE_NOT_AVAILABLE`、`BLOCKED`、`INVALID_SLOT`、`OUT_OF_WINDOW`、`CUTOFF_PASSED`、`SLOT_UNAVAILABLE`、`DAILY_LIMIT_REACHED`
+3. 每日上限檢查前，以 `pg_advisory_xact_lock(hashtext(shop_id || customer_id || date))` 鎖住，避免同一位客人同時送出兩筆
+4. INSERT，寫入快照欄位：
+   - `ends_at = starts_at + duration`
+   - `blocked_until = ceil_to_30min(ends_at + buffer)`
+   - `expires_at = least(now() + confirm_timeout_hours, starts_at)`
+5. 捕捉 exclusion violation（SQLSTATE `23P01`）→ `SLOT_UNAVAILABLE`
+6. 若沒有對話，建立 `conversations`
+7. 寫入 `booking_events(event='created')`
+8. 回傳新預約
+
+### `confirm_booking(p_booking_id uuid) → bookings`
+- 呼叫者必須是店家擁有者
+- 狀態必須是 `pending`，且 `now() < expires_at`，否則 `INVALID_STATE`
+- 設定 `status='confirmed'`、`confirmed_at=now()`；event `confirmed`
+
+### `reject_booking(p_booking_id uuid, p_reason text) → bookings`
+- 呼叫者必須是店家擁有者；狀態必須是 `pending`
+- 設定 `status='rejected'`、`cancelled_by='merchant'`、`cancel_reason`、`closed_at`；event `rejected`
+
+### `cancel_booking(p_booking_id uuid, p_reason text) → bookings`
+- 客人：狀態為 `pending` 或 `confirmed`，且 `now() < starts_at`；原因選填
+- 店家：狀態為 `confirmed`，且 `now() < starts_at`；**原因必填**（`REASON_REQUIRED`）。店家要回絕待確認的預約應使用 `reject_booking`
+- 設定 `status='cancelled'`、`cancelled_by`、`cancel_reason`、`closed_at`；event `cancelled`
+
+### `mark_no_show(p_booking_id uuid) → bookings`
+- 呼叫者必須是店家擁有者
+- 狀態為 `confirmed` 或 `completed`，且 `starts_at <= now() < ends_at + 48 小時`
+- event `no_show`
+
+## 4. 請假
+
+### `preview_time_off(p_starts_at timestamptz, p_ends_at timestamptz) → jsonb`
+- 回傳期間內會受影響的預約（`pending`、`confirmed`，且服務時間 `[starts_at, ends_at)` 與請假重疊）
+- 只讀取，不寫入
+
+### `create_time_off(p_starts_at, p_ends_at, p_reason text, p_message_to_customers text) → jsonb`
+1. 呼叫者必須是店家擁有者；`p_ends_at > p_starts_at`；`p_starts_at` 不可早於現在
+2. 鎖定所有受影響的預約
+3. 若有受影響的預約，`p_message_to_customers` 必填（`REASON_REQUIRED`）
+4. 將受影響的預約全部改為 `cancelled`、`cancelled_by='merchant'`、`cancel_reason = p_message_to_customers`；event `cancelled`，payload 註明 `{"source": "time_off"}`
+5. INSERT `time_off`
+6. 回傳 `{ "time_off_id": ..., "cancelled_booking_ids": [...] }`
+
+整個流程在**同一個交易**內完成。流程設計見 [08](08-chat-and-time-off.md)。
+
+### 刪除請假
+店家可以直接 DELETE 尚未開始的 `time_off`（RLS 允許），刪除後時段自動恢復可預約。
+
+## 5. 對話
+
+### `send_message(p_conversation_id uuid, p_body text) → messages`
+- 呼叫者必須是對話參與者
+- 客人被該店封鎖 → `BLOCKED`
+- 更新 `conversations.last_message_at`、`last_message_preview`
+- 新增通知給對方（type `new_message`）
+
+> 也可以讓 App 直接 INSERT `messages`（RLS 限制），再由 trigger 處理後續。**統一用 RPC 比較單純**，建議採用 RPC。
+
+### `mark_conversation_read(p_conversation_id uuid) → void`
+- 依呼叫者身分更新 `customer_last_read_at` 或 `merchant_last_read_at`
+
+### `get_or_create_conversation(p_shop_id uuid) → conversations`
+- 只有在客人與店家**曾經有過預約**時才能建立，否則 `NOT_ALLOWED`
+
+## 6. 通知與裝置
+
+### `register_device(p_fcm_token text, p_platform text) → void`
+- `upsert`：token 已存在但屬於其他使用者時，改為屬於目前使用者（同一支手機換帳號登入）
+
+### `unregister_device(p_fcm_token text) → void`
+- 登出時呼叫
+
+### `mark_notifications_read(p_ids bigint[]) → void`
+- 傳入空陣列代表全部標為已讀
+
+## 7. 帳號
+
+### `delete_my_account() → void`
+1. 取消所有未來的 `pending`、`confirmed` 預約（`cancelled_by='system'`），通知對方
+2. 若擁有店家：`is_published=false`
+3. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar，設定 `deleted_at`
+4. 刪除 devices
+5. 最後由 Edge Function（需要 service role）呼叫 `auth.admin.deleteUser`
+
+> 預約與對話紀錄保留（對方仍需看到歷史），但個資已匿名化。
+
+## 8. Trigger
+
+| Trigger | 時機 | 動作 |
+|---|---|---|
+| `on_auth_user_created` | `auth.users` AFTER INSERT | 建立 `profiles` |
+| `on_shop_created` | `shops` AFTER INSERT | 建立預設 `shop_settings`、產生 `share_code` |
+| `on_booking_event` | `booking_events` AFTER INSERT | 依事件寫入 `notifications` 與系統 `messages`（見 [04 §3](04-booking-state-machine.md)） |
+| `set_updated_at` | 各表 BEFORE UPDATE | 更新 `updated_at` |
+
+## 9. 排程任務（pg_cron）
+
+| 名稱 | 頻率 | 動作 |
+|---|---|---|
+| `expire_pending_bookings` | 每分鐘 | `pending` 且 `expires_at <= now()` → `expired`，event `expired` |
+| `complete_finished_bookings` | 每 5 分鐘 | `confirmed` 且 `ends_at <= now()` → `completed`，event `completed` |
+| `notify_expiring_soon` | 每 5 分鐘 | `pending` 且 `expires_at - now() <= 1h`，且 `expires_at - created_at > 1h` → event `expiring_soon`（唯一索引保證只發一次） |
+| `send_reminders` | 每 5 分鐘 | `confirmed` 且開始前 ≤ 24h → `reminded_24h`（若下單時已不足 24h 則跳過）；開始前 ≤ 1h → `reminded_1h` |
+| `cleanup_old_notifications` | 每天 03:00 | 刪除 90 天前的已讀通知 |
+
+- 每個排程本身都是一個 SQL 函式，方便測試；排程只負責呼叫
+- 處理時使用 `for update skip locked`，避免與 RPC 互相等待
+
+## 10. Edge Functions
+
+### `send-push`
+- 觸發：Database Webhook，`notifications` AFTER INSERT
+- 流程：
+  1. 以 service role 查詢 `devices where user_id = record.user_id`
+  2. 以 FCM HTTP v1 API 發送，payload：
+     ```json
+     {
+       "notification": { "title": "...", "body": "..." },
+       "data": { "route": "/bookings/<id>", "type": "booking_confirmed", "notification_id": "123" },
+       "apns": { "payload": { "aps": { "sound": "default", "badge": 1 } } }
+     }
+     ```
+  3. 回應 `UNREGISTERED` 或 `INVALID_ARGUMENT` → 刪除該 token
+  4. 更新 `notifications.push_sent_at`
+- Secrets：`FCM_SERVICE_ACCOUNT`（JSON）、`FCM_PROJECT_ID`
+- 驗證 webhook 來源：檢查自訂 header 中的共享密鑰
+
+### `delete-account`
+- 由 App 在 `delete_my_account()` 成功後呼叫
+- 以 service role 刪除 auth 使用者
