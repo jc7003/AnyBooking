@@ -1,0 +1,125 @@
+# 02 系統架構
+
+## 1. 架構圖
+
+```
+┌─────────────── Flutter App（iOS / Android）───────────────┐
+│  supabase_flutter                 firebase_messaging（只收推播）│
+└──────┬──────────────────────────────────────▲────────────┘
+       │ 讀寫資料 / RPC / Realtime 訂閱          │ 推播
+┌──────▼──────────────── Supabase ─────────────┼────────────┐
+│  Auth            Email / Google / Apple        │            │
+│  PostgreSQL      資料表 + RLS                   │            │
+│  ├ RPC 函式      所有有商業規則的寫入            │            │
+│  ├ Trigger       狀態變化 → notifications、系統訊息          │
+│  └ pg_cron       逾時失效、標記完成、提醒                    │
+│  Realtime        對話訊息、預約列表、通知                    │
+│  Storage         店家照片、大頭貼                            │
+│  Edge Functions  send-push ─────────────────────► FCM ┘      │
+└────────────────────────────────────────────────────────────┘
+
+┌────────── 靜態網站（Vercel 或 Cloudflare Pages）──────────┐
+│  /privacy  /terms                                          │
+│  /.well-known/apple-app-site-association                   │
+│  /.well-known/assetlinks.json                              │
+│  /s/<share_code>   店家分享頁                              │
+└────────────────────────────────────────────────────────────┘
+```
+
+## 2. 分工原則
+
+| 類型 | 做法 | 例子 |
+|---|---|---|
+| 單純讀取 | App 直接查詢資料表，靠 RLS 限制範圍 | 店家資料、服務列表、我的預約 |
+| 無規則的自有資料寫入 | App 直接寫入資料表，靠 RLS 限制 | 修改個人資料、服務項目、營業時間、設定 |
+| **有商業規則的寫入** | **只能透過 RPC 函式**，資料表本身禁止 App 直接寫入 | 建立／確認／取消預約、請假 |
+| 呼叫外部服務 | Edge Function | 發送 FCM 推播 |
+| 定時工作 | pg_cron | 逾時失效、標記完成、提醒 |
+
+**鐵則**：`bookings`、`time_off`、`messages`（系統訊息）、`notifications` 這幾張表，App **不能直接 INSERT / UPDATE / DELETE**，一律經由 RPC 或 trigger 寫入。
+
+## 3. 通知流程
+
+```
+RPC 改變預約狀態
+  └→ 寫入 booking_events（事件紀錄）
+       └→ trigger：寫入 notifications（給對方）+ messages（系統訊息）
+            └→ Database Webhook（INSERT on notifications）
+                 └→ Edge Function `send-push`
+                      └→ 查 devices 取得 FCM token → FCM HTTP v1 API
+                           └→ token 失效（UNREGISTERED）→ 刪除該 token
+```
+
+## 4. Repo 結構
+
+```
+/app                         Flutter
+  lib/
+    main_dev.dart / main_prod.dart
+    app/                     router、theme、DI
+    core/                    supabase client、錯誤處理、時間工具、共用元件
+    features/
+      auth/  shop/  booking/  slots/  settings/
+      chat/  notifications/  calendar_sync/  profile/
+        data/                repository、DTO
+        domain/              model
+        presentation/        畫面、widget、provider
+  test/
+/supabase
+  config.toml
+  migrations/                依時間排序的 SQL（只新增，不修改已套用的檔案）
+  functions/send-push/       Edge Function（TypeScript）
+  seed.sql                   本機開發用的假資料
+  tests/                     pgTAP 測試
+/web                         靜態網站
+/docs                        規格文件
+```
+
+## 5. Flutter 套件
+
+| 用途 | 套件 |
+|---|---|
+| 後端 | `supabase_flutter` |
+| 狀態管理 | `flutter_riverpod`、`riverpod_annotation` |
+| 路由 / deep link | `go_router` |
+| Model | `freezed`、`json_serializable` |
+| 推播 | `firebase_core`、`firebase_messaging`、`flutter_local_notifications` |
+| 行事曆寫入 | `device_calendar`（靜默寫入，需權限） |
+| 月曆 UI | `table_calendar` |
+| 時間 / 時區 | `intl`、`timezone` |
+| 本機儲存 | `shared_preferences`（行事曆同步對照表、使用者偏好） |
+| Apple 登入 | `sign_in_with_apple` |
+| Google 登入 | `google_sign_in` |
+| QR Code | `qr_flutter` |
+
+> 套件版本與 API 以 pub.dev 最新文件為準，加入前先確認仍有維護。
+
+## 6. 環境
+
+| 環境 | Supabase 專案 | Firebase 專案 | App 進入點 |
+|---|---|---|---|
+| local | Supabase CLI（Docker） | dev | `main_dev.dart` |
+| dev | `barber-booking-dev`（Tokyo） | dev | `main_dev.dart` |
+| prod | `barber-booking-prod`（Tokyo，Pro 方案） | prod | `main_prod.dart` |
+
+- Supabase URL / anon key 以 `--dart-define-from-file=env/dev.json` 傳入，env 檔不進版控，提供 `env/example.json`
+- iOS / Android 以 flavor 區分 bundle id：`com.<you>.barberbooking.dev`、`com.<you>.barberbooking`
+
+## 7. 部署
+
+| 項目 | 指令 / 方式 |
+|---|---|
+| 資料庫 | `supabase db push --linked` |
+| Edge Function | `supabase functions deploy send-push` |
+| Edge Function 密鑰 | `supabase secrets set FCM_SERVICE_ACCOUNT=...` |
+| 網站 | push 到 main 時由 Vercel / Cloudflare Pages 自動部署 |
+| App | 先 TestFlight / Google Play 封閉測試，之後再正式上架 |
+
+之後可以加 GitHub Actions：PR 時跑 `flutter analyze`、`flutter test`、`supabase test db`。
+
+## 8. 安全
+
+- App 只持有 anon key；service role key 只放在 Edge Function secrets
+- RPC 函式使用 `security definer`，函式內一律以 `auth.uid()` 驗證身分，並設定 `set search_path = public`
+- 每張表都必須啟用 RLS，沒有 policy 就等於全部拒絕
+- RLS 必須有 pgTAP 測試，例如「客人 A 不能讀取客人 B 的預約」
