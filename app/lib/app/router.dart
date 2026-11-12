@@ -7,7 +7,10 @@ import '../features/profile/domain/profile.dart';
 import '../core/widgets/placeholder_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/booking/domain/booking_draft.dart';
+import '../features/booking/ui/confirm/confirm_booking_view.dart';
 import '../features/booking/ui/slot_picker/slot_picker_view.dart';
+import '../features/booking/ui/submitted/booking_submitted_view.dart';
 import '../features/explore/ui/home/home_view.dart';
 import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
@@ -93,6 +96,20 @@ GoRouter router(Ref ref) {
           // 沒帶服務時畫面會顯示「此服務目前無法預約」
           serviceId: state.uri.queryParameters['service'] ?? '',
         ),
+      ),
+      GoRoute(
+        path: '/shops/:shopId/book/confirm',
+        // 選好的時段由 C04 以 extra 傳入；直接開啟網址（沒有 extra）時回到店家頁
+        redirect: (_, state) => state.extra is BookingDraft
+            ? null
+            : Routes.shop(state.pathParameters['shopId']!),
+        builder: (_, state) =>
+            ConfirmBookingView(draft: state.extra! as BookingDraft),
+      ),
+      GoRoute(
+        path: '/bookings/:id/submitted',
+        builder: (_, state) =>
+            BookingSubmittedView(bookingId: state.pathParameters['id']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),

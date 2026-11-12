@@ -310,5 +310,32 @@
   "dayClosed": "公休",
   "dayOutOfWindow": "尚未開放預約",
   "dayLimitReached": "你已預約此店家當天的時段",
-  "dayBlocked": "目前無法預約此店家"
+  "dayBlocked": "目前無法預約此店家",
+  "confirmTitle": "確認預約",
+  "confirmShop": "店家",
+  "confirmService": "服務",
+  "confirmTime": "時間",
+  "confirmPrice": "價格",
+  "confirmNoteLabel": "備註（選填）",
+  "confirmRuleHint": "店家將於 {deadline} 前確認，逾時未確認將自動取消",
+  "@confirmRuleHint": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmSubmit": "送出預約",
+  "confirmBackToSlots": "重新選擇時段",
+  "submittedTitle": "預約已送出",
+  "submittedWaiting": "等待店家確認，期限 {deadline}",
+  "@submittedWaiting": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "submittedViewBooking": "查看預約",
+  "submittedBackHome": "回首頁"
 }

@@ -1137,6 +1137,84 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'目前無法預約此店家'**
   String get dayBlocked;
+
+  /// No description provided for @confirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'確認預約'**
+  String get confirmTitle;
+
+  /// No description provided for @confirmShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家'**
+  String get confirmShop;
+
+  /// No description provided for @confirmService.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務'**
+  String get confirmService;
+
+  /// No description provided for @confirmTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'時間'**
+  String get confirmTime;
+
+  /// No description provided for @confirmPrice.
+  ///
+  /// In zh, this message translates to:
+  /// **'價格'**
+  String get confirmPrice;
+
+  /// No description provided for @confirmNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'備註（選填）'**
+  String get confirmNoteLabel;
+
+  /// No description provided for @confirmRuleHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家將於 {deadline} 前確認，逾時未確認將自動取消'**
+  String confirmRuleHint(String deadline);
+
+  /// No description provided for @confirmSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出預約'**
+  String get confirmSubmit;
+
+  /// No description provided for @confirmBackToSlots.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新選擇時段'**
+  String get confirmBackToSlots;
+
+  /// No description provided for @submittedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約已送出'**
+  String get submittedTitle;
+
+  /// No description provided for @submittedWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待店家確認，期限 {deadline}'**
+  String submittedWaiting(String deadline);
+
+  /// No description provided for @submittedViewBooking.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看預約'**
+  String get submittedViewBooking;
+
+  /// No description provided for @submittedBackHome.
+  ///
+  /// In zh, this message translates to:
+  /// **'回首頁'**
+  String get submittedBackHome;
 }
 
 class _AppLocalizationsDelegate

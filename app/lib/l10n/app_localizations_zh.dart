@@ -564,4 +564,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dayBlocked => '目前無法預約此店家';
+
+  @override
+  String get confirmTitle => '確認預約';
+
+  @override
+  String get confirmShop => '店家';
+
+  @override
+  String get confirmService => '服務';
+
+  @override
+  String get confirmTime => '時間';
+
+  @override
+  String get confirmPrice => '價格';
+
+  @override
+  String get confirmNoteLabel => '備註（選填）';
+
+  @override
+  String confirmRuleHint(String deadline) {
+    return '店家將於 $deadline 前確認，逾時未確認將自動取消';
+  }
+
+  @override
+  String get confirmSubmit => '送出預約';
+
+  @override
+  String get confirmBackToSlots => '重新選擇時段';
+
+  @override
+  String get submittedTitle => '預約已送出';
+
+  @override
+  String submittedWaiting(String deadline) {
+    return '等待店家確認，期限 $deadline';
+  }
+
+  @override
+  String get submittedViewBooking => '查看預約';
+
+  @override
+  String get submittedBackHome => '回首頁';
 }

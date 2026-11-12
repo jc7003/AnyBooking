@@ -27,4 +27,11 @@ abstract final class Routes {
 
   /// C05 確認預約（選好的時段以 GoRouter extra 傳入）
   static String bookConfirm(String shopId) => '/shops/$shopId/book/confirm';
+
+  /// C06 預約已送出
+  static String bookingSubmitted(String bookingId) =>
+      '/bookings/$bookingId/submitted';
+
+  /// C08 預約詳情（客人）
+  static String bookingDetail(String bookingId) => '/bookings/$bookingId';
 }
