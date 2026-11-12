@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/error/app_exception.dart';
 import '../../../../core/error/error_messages.dart';
+import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'merchant_setup_view_model.dart';
 
@@ -50,7 +50,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
       body: SafeArea(
         child: switch (async) {
           AsyncData(:final value) => _buildStep(context, value),
-          AsyncError(:final error) => _LoadError(
+          AsyncError(:final error) => LoadErrorView(
             error: error,
             onRetry: () => ref.invalidate(merchantSetupViewModelProvider),
           ),
@@ -168,14 +168,14 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
       SetupStep.name => FilledButton(
         key: const Key('setup.submitName'),
         onPressed: busy ? null : _submitName,
-        child: busy ? const _Spinner() : Text(l10n.next),
+        child: busy ? const ButtonSpinner() : Text(l10n.next),
       ),
       SetupStep.publish => FilledButton(
         key: const Key('setup.publish'),
         onPressed: busy || !(state.progress?.canPublish ?? false)
             ? null
             : _viewModel.publish,
-        child: busy ? const _Spinner() : Text(l10n.setupPublishButton),
+        child: busy ? const ButtonSpinner() : Text(l10n.setupPublishButton),
       ),
       _ => FilledButton(
         key: const Key('setup.next'),
@@ -214,38 +214,6 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
               Expanded(child: primary),
             ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Spinner extends StatelessWidget {
-  const _Spinner();
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.square(
-    dimension: 20,
-    child: CircularProgressIndicator(strokeWidth: 2),
-  );
-}
-
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.error, required this.onRetry});
-
-  final Object error;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(AppException.from(error).code.message(l10n)),
-          const SizedBox(height: 12),
-          FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
         ],
       ),
     );
