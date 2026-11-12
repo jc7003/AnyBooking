@@ -1,6 +1,7 @@
 import 'package:anybooking/app/app.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
+import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ import 'package:anybooking/features/shop/data/shop_repository.dart';
 
 import 'helpers/fake_app_mode_repository.dart';
 import 'helpers/fake_auth_repository.dart';
+import 'helpers/fake_booking_repository.dart';
 import 'helpers/fake_profile_repository.dart';
 import 'helpers/fake_shop_repository.dart';
 
@@ -35,6 +37,7 @@ Future<FakeAuthRepository> pumpApp(
         appModeRepositoryProvider.overrideWithValue(
           modes ?? FakeAppModeRepository(),
         ),
+        bookingRepositoryProvider.overrideWithValue(FakeBookingRepository()),
       ],
       child: const AnyBookingApp(),
     ),

@@ -9,6 +9,9 @@ class FakeBookingRepository implements BookingRepository {
 
   List<Booking> bookings;
   Map<String, String> names = {};
+
+  /// cancel 時記錄的取消方（客人畫面的測試用 customer、店家畫面用 merchant）
+  BookingActor cancelActor = BookingActor.customer;
   AppException? nextError;
   final calls = <String>[];
 
@@ -83,9 +86,7 @@ class FakeBookingRepository implements BookingRepository {
     Iterable<String> customerIds,
   ) async {
     _throwIfNeeded();
-    return {
-      for (final id in customerIds) id: ?names[id],
-    };
+    return {for (final id in customerIds) id: ?names[id]};
   }
 
   @override
@@ -118,7 +119,11 @@ class FakeBookingRepository implements BookingRepository {
     _throwIfNeeded();
     return _replace(
       bookingId,
-      (b) => b.copyWith(status: BookingStatus.cancelled, cancelReason: reason),
+      (b) => b.copyWith(
+        status: BookingStatus.cancelled,
+        cancelledBy: cancelActor,
+        cancelReason: reason,
+      ),
     );
   }
 
