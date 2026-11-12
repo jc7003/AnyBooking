@@ -140,9 +140,9 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
   - `env/prod.json`：雲端 `anybooking-prod`
 - iOS / Android 以 flavor 區分 bundle id：`com.jc7003.anybooking.dev`、`com.jc7003.anybooking`
 - Android release 簽章（upload key）：
-  - keystore 放在專案外（開發者電腦 `~/keystores/anybooking-upload.jks`），並另外備份；遺失就無法用同一把 key 更新 App
-  - 簽章資訊寫在 `app/android/key.properties`（`storeFile`、`storePassword`、`keyAlias`、`keyPassword`），不進版控，範本為 `app/android/key.properties.example`
-  - 沒有 `key.properties` 時 release 退回 debug 簽章，方便沒有 keystore 的環境建置
+  - keystore 放在 `app/android/keystore.jks`，**不進版控**，並另外備份；遺失就無法用同一把 key 更新 App
+  - 簽章資訊（含密碼）寫在 `app/android/key.properties`（`storeFile`、`storePassword`、`keyAlias`、`keyPassword`），**進版控**（repo 為 private；沒有 keystore 檔，密碼單獨無法簽章）。`storeFile` 相對於 `app/android/`
+  - 找不到 keystore 檔時 release 退回 debug 簽章，方便沒有 keystore 的環境建置
 
 ### 6.1 Google 登入設定
 

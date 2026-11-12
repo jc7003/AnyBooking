@@ -64,7 +64,8 @@ supabase functions deploy send-push
   - `docs: ...`、`chore: ...`、`refactor: ...`、`ci: ...`
   - scope：`db`、`rpc`、`cron`、`push`、`app`、`booking`、`slots`、`chat`、`calendar`、`web`、`auth`
 - commit 前要確認：測試通過、`flutter analyze` 無錯誤
-- 不要 commit 任何密鑰（`.env`、`google-services.json`、`GoogleService-Info.plist`、service account）
+- 不要 commit 任何密鑰（`.env`、`google-services.json`、`GoogleService-Info.plist`、service account、`*.jks` keystore）
+  - 例外：`app/android/key.properties`（keystore 密碼）依開發者決定進版控（見 `docs/02-architecture.md §6`）
 - 未經使用者同意，不要 `push --force`、不要改寫已推送的歷史
 
 ## 資料庫（/supabase）
