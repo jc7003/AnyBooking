@@ -57,6 +57,17 @@ RPC 改變預約狀態
                            └→ token 失效（UNREGISTERED）→ 刪除該 token
 ```
 
+### 3.1 Realtime（畫面即時更新）
+
+| 表 | 訂閱條件 | 使用的畫面 |
+|---|---|---|
+| `bookings` | 客人：`customer_id = 自己`；店家：`shop_id = 自己的店` | C07、C08、M02、M03、M04 |
+| `messages`、`conversations` | 見 [08 §1](08-chat-and-time-off.md) | S05、S06 |
+| `notifications` | `user_id = 自己`（[07](07-notifications-calendar.md)） | S04 |
+
+- 表要加入 publication `supabase_realtime`（migration）。Realtime 會套用 RLS，使用者只會收到自己讀得到的資料列
+- 收到事件**只當作提示**：畫面一律重新查詢，不直接使用事件內容（與推播相同）
+
 ## 4. Repo 結構
 
 ```
@@ -121,6 +132,7 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | Apple 登入 | `sign_in_with_apple` |
 | Google 登入 | `google_sign_in` |
 | QR Code | `qr_flutter` |
+| 開啟地圖導航、撥號 | `url_launcher` |
 
 > 套件版本與 API 以 pub.dev 最新文件為準，加入前先確認仍有維護。
 
