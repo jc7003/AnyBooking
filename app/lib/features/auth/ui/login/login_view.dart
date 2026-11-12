@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/error/error_messages.dart';
+import '../../../../core/input/email_input.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'login_view_model.dart';
 
@@ -55,6 +56,9 @@ class _LoginViewState extends ConsumerState<LoginView> {
               key: const Key('login.email'),
               controller: _email,
               keyboardType: TextInputType.emailAddress,
+              inputFormatters: emailInputFormatters,
+              autocorrect: false,
+              enableSuggestions: false,
               autofillHints: const [AutofillHints.email],
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
