@@ -63,7 +63,7 @@
 | [x] 4.4 | SQL：`create_booking` | **G1～G10 全部通過**，包含併發測試 |
 | [x] 4.5 | SQL：`confirm_booking`、`reject_booking`、`cancel_booking`、`mark_no_show` | [04 §2](04-booking-state-machine.md) 每個轉換的允許與禁止情況都有測試 |
 | [x] 4.6 | App：C02 搜尋、C03 店家頁 | — |
-| 4.7 | App：C04 選擇時段（月曆 + 時段格 + day_status 提示） | — |
+| [x] 4.7 | App：C04 選擇時段（月曆 + 時段格 + day_status 提示） | — |
 | 4.8 | App：C05 確認預約、C06 已送出 | 錯誤碼都有對應提示 |
 | 4.9 | App：C07 我的預約、C08 預約詳情（客人） | 各狀態的操作按鈕正確 |
 | 4.10 | App：M02 今日、M03 預約列表、M04 預約詳情（店家） | 確認／拒絕／取消可以操作 |
