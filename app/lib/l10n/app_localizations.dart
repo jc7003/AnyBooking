@@ -417,6 +417,114 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'刪除帳號'**
   String get settingsDeleteAccount;
+
+  /// No description provided for @next.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一步'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一步'**
+  String get back;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'建立店家'**
+  String get setupTitle;
+
+  /// No description provided for @setupStepLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'步驟 {current}/{total}'**
+  String setupStepLabel(int current, int total);
+
+  /// No description provided for @setupNameTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'店名'**
+  String get setupNameTitle;
+
+  /// No description provided for @setupNameIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'客人會在搜尋與店家頁看到這個名稱。'**
+  String get setupNameIntro;
+
+  /// No description provided for @shopNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'店名'**
+  String get shopNameLabel;
+
+  /// No description provided for @shopNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入店名'**
+  String get shopNameRequired;
+
+  /// No description provided for @setupServicesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務項目'**
+  String get setupServicesTitle;
+
+  /// No description provided for @setupHoursTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'營業時間'**
+  String get setupHoursTitle;
+
+  /// No description provided for @setupRulesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約規則'**
+  String get setupRulesTitle;
+
+  /// No description provided for @setupRulesSkip.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳過，使用預設值'**
+  String get setupRulesSkip;
+
+  /// No description provided for @setupPublishTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開店家'**
+  String get setupPublishTitle;
+
+  /// No description provided for @setupPublishIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開後，客人就可以搜尋並預約你的店。'**
+  String get setupPublishIntro;
+
+  /// No description provided for @setupPublishNeedService.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少 1 個上架中的服務'**
+  String get setupPublishNeedService;
+
+  /// No description provided for @setupPublishNeedHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'至少 1 個營業時段'**
+  String get setupPublishNeedHours;
+
+  /// No description provided for @setupPublishButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開'**
+  String get setupPublishButton;
+
+  /// No description provided for @setupPublishLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍後再公開'**
+  String get setupPublishLater;
 }
 
 class _AppLocalizationsDelegate

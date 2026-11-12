@@ -170,4 +170,60 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsDeleteAccount => '刪除帳號';
+
+  @override
+  String get next => '下一步';
+
+  @override
+  String get back => '上一步';
+
+  @override
+  String get setupTitle => '建立店家';
+
+  @override
+  String setupStepLabel(int current, int total) {
+    return '步驟 $current/$total';
+  }
+
+  @override
+  String get setupNameTitle => '店名';
+
+  @override
+  String get setupNameIntro => '客人會在搜尋與店家頁看到這個名稱。';
+
+  @override
+  String get shopNameLabel => '店名';
+
+  @override
+  String get shopNameRequired => '請輸入店名';
+
+  @override
+  String get setupServicesTitle => '服務項目';
+
+  @override
+  String get setupHoursTitle => '營業時間';
+
+  @override
+  String get setupRulesTitle => '預約規則';
+
+  @override
+  String get setupRulesSkip => '跳過，使用預設值';
+
+  @override
+  String get setupPublishTitle => '公開店家';
+
+  @override
+  String get setupPublishIntro => '公開後，客人就可以搜尋並預約你的店。';
+
+  @override
+  String get setupPublishNeedService => '至少 1 個上架中的服務';
+
+  @override
+  String get setupPublishNeedHours => '至少 1 個營業時段';
+
+  @override
+  String get setupPublishButton => '公開';
+
+  @override
+  String get setupPublishLater => '稍後再公開';
 }

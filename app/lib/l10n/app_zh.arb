@@ -53,5 +53,33 @@
   "settingsCalendarSync": "行事曆同步",
   "settingsSwitchToMerchant": "切換為店家",
   "settingsPrivacyPolicy": "隱私權政策",
-  "settingsDeleteAccount": "刪除帳號"
+  "settingsDeleteAccount": "刪除帳號",
+  "next": "下一步",
+  "back": "上一步",
+  "setupTitle": "建立店家",
+  "setupStepLabel": "步驟 {current}/{total}",
+  "@setupStepLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupNameTitle": "店名",
+  "setupNameIntro": "客人會在搜尋與店家頁看到這個名稱。",
+  "shopNameLabel": "店名",
+  "shopNameRequired": "請輸入店名",
+  "setupServicesTitle": "服務項目",
+  "setupHoursTitle": "營業時間",
+  "setupRulesTitle": "預約規則",
+  "setupRulesSkip": "跳過，使用預設值",
+  "setupPublishTitle": "公開店家",
+  "setupPublishIntro": "公開後，客人就可以搜尋並預約你的店。",
+  "setupPublishNeedService": "至少 1 個上架中的服務",
+  "setupPublishNeedHours": "至少 1 個營業時段",
+  "setupPublishButton": "公開",
+  "setupPublishLater": "稍後再公開"
 }
