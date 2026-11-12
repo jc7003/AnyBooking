@@ -9,6 +9,8 @@ import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
 import '../features/booking/domain/booking_draft.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
+import '../features/booking/ui/detail/booking_detail_view.dart';
+import '../features/booking/ui/my_bookings/my_bookings_view.dart';
 import '../features/booking/ui/slot_picker/slot_picker_view.dart';
 import '../features/booking/ui/submitted/booking_submitted_view.dart';
 import '../features/explore/ui/home/home_view.dart';
@@ -120,7 +122,23 @@ GoRouter router(Ref ref) {
               GoRoute(path: Routes.home, builder: (_, _) => const HomeView()),
             ],
           ),
-          _placeholderBranch(Routes.bookings, (l10n) => l10n.navMyBookings),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.bookings,
+                builder: (_, _) => const MyBookingsView(),
+                routes: [
+                  // C08：在「我的預約」分頁內開啟，保留底部導覽列
+                  GoRoute(
+                    path: ':id',
+                    builder: (_, state) => BookingDetailView(
+                      bookingId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
           _placeholderBranch(Routes.chats, (l10n) => l10n.navChats),
           StatefulShellBranch(
             routes: [

@@ -1215,6 +1215,186 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'回首頁'**
   String get submittedBackHome;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待確認'**
+  String get statusPending;
+
+  /// No description provided for @statusConfirmed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已確認'**
+  String get statusConfirmed;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'未成立'**
+  String get statusRejected;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'已逾時'**
+  String get statusExpired;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消'**
+  String get statusCancelled;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已完成'**
+  String get statusCompleted;
+
+  /// No description provided for @statusNoShow.
+  ///
+  /// In zh, this message translates to:
+  /// **'未到場'**
+  String get statusNoShow;
+
+  /// No description provided for @remainingUnderMinute.
+  ///
+  /// In zh, this message translates to:
+  /// **'不到 1 分鐘'**
+  String get remainingUnderMinute;
+
+  /// No description provided for @remainingMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分'**
+  String remainingMinutes(int minutes);
+
+  /// No description provided for @remainingHoursMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時 {minutes} 分'**
+  String remainingHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @bookingsUpcoming.
+  ///
+  /// In zh, this message translates to:
+  /// **'即將到來'**
+  String get bookingsUpcoming;
+
+  /// No description provided for @bookingsPast.
+  ///
+  /// In zh, this message translates to:
+  /// **'過去'**
+  String get bookingsPast;
+
+  /// No description provided for @bookingsUpcomingEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有即將到來的預約'**
+  String get bookingsUpcomingEmpty;
+
+  /// No description provided for @bookingsPastEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有過去的預約'**
+  String get bookingsPastEmpty;
+
+  /// No description provided for @bookingDetailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約詳情'**
+  String get bookingDetailTitle;
+
+  /// No description provided for @bookingPendingDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待店家確認，剩 {remaining}（期限 {deadline}）'**
+  String bookingPendingDetail(String remaining, String deadline);
+
+  /// No description provided for @bookingRejectedDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家無法接受此預約'**
+  String get bookingRejectedDetail;
+
+  /// No description provided for @bookingRejectedWithReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家無法接受此預約：{reason}'**
+  String bookingRejectedWithReason(String reason);
+
+  /// No description provided for @bookingExpiredDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家未於期限內回應，時段已釋放'**
+  String get bookingExpiredDetail;
+
+  /// No description provided for @bookingCancelledByMe.
+  ///
+  /// In zh, this message translates to:
+  /// **'你已取消此預約'**
+  String get bookingCancelledByMe;
+
+  /// No description provided for @bookingCancelledByShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家已取消預約'**
+  String get bookingCancelledByShop;
+
+  /// No description provided for @bookingCancelledByShopWithReason.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家已取消預約：{reason}'**
+  String bookingCancelledByShopWithReason(String reason);
+
+  /// No description provided for @bookingOpenMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'地圖導航'**
+  String get bookingOpenMap;
+
+  /// No description provided for @bookingRebook.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新預約'**
+  String get bookingRebook;
+
+  /// No description provided for @bookingBookAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次預約'**
+  String get bookingBookAgain;
+
+  /// No description provided for @bookingCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消預約'**
+  String get bookingCancel;
+
+  /// No description provided for @bookingCancelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定要取消預約嗎？'**
+  String get bookingCancelTitle;
+
+  /// No description provided for @bookingCancelReasonOptional.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因（選填）'**
+  String get bookingCancelReasonOptional;
+
+  /// No description provided for @bookingCancelKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'不取消'**
+  String get bookingCancelKeep;
+
+  /// No description provided for @bookingCancelConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定取消'**
+  String get bookingCancelConfirm;
 }
 
 class _AppLocalizationsDelegate

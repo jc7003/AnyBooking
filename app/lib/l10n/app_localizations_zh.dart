@@ -607,4 +607,104 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get submittedBackHome => '回首頁';
+
+  @override
+  String get statusPending => '待確認';
+
+  @override
+  String get statusConfirmed => '已確認';
+
+  @override
+  String get statusRejected => '未成立';
+
+  @override
+  String get statusExpired => '已逾時';
+
+  @override
+  String get statusCancelled => '已取消';
+
+  @override
+  String get statusCompleted => '已完成';
+
+  @override
+  String get statusNoShow => '未到場';
+
+  @override
+  String get remainingUnderMinute => '不到 1 分鐘';
+
+  @override
+  String remainingMinutes(int minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String remainingHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String get bookingsUpcoming => '即將到來';
+
+  @override
+  String get bookingsPast => '過去';
+
+  @override
+  String get bookingsUpcomingEmpty => '目前沒有即將到來的預約';
+
+  @override
+  String get bookingsPastEmpty => '還沒有過去的預約';
+
+  @override
+  String get bookingDetailTitle => '預約詳情';
+
+  @override
+  String bookingPendingDetail(String remaining, String deadline) {
+    return '等待店家確認，剩 $remaining（期限 $deadline）';
+  }
+
+  @override
+  String get bookingRejectedDetail => '店家無法接受此預約';
+
+  @override
+  String bookingRejectedWithReason(String reason) {
+    return '店家無法接受此預約：$reason';
+  }
+
+  @override
+  String get bookingExpiredDetail => '店家未於期限內回應，時段已釋放';
+
+  @override
+  String get bookingCancelledByMe => '你已取消此預約';
+
+  @override
+  String get bookingCancelledByShop => '店家已取消預約';
+
+  @override
+  String bookingCancelledByShopWithReason(String reason) {
+    return '店家已取消預約：$reason';
+  }
+
+  @override
+  String get bookingOpenMap => '地圖導航';
+
+  @override
+  String get bookingRebook => '重新預約';
+
+  @override
+  String get bookingBookAgain => '再次預約';
+
+  @override
+  String get bookingCancel => '取消預約';
+
+  @override
+  String get bookingCancelTitle => '確定要取消預約嗎？';
+
+  @override
+  String get bookingCancelReasonOptional => '原因（選填）';
+
+  @override
+  String get bookingCancelKeep => '不取消';
+
+  @override
+  String get bookingCancelConfirm => '確定取消';
 }
