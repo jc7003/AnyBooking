@@ -11,40 +11,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
-
-class FakeShopSettingsRepository implements ShopSettingsRepository {
-  FakeShopSettingsRepository(this.stored);
-
-  ShopSettings stored;
-  AppException? nextError;
-  var updateCount = 0;
-
-  @override
-  Future<ShopSettings> fetch(String shopId) async => stored;
-
-  @override
-  Future<ShopSettings> update(ShopSettings settings) async {
-    updateCount++;
-    final error = nextError;
-    if (error != null) {
-      nextError = null;
-      throw error;
-    }
-    return stored = settings;
-  }
-}
+import '../../helpers/fake_shop_settings_repository.dart';
 
 /// 預設值（docs/01 §2.3）
-const defaults = ShopSettings(
-  shopId: 'shop-1',
-  bookingWindowMonths: 3,
-  bufferMinutes: 10,
-  leadTimeMode: LeadTimeMode.minutesBefore,
-  leadTimeMinutes: 120,
-  leadTimePrevDayAt: '21:00:00',
-  confirmTimeoutHours: 12,
-  dailyLimitPerCustomer: 1,
-);
+const defaults = defaultShopSettings;
 
 void main() {
   late FakeShopSettingsRepository repository;
