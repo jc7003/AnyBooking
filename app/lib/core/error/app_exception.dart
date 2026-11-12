@@ -44,6 +44,15 @@ class AppException implements Exception {
         _authCodes[code] ?? AppErrorCode.unknown,
         cause: error,
       ),
+      // Storage：權限不足、檔案太大或格式不允許
+      StorageException(statusCode: '403') => AppException(
+        AppErrorCode.notAllowed,
+        cause: error,
+      ),
+      StorageException(statusCode: '413' || '415') => AppException(
+        AppErrorCode.invalidInput,
+        cause: error,
+      ),
       SocketException() ||
       TimeoutException() => AppException(AppErrorCode.network, cause: error),
       _ => AppException(AppErrorCode.unknown, cause: error),
