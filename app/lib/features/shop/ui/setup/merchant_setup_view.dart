@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../hours/business_hours_view.dart';
+import '../hours/business_hours_view_model.dart';
 import '../services/services_view.dart';
 import 'merchant_setup_view_model.dart';
 
@@ -67,7 +69,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
     final (title, content) = switch (state.step) {
       SetupStep.name => (l10n.setupNameTitle, _nameStep(context, state)),
       SetupStep.services => (l10n.setupServicesTitle, const ServicesEditor()),
-      SetupStep.hours => (l10n.setupHoursTitle, _placeholder(context)),
+      SetupStep.hours => (l10n.setupHoursTitle, const BusinessHoursEditor()),
       SetupStep.rules => (l10n.setupRulesTitle, _placeholder(context)),
       SetupStep.publish => (
         l10n.setupPublishTitle,
@@ -127,7 +129,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
     );
   }
 
-  /// 營業時間／規則的編輯元件在 M3.4～M3.5 嵌入
+  /// 預約規則的編輯元件在 M3.5 嵌入
   Widget _placeholder(BuildContext context) =>
       Center(child: Text(AppLocalizations.of(context).comingSoon));
 
@@ -163,6 +165,10 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
   Widget _bottomBar(BuildContext context, MerchantSetupState state) {
     final l10n = AppLocalizations.of(context);
     final busy = state.isSubmitting;
+    // 營業時間有未儲存的變更時不能前往下一步，避免設定遺失
+    final hoursUnsaved =
+        state.step == SetupStep.hours &&
+        (ref.watch(businessHoursViewModelProvider).value?.isDirty ?? false);
     final canGoBack = state.step.index > SetupStep.services.index;
 
     final Widget primary = switch (state.step) {
@@ -180,7 +186,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
       ),
       _ => FilledButton(
         key: const Key('setup.next'),
-        onPressed: busy ? null : _viewModel.next,
+        onPressed: busy || hoursUnsaved ? null : _viewModel.next,
         child: Text(l10n.next),
       ),
     };
