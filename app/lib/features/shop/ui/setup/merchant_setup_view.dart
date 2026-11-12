@@ -6,6 +6,7 @@ import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../hours/business_hours_view.dart';
 import '../hours/business_hours_view_model.dart';
+import '../rules/rules_view.dart';
 import '../services/services_view.dart';
 import 'merchant_setup_view_model.dart';
 
@@ -70,7 +71,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
       SetupStep.name => (l10n.setupNameTitle, _nameStep(context, state)),
       SetupStep.services => (l10n.setupServicesTitle, const ServicesEditor()),
       SetupStep.hours => (l10n.setupHoursTitle, const BusinessHoursEditor()),
-      SetupStep.rules => (l10n.setupRulesTitle, _placeholder(context)),
+      SetupStep.rules => (l10n.setupRulesTitle, const RulesEditor()),
       SetupStep.publish => (
         l10n.setupPublishTitle,
         _publishStep(context, state),
@@ -128,10 +129,6 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
       ],
     );
   }
-
-  /// 預約規則的編輯元件在 M3.5 嵌入
-  Widget _placeholder(BuildContext context) =>
-      Center(child: Text(AppLocalizations.of(context).comingSoon));
 
   Widget _publishStep(BuildContext context, MerchantSetupState state) {
     final l10n = AppLocalizations.of(context);

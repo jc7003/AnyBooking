@@ -12,6 +12,7 @@ import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
 import '../features/settings/ui/settings/settings_view.dart';
 import '../features/shop/ui/hours/business_hours_view.dart';
 import '../features/shop/ui/profile/shop_profile_view.dart';
+import '../features/shop/ui/rules/rules_view.dart';
 import '../features/shop/ui/services/services_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
 import '../l10n/app_localizations.dart';
@@ -33,6 +34,7 @@ abstract final class Routes {
   static const merchantProfile = '/merchant/profile';
   static const merchantServices = '/merchant/services';
   static const merchantHours = '/merchant/hours';
+  static const merchantRules = '/merchant/rules';
 }
 
 @Riverpod(keepAlive: true)
@@ -76,6 +78,7 @@ GoRouter router(Ref ref) {
         path: Routes.merchantHours,
         builder: (_, _) => const BusinessHoursView(),
       ),
+      GoRoute(path: Routes.merchantRules, builder: (_, _) => const RulesView()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
             CustomerShell(navigationShell: shell),
