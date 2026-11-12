@@ -60,7 +60,7 @@
 | [x] 4.1 | SQL：`ceil_to_30min` 等時間工具 | pgTAP |
 | [x] 4.2 | SQL：`_check_slot` + `get_available_slots` | **[05 §3](05-slot-algorithm.md) A～F 全部案例通過 pgTAP** |
 | [x] 4.3 | SQL：`get_available_dates` | pgTAP |
-| 4.4 | SQL：`create_booking` | **G1～G10 全部通過**，包含併發測試 |
+| [x] 4.4 | SQL：`create_booking` | **G1～G10 全部通過**，包含併發測試 |
 | 4.5 | SQL：`confirm_booking`、`reject_booking`、`cancel_booking`、`mark_no_show` | [04 §2](04-booking-state-machine.md) 每個轉換的允許與禁止情況都有測試 |
 | 4.6 | App：C02 搜尋、C03 店家頁 | — |
 | 4.7 | App：C04 選擇時段（月曆 + 時段格 + day_status 提示） | — |
