@@ -707,4 +707,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bookingCancelConfirm => '確定取消';
+
+  @override
+  String get customerUnknown => '客人';
+
+  @override
+  String get dialogBack => '返回';
+
+  @override
+  String todayTitle(String date) {
+    return '今日 $date';
+  }
+
+  @override
+  String todayPendingHeader(int count) {
+    return '待確認 ($count)';
+  }
+
+  @override
+  String get todayPendingEmpty => '目前沒有待確認的預約';
+
+  @override
+  String get todayScheduleHeader => '今日行程';
+
+  @override
+  String get todayScheduleEmpty => '今天沒有行程';
+
+  @override
+  String todayRemaining(String remaining) {
+    return '剩 $remaining';
+  }
+
+  @override
+  String todayBreak(String until) {
+    return '休息（至 $until）';
+  }
+
+  @override
+  String get merchantConfirm => '確認';
+
+  @override
+  String get merchantReject => '拒絕';
+
+  @override
+  String get merchantRejectTitle => '拒絕這筆預約？';
+
+  @override
+  String get merchantReasonOptional => '原因（選填，會告訴客人）';
+
+  @override
+  String get merchantCancelTitle => '取消這筆預約？';
+
+  @override
+  String get merchantReasonRequired => '原因（必填，會告訴客人）';
+
+  @override
+  String get merchantMarkNoShow => '標記未到場';
+
+  @override
+  String get merchantNoShowConfirm => '確定要把這筆預約標記為未到場嗎？';
+
+  @override
+  String get merchantNoNote => '沒有備註';
+
+  @override
+  String merchantPendingDetail(String remaining, String deadline) {
+    return '請在 $deadline 前確認（剩 $remaining），逾時將自動取消';
+  }
+
+  @override
+  String merchantReasonLabel(String reason) {
+    return '原因：$reason';
+  }
+
+  @override
+  String get merchantBookingsPending => '待確認';
+
+  @override
+  String get merchantBookingsFilterDate => '依日期篩選';
 }

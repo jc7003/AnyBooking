@@ -1395,6 +1395,138 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'確定取消'**
   String get bookingCancelConfirm;
+
+  /// No description provided for @customerUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'客人'**
+  String get customerUnknown;
+
+  /// No description provided for @dialogBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回'**
+  String get dialogBack;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日 {date}'**
+  String todayTitle(String date);
+
+  /// No description provided for @todayPendingHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'待確認 ({count})'**
+  String todayPendingHeader(int count);
+
+  /// No description provided for @todayPendingEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有待確認的預約'**
+  String get todayPendingEmpty;
+
+  /// No description provided for @todayScheduleHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日行程'**
+  String get todayScheduleHeader;
+
+  /// No description provided for @todayScheduleEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天沒有行程'**
+  String get todayScheduleEmpty;
+
+  /// No description provided for @todayRemaining.
+  ///
+  /// In zh, this message translates to:
+  /// **'剩 {remaining}'**
+  String todayRemaining(String remaining);
+
+  /// No description provided for @todayBreak.
+  ///
+  /// In zh, this message translates to:
+  /// **'休息（至 {until}）'**
+  String todayBreak(String until);
+
+  /// No description provided for @merchantConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'確認'**
+  String get merchantConfirm;
+
+  /// No description provided for @merchantReject.
+  ///
+  /// In zh, this message translates to:
+  /// **'拒絕'**
+  String get merchantReject;
+
+  /// No description provided for @merchantRejectTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'拒絕這筆預約？'**
+  String get merchantRejectTitle;
+
+  /// No description provided for @merchantReasonOptional.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因（選填，會告訴客人）'**
+  String get merchantReasonOptional;
+
+  /// No description provided for @merchantCancelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消這筆預約？'**
+  String get merchantCancelTitle;
+
+  /// No description provided for @merchantReasonRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因（必填，會告訴客人）'**
+  String get merchantReasonRequired;
+
+  /// No description provided for @merchantMarkNoShow.
+  ///
+  /// In zh, this message translates to:
+  /// **'標記未到場'**
+  String get merchantMarkNoShow;
+
+  /// No description provided for @merchantNoShowConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定要把這筆預約標記為未到場嗎？'**
+  String get merchantNoShowConfirm;
+
+  /// No description provided for @merchantNoNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'沒有備註'**
+  String get merchantNoNote;
+
+  /// No description provided for @merchantPendingDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'請在 {deadline} 前確認（剩 {remaining}），逾時將自動取消'**
+  String merchantPendingDetail(String remaining, String deadline);
+
+  /// No description provided for @merchantReasonLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因：{reason}'**
+  String merchantReasonLabel(String reason);
+
+  /// No description provided for @merchantBookingsPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待確認'**
+  String get merchantBookingsPending;
+
+  /// No description provided for @merchantBookingsFilterDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'依日期篩選'**
+  String get merchantBookingsFilterDate;
 }
 
 class _AppLocalizationsDelegate

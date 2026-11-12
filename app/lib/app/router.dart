@@ -10,6 +10,9 @@ import '../features/auth/ui/login/login_view.dart';
 import '../features/booking/domain/booking_draft.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
 import '../features/booking/ui/detail/booking_detail_view.dart';
+import '../features/booking/ui/merchant/detail/merchant_booking_detail_view.dart';
+import '../features/booking/ui/merchant/list/merchant_bookings_view.dart';
+import '../features/booking/ui/merchant/today/today_view.dart';
 import '../features/booking/ui/my_bookings/my_bookings_view.dart';
 import '../features/booking/ui/slot_picker/slot_picker_view.dart';
 import '../features/booking/ui/submitted/booking_submitted_view.dart';
@@ -86,6 +89,12 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(path: Routes.merchantRules, builder: (_, _) => const RulesView()),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchView()),
+      // M04：「今日」與「預約」兩個分頁都會開啟，所以放在分頁外（全螢幕）
+      GoRoute(
+        path: '/merchant/bookings/:id',
+        builder: (_, state) =>
+            MerchantBookingDetailView(bookingId: state.pathParameters['id']!),
+      ),
       GoRoute(
         path: '/shops/:shopId',
         builder: (_, state) =>
@@ -148,11 +157,21 @@ GoRouter router(Ref ref) {
               ),
             ],
           ),
-          // M02、M03 在 M4 之後實作
-          _placeholderBranch(Routes.merchantToday, (l10n) => l10n.navToday),
-          _placeholderBranch(
-            Routes.merchantBookings,
-            (l10n) => l10n.navMerchantBookings,
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.merchantToday,
+                builder: (_, _) => const TodayView(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.merchantBookings,
+                builder: (_, _) => const MerchantBookingsView(),
+              ),
+            ],
           ),
         ],
       ),

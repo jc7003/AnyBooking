@@ -408,5 +408,72 @@
   "bookingCancelTitle": "確定要取消預約嗎？",
   "bookingCancelReasonOptional": "原因（選填）",
   "bookingCancelKeep": "不取消",
-  "bookingCancelConfirm": "確定取消"
+  "bookingCancelConfirm": "確定取消",
+  "customerUnknown": "客人",
+  "dialogBack": "返回",
+  "todayTitle": "今日 {date}",
+  "@todayTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayPendingHeader": "待確認 ({count})",
+  "@todayPendingHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPendingEmpty": "目前沒有待確認的預約",
+  "todayScheduleHeader": "今日行程",
+  "todayScheduleEmpty": "今天沒有行程",
+  "todayRemaining": "剩 {remaining}",
+  "@todayRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "todayBreak": "休息（至 {until}）",
+  "@todayBreak": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantConfirm": "確認",
+  "merchantReject": "拒絕",
+  "merchantRejectTitle": "拒絕這筆預約？",
+  "merchantReasonOptional": "原因（選填，會告訴客人）",
+  "merchantCancelTitle": "取消這筆預約？",
+  "merchantReasonRequired": "原因（必填，會告訴客人）",
+  "merchantMarkNoShow": "標記未到場",
+  "merchantNoShowConfirm": "確定要把這筆預約標記為未到場嗎？",
+  "merchantNoNote": "沒有備註",
+  "merchantPendingDetail": "請在 {deadline} 前確認（剩 {remaining}），逾時將自動取消",
+  "@merchantPendingDetail": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantReasonLabel": "原因：{reason}",
+  "@merchantReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "merchantBookingsPending": "待確認",
+  "merchantBookingsFilterDate": "依日期篩選"
 }
