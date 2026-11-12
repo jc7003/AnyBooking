@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../services/services_view.dart';
 import 'merchant_setup_view_model.dart';
 
 /// M01 建立店家（/merchant/setup）：店名 → 服務 → 營業時間 → 預約規則 → 公開。
@@ -65,7 +66,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
     final total = SetupStep.values.length;
     final (title, content) = switch (state.step) {
       SetupStep.name => (l10n.setupNameTitle, _nameStep(context, state)),
-      SetupStep.services => (l10n.setupServicesTitle, _placeholder(context)),
+      SetupStep.services => (l10n.setupServicesTitle, const ServicesEditor()),
       SetupStep.hours => (l10n.setupHoursTitle, _placeholder(context)),
       SetupStep.rules => (l10n.setupRulesTitle, _placeholder(context)),
       SetupStep.publish => (
@@ -126,7 +127,7 @@ class _MerchantSetupViewState extends ConsumerState<MerchantSetupView> {
     );
   }
 
-  /// 服務／營業時間／規則的編輯元件在 M3.3～M3.5 嵌入
+  /// 營業時間／規則的編輯元件在 M3.4～M3.5 嵌入
   Widget _placeholder(BuildContext context) =>
       Center(child: Text(AppLocalizations.of(context).comingSoon));
 

@@ -11,6 +11,7 @@ import '../features/profile/data/profile_repository.dart';
 import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
 import '../features/settings/ui/settings/settings_view.dart';
 import '../features/shop/ui/profile/shop_profile_view.dart';
+import '../features/shop/ui/services/services_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
 import '../l10n/app_localizations.dart';
 import 'customer_shell.dart';
@@ -29,6 +30,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const merchantSetup = '/merchant/setup';
   static const merchantProfile = '/merchant/profile';
+  static const merchantServices = '/merchant/services';
 }
 
 @Riverpod(keepAlive: true)
@@ -63,6 +65,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.merchantProfile,
         builder: (_, _) => const ShopProfileView(),
+      ),
+      GoRoute(
+        path: Routes.merchantServices,
+        builder: (_, _) => const ServicesView(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
