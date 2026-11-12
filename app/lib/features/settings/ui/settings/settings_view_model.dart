@@ -3,11 +3,24 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../auth/data/auth_repository.dart';
+import '../../../mode/data/app_mode_repository.dart';
+import '../../../shop/data/shop_repository.dart';
 
 part 'settings_view_model.g.dart';
 
-/// S07 設定。目前只有登出；其他項目在 M2.12 之後加入。
-/// 狀態：上一次操作的錯誤（null 表示沒有錯誤）。
+/// 「切換為店家」的結果；View 依結果導向
+enum MerchantSwitchResult {
+  /// 已切換為店家模式 → /merchant/today
+  switched,
+
+  /// 還沒有店家 → M01 建立店家
+  needsSetup,
+
+  /// 失敗（錯誤顯示在畫面上）
+  failed,
+}
+
+/// S07 設定。狀態：上一次操作的錯誤（null 表示沒有錯誤）。
 @riverpod
 class SettingsViewModel extends _$SettingsViewModel {
   @override
@@ -20,5 +33,26 @@ class SettingsViewModel extends _$SettingsViewModel {
     } on AppException catch (e) {
       if (ref.mounted) state = e.code;
     }
+  }
+
+  /// docs/09 §3.4：沒有店家時進入 M01；有店家時切換為店家模式
+  Future<MerchantSwitchResult> switchToMerchant() async {
+    state = null;
+    try {
+      // 重新查詢，避免使用過期的快取（例如剛在別的裝置建立店家）
+      ref.invalidate(myShopProvider);
+      final shop = await ref.read(myShopProvider.future);
+      if (shop == null) return MerchantSwitchResult.needsSetup;
+      await ref.read(currentAppModeProvider.notifier).setMode(AppMode.merchant);
+      return MerchantSwitchResult.switched;
+    } on AppException catch (e) {
+      if (ref.mounted) state = e.code;
+      return MerchantSwitchResult.failed;
+    }
+  }
+
+  Future<void> switchToCustomer() async {
+    state = null;
+    await ref.read(currentAppModeProvider.notifier).setMode(AppMode.customer);
   }
 }

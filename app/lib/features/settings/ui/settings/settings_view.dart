@@ -6,10 +6,12 @@ import '../../../../app/router.dart';
 
 import '../../../../core/error/error_messages.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../mode/data/app_mode_repository.dart';
 import 'settings_view_model.dart';
 
-/// S07 設定（/settings）。目前只有登出可用，其他項目在之後的任務實作：
-/// 個人資料、通知（M5）、行事曆同步（M6）、切換為店家（M3.1 先進入 M01，M3.6 完成切換）、
+/// S07 設定（/settings）。依模式顯示「切換為店家／切換為客人」；
+/// 店家模式另有「店家管理」區塊（docs/09 §3.4）。
+/// 其他項目在之後的任務實作：個人資料、通知（M5）、行事曆同步（M6）、
 /// 隱私權政策（M8.1）、刪除帳號（M8.4）。
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
@@ -37,6 +39,26 @@ class SettingsView extends ConsumerWidget {
     }
   }
 
+  Future<void> _switchToMerchant(BuildContext context, WidgetRef ref) async {
+    final result = await ref
+        .read(settingsViewModelProvider.notifier)
+        .switchToMerchant();
+    if (!context.mounted) return;
+    switch (result) {
+      case MerchantSwitchResult.switched:
+        context.go(Routes.merchantToday);
+      case MerchantSwitchResult.needsSetup:
+        context.push(Routes.merchantSetup);
+      case MerchantSwitchResult.failed:
+        break;
+    }
+  }
+
+  Future<void> _switchToCustomer(BuildContext context, WidgetRef ref) async {
+    await ref.read(settingsViewModelProvider.notifier).switchToCustomer();
+    if (context.mounted) context.go(Routes.home);
+  }
+
   void _comingSoon(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context)
@@ -48,6 +70,8 @@ class SettingsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final error = ref.watch(settingsViewModelProvider);
+    final merchant =
+        ref.watch(currentAppModeProvider).value == AppMode.merchant;
 
     Widget item(IconData icon, String title, {Key? key, VoidCallback? onTap}) =>
         ListTile(
@@ -72,13 +96,54 @@ class SettingsView extends ConsumerWidget {
           item(Icons.person_outline, l10n.settingsProfile),
           item(Icons.notifications_outlined, l10n.settingsNotifications),
           item(Icons.event_outlined, l10n.settingsCalendarSync),
-          item(
-            Icons.storefront_outlined,
-            l10n.settingsSwitchToMerchant,
-            key: const Key('settings.switchToMerchant'),
-            onTap: () => context.push(Routes.merchantSetup),
-          ),
+          if (merchant)
+            item(
+              Icons.person_outline,
+              l10n.settingsSwitchToCustomer,
+              key: const Key('settings.switchToCustomer'),
+              onTap: () => _switchToCustomer(context, ref),
+            )
+          else
+            item(
+              Icons.storefront_outlined,
+              l10n.settingsSwitchToMerchant,
+              key: const Key('settings.switchToMerchant'),
+              onTap: () => _switchToMerchant(context, ref),
+            ),
           item(Icons.privacy_tip_outlined, l10n.settingsPrivacyPolicy),
+          if (merchant) ...[
+            const Divider(),
+            ListTile(
+              title: Text(
+                l10n.merchantManagement,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            item(
+              Icons.storefront_outlined,
+              l10n.shopProfileTitle,
+              key: const Key('settings.merchantProfile'),
+              onTap: () => context.push(Routes.merchantProfile),
+            ),
+            item(
+              Icons.content_cut,
+              l10n.merchantServicesTitle,
+              key: const Key('settings.merchantServices'),
+              onTap: () => context.push(Routes.merchantServices),
+            ),
+            item(
+              Icons.schedule,
+              l10n.merchantHoursTitle,
+              key: const Key('settings.merchantHours'),
+              onTap: () => context.push(Routes.merchantHours),
+            ),
+            item(
+              Icons.rule,
+              l10n.merchantRulesTitle,
+              key: const Key('settings.merchantRules'),
+              onTap: () => context.push(Routes.merchantRules),
+            ),
+          ],
           const Divider(),
           ListTile(
             key: const Key('settings.logout'),
