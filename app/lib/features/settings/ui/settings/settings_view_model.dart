@@ -4,6 +4,7 @@ import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../../mode/data/app_mode_repository.dart';
+import '../../../notifications/data/push_registration.dart';
 import '../../../shop/data/shop_repository.dart';
 
 part 'settings_view_model.g.dart';
@@ -29,6 +30,8 @@ class SettingsViewModel extends _$SettingsViewModel {
   Future<void> signOut() async {
     state = null;
     try {
+      // 登出前移除推播 token（RPC 需要登入狀態）
+      await ref.read(pushRegistrationProvider.notifier).unregister();
       await ref.read(authRepositoryProvider).signOut();
     } on AppException catch (e) {
       if (ref.mounted) state = e.code;
