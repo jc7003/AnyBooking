@@ -16,6 +16,7 @@ import '../../domain/booking.dart';
 import '../../domain/booking_rules.dart';
 import '../booking_text.dart';
 import '../booking_tile.dart';
+import '../reason_dialog.dart';
 import 'booking_detail_view_model.dart';
 
 /// C08 預約詳情（客人，/bookings/:id）
@@ -51,9 +52,13 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
   }
 
   Future<void> _cancel() async {
-    final reason = await showDialog<String>(
-      context: context,
-      builder: (_) => const _CancelDialog(),
+    final l10n = AppLocalizations.of(context);
+    final reason = await showReasonDialog(
+      context,
+      title: l10n.bookingCancelTitle,
+      label: l10n.bookingCancelReasonOptional,
+      confirmLabel: l10n.bookingCancelConfirm,
+      dismissLabel: l10n.bookingCancelKeep,
     );
     if (reason == null || !mounted) return;
     await ref.read(_provider.notifier).cancel(reason);
@@ -243,48 +248,4 @@ class _Info extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       ListTile(leading: Icon(icon), title: Text(text), onTap: onTap);
-}
-
-/// 取消確認：原因選填。按「確定取消」回傳原因（可為空字串），按返回回傳 null
-class _CancelDialog extends StatefulWidget {
-  const _CancelDialog();
-
-  @override
-  State<_CancelDialog> createState() => _CancelDialogState();
-}
-
-class _CancelDialogState extends State<_CancelDialog> {
-  final _reason = TextEditingController();
-
-  @override
-  void dispose() {
-    _reason.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.bookingCancelTitle),
-      content: TextField(
-        key: const Key('cancel.reason'),
-        controller: _reason,
-        decoration: InputDecoration(
-          labelText: l10n.bookingCancelReasonOptional,
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.bookingCancelKeep),
-        ),
-        FilledButton(
-          key: const Key('cancel.confirm'),
-          onPressed: () => Navigator.of(context).pop(_reason.text),
-          child: Text(l10n.bookingCancelConfirm),
-        ),
-      ],
-    );
-  }
 }

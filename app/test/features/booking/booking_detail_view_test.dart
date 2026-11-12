@@ -98,8 +98,8 @@ void main() {
     await pump(tester, testBooking('b'));
     await tester.tap(find.byKey(const Key('detail.cancel')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const Key('cancel.reason')), '臨時有事');
-    await tester.tap(find.byKey(const Key('cancel.confirm')));
+    await tester.enterText(find.byKey(const Key('reason.field')), '臨時有事');
+    await tester.tap(find.byKey(const Key('reason.confirm')));
     await tester.pumpAndSettle();
     expect(find.text('你已取消此預約'), findsOneWidget);
     expect(find.text('重新預約'), findsOneWidget);
