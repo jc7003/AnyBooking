@@ -525,6 +525,102 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'稍後再公開'**
   String get setupPublishLater;
+
+  /// No description provided for @save.
+  ///
+  /// In zh, this message translates to:
+  /// **'儲存'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已儲存'**
+  String get saved;
+
+  /// No description provided for @shopProfileTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家資料'**
+  String get shopProfileTitle;
+
+  /// No description provided for @shopDescriptionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'介紹（選填）'**
+  String get shopDescriptionLabel;
+
+  /// No description provided for @shopAddressLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址（選填）'**
+  String get shopAddressLabel;
+
+  /// No description provided for @shopPhoneLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'電話（選填）'**
+  String get shopPhoneLabel;
+
+  /// No description provided for @shopCoverAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增封面照'**
+  String get shopCoverAdd;
+
+  /// No description provided for @shopCoverChange.
+  ///
+  /// In zh, this message translates to:
+  /// **'更換封面照'**
+  String get shopCoverChange;
+
+  /// No description provided for @shopPublishedLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開店家'**
+  String get shopPublishedLabel;
+
+  /// No description provided for @shopPublishedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開後，客人就可以搜尋並預約你的店'**
+  String get shopPublishedHint;
+
+  /// No description provided for @shopPublishBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'公開前還需要：'**
+  String get shopPublishBlocked;
+
+  /// No description provided for @merchantManagement.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家管理'**
+  String get merchantManagement;
+
+  /// No description provided for @settingsSwitchToCustomer.
+  ///
+  /// In zh, this message translates to:
+  /// **'切換為客人'**
+  String get settingsSwitchToCustomer;
+
+  /// No description provided for @merchantServicesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務項目'**
+  String get merchantServicesTitle;
+
+  /// No description provided for @merchantHoursTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'營業時間'**
+  String get merchantHoursTitle;
+
+  /// No description provided for @merchantRulesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約規則'**
+  String get merchantRulesTitle;
 }
 
 class _AppLocalizationsDelegate

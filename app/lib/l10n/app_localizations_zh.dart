@@ -226,4 +226,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get setupPublishLater => '稍後再公開';
+
+  @override
+  String get save => '儲存';
+
+  @override
+  String get saved => '已儲存';
+
+  @override
+  String get shopProfileTitle => '店家資料';
+
+  @override
+  String get shopDescriptionLabel => '介紹（選填）';
+
+  @override
+  String get shopAddressLabel => '地址（選填）';
+
+  @override
+  String get shopPhoneLabel => '電話（選填）';
+
+  @override
+  String get shopCoverAdd => '新增封面照';
+
+  @override
+  String get shopCoverChange => '更換封面照';
+
+  @override
+  String get shopPublishedLabel => '公開店家';
+
+  @override
+  String get shopPublishedHint => '公開後，客人就可以搜尋並預約你的店';
+
+  @override
+  String get shopPublishBlocked => '公開前還需要：';
+
+  @override
+  String get merchantManagement => '店家管理';
+
+  @override
+  String get settingsSwitchToCustomer => '切換為客人';
+
+  @override
+  String get merchantServicesTitle => '服務項目';
+
+  @override
+  String get merchantHoursTitle => '營業時間';
+
+  @override
+  String get merchantRulesTitle => '預約規則';
 }

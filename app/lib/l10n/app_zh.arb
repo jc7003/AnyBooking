@@ -81,5 +81,21 @@
   "setupPublishNeedService": "至少 1 個上架中的服務",
   "setupPublishNeedHours": "至少 1 個營業時段",
   "setupPublishButton": "公開",
-  "setupPublishLater": "稍後再公開"
+  "setupPublishLater": "稍後再公開",
+  "save": "儲存",
+  "saved": "已儲存",
+  "shopProfileTitle": "店家資料",
+  "shopDescriptionLabel": "介紹（選填）",
+  "shopAddressLabel": "地址（選填）",
+  "shopPhoneLabel": "電話（選填）",
+  "shopCoverAdd": "新增封面照",
+  "shopCoverChange": "更換封面照",
+  "shopPublishedLabel": "公開店家",
+  "shopPublishedHint": "公開後，客人就可以搜尋並預約你的店",
+  "shopPublishBlocked": "公開前還需要：",
+  "merchantManagement": "店家管理",
+  "settingsSwitchToCustomer": "切換為客人",
+  "merchantServicesTitle": "服務項目",
+  "merchantHoursTitle": "營業時間",
+  "merchantRulesTitle": "預約規則"
 }
