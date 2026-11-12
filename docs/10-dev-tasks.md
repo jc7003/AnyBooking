@@ -120,7 +120,7 @@
 | # | 項目 | 說明 |
 |---|---|---|
 | O1 | 註冊改用 Email 驗證碼 | 目前雲端註冊後要點驗證信的連結（[01](01-requirements.md) §帳號）。改成寄 6 位數驗證碼，在 App 內輸入完成驗證（Supabase `verifyOTP`，Email 範本改用 `{{ .Token }}`）。需先更新 01、09（新增輸入驗證碼的畫面）再實作 |
-| O2 | Email 欄位只能輸入 Email 格式 | 目前已設定 `TextInputType.emailAddress`，但中文輸入法仍可能輸入中文、空白。改為只允許 Email 可用的字元（英數與 `@ . _ % + -`），並關閉自動校正與建議 |
+| [x] O2 | Email 欄位只能輸入 Email 格式 | 目前已設定 `TextInputType.emailAddress`，但中文輸入法仍可能輸入中文、空白。改為只允許 Email 可用的字元（英數與 `@ . _ % + -`），並關閉自動校正與建議 |
 
 ## M9 試營運
 
