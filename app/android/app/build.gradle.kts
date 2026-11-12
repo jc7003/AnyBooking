@@ -6,12 +6,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// release 簽章資訊（不進版控，範本見 android/key.properties.example）
+// release 簽章資訊：android/key.properties（進版控），storeFile 相對於 android/
+// keystore 檔本身不進版控；找不到時 release 退回 debug 簽章
 val keyProperties = Properties().apply {
     val file = rootProject.file("key.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
-val hasReleaseKey = keyProperties.getProperty("storeFile") != null
+val releaseStoreFile = keyProperties.getProperty("storeFile")?.let { rootProject.file(it) }
+val hasReleaseKey = releaseStoreFile?.exists() == true
 
 android {
     namespace = "com.jc7003.anybooking"
@@ -61,7 +63,7 @@ android {
     signingConfigs {
         if (hasReleaseKey) {
             create("release") {
-                storeFile = file(keyProperties.getProperty("storeFile"))
+                storeFile = releaseStoreFile
                 storePassword = keyProperties.getProperty("storePassword")
                 keyAlias = keyProperties.getProperty("keyAlias")
                 keyPassword = keyProperties.getProperty("keyPassword")
@@ -71,7 +73,7 @@ android {
 
     buildTypes {
         release {
-            // 沒有 key.properties 時退回 debug 簽章，方便沒有 keystore 的環境建置
+            // 找不到 keystore 檔時退回 debug 簽章，方便沒有 keystore 的環境建置
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
         }
     }
