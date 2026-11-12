@@ -9,6 +9,7 @@ import '../features/notifications/data/push_messaging.dart';
 import '../features/notifications/domain/push_message.dart';
 import '../features/notifications/domain/push_route.dart';
 import '../l10n/app_localizations.dart';
+import 'open_route.dart';
 import 'router.dart';
 
 /// 收到推播時的行為（docs/07 §2.2）：
@@ -81,7 +82,7 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
     _pending = null;
     // 不在 router 通知監聽者的過程中導航
     scheduleMicrotask(() {
-      if (mounted) unawaited(_router.push(target));
+      if (mounted) openAppRoute(_router, target);
     });
   }
 
