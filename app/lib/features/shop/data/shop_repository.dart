@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/error/app_error_code.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/supabase/supabase_client_provider.dart';
 import '../../auth/data/auth_repository.dart';
@@ -20,6 +23,25 @@ abstract interface class ShopRepository {
   Future<ShopSetupProgress> fetchSetupProgress(String shopId);
 
   Future<Shop> setPublished(String shopId, {required bool published});
+
+  /// M05 店家資料
+  Future<Shop> updateProfile(
+    String shopId, {
+    required String name,
+    String? description,
+    String? address,
+    String? phone,
+  });
+
+  /// 上傳封面照到 `shop-covers/<shopId>/<時間戳>.<副檔名>`，更新 cover_path 後刪除舊檔
+  Future<Shop> uploadCover(
+    Shop shop, {
+    required Uint8List bytes,
+    required String fileExtension,
+  });
+
+  /// 封面的公開網址（bucket 為公開，docs/03 §7.2）
+  String coverUrl(String path);
 }
 
 class SupabaseShopRepository implements ShopRepository {
@@ -84,6 +106,79 @@ class SupabaseShopRepository implements ShopRepository {
             .single();
         return Shop.fromJson(row);
       });
+
+  @override
+  Future<Shop> updateProfile(
+    String shopId, {
+    required String name,
+    String? description,
+    String? address,
+    String? phone,
+  }) => _guard(() async {
+    final row = await _client
+        .from('shops')
+        .update({
+          'name': name,
+          'description': description,
+          'address': address,
+          'phone': phone,
+        })
+        .eq('id', shopId)
+        .select(_columns)
+        .single();
+    return Shop.fromJson(row);
+  });
+
+  static const _coverBucket = 'shop-covers';
+
+  static const _contentTypes = {
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'png': 'image/png',
+    'webp': 'image/webp',
+  };
+
+  @override
+  Future<Shop> uploadCover(
+    Shop shop, {
+    required Uint8List bytes,
+    required String fileExtension,
+  }) => _guard(() async {
+    final ext = fileExtension.toLowerCase();
+    final contentType = _contentTypes[ext];
+    // bucket 也會擋，先在 App 端檢查可以給出明確的錯誤
+    if (contentType == null) {
+      throw const AppException(AppErrorCode.invalidInput);
+    }
+    // 每次用新檔名，避免手機快取到舊圖
+    final path = '${shop.id}/${DateTime.now().millisecondsSinceEpoch}.$ext';
+    final storage = _client.storage.from(_coverBucket);
+    await storage.uploadBinary(
+      path,
+      bytes,
+      fileOptions: FileOptions(contentType: contentType),
+    );
+
+    final row = await _client
+        .from('shops')
+        .update({'cover_path': path})
+        .eq('id', shop.id)
+        .select(_columns)
+        .single();
+
+    // 舊檔刪除失敗不影響結果（只是多佔一點空間）
+    final oldPath = shop.coverPath;
+    if (oldPath != null && oldPath != path) {
+      try {
+        await storage.remove([oldPath]);
+      } catch (_) {}
+    }
+    return Shop.fromJson(row);
+  });
+
+  @override
+  String coverUrl(String path) =>
+      _client.storage.from(_coverBucket).getPublicUrl(path);
 
   static Future<T> _guard<T>(Future<T> Function() action) async {
     try {

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/features/shop/data/shop_repository.dart';
 import 'package:anybooking/features/shop/domain/shop.dart';
@@ -62,6 +64,42 @@ class FakeShopRepository implements ShopRepository {
     shop = updated;
     return updated;
   }
+
+  @override
+  Future<Shop> updateProfile(
+    String shopId, {
+    required String name,
+    String? description,
+    String? address,
+    String? phone,
+  }) async {
+    calls.add('updateProfile:$name:$description:$address:$phone');
+    _throwIfNeeded();
+    final updated = shop!.copyWith(
+      name: name,
+      description: description,
+      address: address,
+      phone: phone,
+    );
+    shop = updated;
+    return updated;
+  }
+
+  @override
+  Future<Shop> uploadCover(
+    Shop shop, {
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    calls.add('uploadCover:${bytes.length}:$fileExtension');
+    _throwIfNeeded();
+    final updated = shop.copyWith(coverPath: '${shop.id}/new.$fileExtension');
+    this.shop = updated;
+    return updated;
+  }
+
+  @override
+  String coverUrl(String path) => 'https://test/$path';
 }
 
 /// 測試用店家
