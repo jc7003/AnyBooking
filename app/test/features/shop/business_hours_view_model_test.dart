@@ -10,30 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_business_hours_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
-
-class FakeBusinessHoursRepository implements BusinessHoursRepository {
-  FakeBusinessHoursRepository(this.stored);
-
-  WeekHours stored;
-  AppException? nextError;
-  var saveCount = 0;
-
-  @override
-  Future<WeekHours> fetch(String shopId) async => stored;
-
-  @override
-  Future<WeekHours> save(WeekHours hours) async {
-    saveCount++;
-    final error = nextError;
-    if (error != null) {
-      nextError = null;
-      throw error;
-    }
-    stored = hours;
-    return hours;
-  }
-}
 
 HourRange r(String open, String close) => HourRange.parse(open, close);
 
