@@ -6,19 +6,39 @@ import 'package:anybooking/features/settings/ui/settings/settings_view_model.dar
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:anybooking/features/mode/data/app_mode_repository.dart';
+import 'package:anybooking/features/shop/data/shop_repository.dart';
+
+import '../../helpers/fake_app_mode_repository.dart';
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_shop_repository.dart';
 
 void main() {
   late FakeAuthRepository repository;
+  late FakeShopRepository shops;
+  late FakeAppModeRepository modes;
   late ProviderContainer container;
 
   setUp(() {
     repository = FakeAuthRepository(signedInAs: const AuthUser(id: 'u1'));
+    shops = FakeShopRepository();
+    modes = FakeAppModeRepository();
     container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        authRepositoryProvider.overrideWithValue(repository),
+        shopRepositoryProvider.overrideWithValue(shops),
+        appModeRepositoryProvider.overrideWithValue(modes),
+      ],
+      retry: (_, _) => null,
     );
     container.listen(settingsViewModelProvider, (_, _) {});
+    // App 中由路由監聽；測試中手動監聽，避免被暫停
+    container.listen(currentAppModeProvider, (_, _) {});
   });
+
+  SettingsViewModel viewModel() =>
+      container.read(settingsViewModelProvider.notifier);
+  Future<AppMode> mode() => container.read(currentAppModeProvider.future);
   tearDown(() => container.dispose());
 
   test('signOut signs the user out', () async {
@@ -33,5 +53,50 @@ void main() {
     await container.read(settingsViewModelProvider.notifier).signOut();
     expect(container.read(settingsViewModelProvider), AppErrorCode.network);
     expect(repository.currentUser, isNotNull);
+  });
+
+  group('mode switch', () {
+    test('defaults to customer mode', () async {
+      shops.shop = testShop();
+      expect(await mode(), AppMode.customer);
+    });
+
+    test('without a shop the user is sent to merchant setup', () async {
+      expect(
+        await viewModel().switchToMerchant(),
+        MerchantSwitchResult.needsSetup,
+      );
+      expect(await mode(), AppMode.customer);
+      expect(modes.stored, isEmpty);
+    });
+
+    test('with a shop switches to merchant mode and remembers it', () async {
+      shops.shop = testShop();
+      expect(
+        await viewModel().switchToMerchant(),
+        MerchantSwitchResult.switched,
+      );
+      expect(await mode(), AppMode.merchant);
+      expect(modes.stored['u1'], AppMode.merchant);
+    });
+
+    test('switching back to customer mode', () async {
+      shops.shop = testShop();
+      await viewModel().switchToMerchant();
+      await viewModel().switchToCustomer();
+      expect(await mode(), AppMode.customer);
+      expect(modes.stored['u1'], AppMode.customer);
+    });
+
+    test('a stored merchant mode is ignored without a shop', () async {
+      modes.stored['u1'] = AppMode.merchant;
+      expect(await mode(), AppMode.customer);
+    });
+
+    test('shop lookup failure shows the error', () async {
+      shops.nextError = const AppException(AppErrorCode.network);
+      expect(await viewModel().switchToMerchant(), MerchantSwitchResult.failed);
+      expect(container.read(settingsViewModelProvider), AppErrorCode.network);
+    });
   });
 }

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:anybooking/features/profile/data/profile_repository.dart';
 
 import 'package:anybooking/features/mode/data/app_mode_repository.dart';
+import 'package:anybooking/features/settings/ui/settings/settings_view.dart';
 import 'package:anybooking/features/shop/data/shop_repository.dart';
 
 import 'helpers/fake_app_mode_repository.dart';
@@ -124,5 +125,80 @@ void main() {
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
+  });
+
+  group('customer / merchant mode (docs/09 §3.4)', () {
+    testWidgets('without a shop, switching opens merchant setup', (
+      tester,
+    ) async {
+      await pumpApp(tester, user: const AuthUser(id: 'u1'));
+      await tester.tap(navTab('設定'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings.switchToMerchant')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '建立店家'), findsOneWidget);
+    });
+
+    testWidgets('with a shop, tabs switch to merchant mode and back', (
+      tester,
+    ) async {
+      final modes = FakeAppModeRepository();
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        shops: FakeShopRepository(shop: testShop(published: true)),
+        modes: modes,
+      );
+      await tester.tap(navTab('設定'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings.switchToMerchant')));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(AppBar, '今日'), findsOneWidget);
+      expect(navTab('今日'), findsOneWidget);
+      expect(navTab('首頁'), findsNothing);
+      expect(modes.stored['u1'], AppMode.merchant);
+
+      await tester.tap(navTab('設定'));
+      await tester.pumpAndSettle();
+      final settingsList = find
+          .descendant(
+            of: find.byType(SettingsView),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      for (final label in ['切換為客人', '店家資料', '服務項目', '營業時間', '預約規則']) {
+        // 設定頁比測試畫面長，先捲動到該項目
+        await tester.scrollUntilVisible(
+          find.text(label),
+          100,
+          scrollable: settingsList,
+        );
+        expect(find.text(label), findsOneWidget, reason: label);
+      }
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('settings.switchToCustomer')),
+        -100,
+        scrollable: settingsList,
+      );
+      await tester.tap(find.byKey(const Key('settings.switchToCustomer')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
+      expect(navTab('今日'), findsNothing);
+    });
+
+    testWidgets('a remembered merchant mode opens on the today tab', (
+      tester,
+    ) async {
+      final modes = FakeAppModeRepository()..stored['u1'] = AppMode.merchant;
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        shops: FakeShopRepository(shop: testShop()),
+        modes: modes,
+      );
+      expect(find.widgetWithText(AppBar, '今日'), findsOneWidget);
+    });
   });
 }
