@@ -170,7 +170,7 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 
 - 驗證信等 Auth 郵件經由 **Resend** 的 SMTP 寄出（Supabase 內建寄信服務只供開發用，有數量限制且常被歸為垃圾郵件）
 - 寄件者：`AnyBooking <noreply@anybooking.page>`；Resend 網域 `anybooking.page`，區域 Tokyo
-- DNS（Cloudflare，DNS only）：CNAME `send`、CNAME `rsend`、TXT `resend._domainkey`（DKIM），由 Resend 自動設定；建議另加 TXT `_dmarc` = `v=DMARC1; p=none;`
+- DNS（Cloudflare，DNS only）：CNAME `send`、CNAME `rsend`、TXT `resend._domainkey`（DKIM），由 Resend 自動設定；TXT `_dmarc` = `v=DMARC1; p=none;`（手動新增，只觀察不擋信）
 - Supabase Dashboard → Authentication → Emails → SMTP：Host `smtp.resend.com`、Port `465`、Username `resend`、Password = Resend API key（Sending access、限定 `anybooking.page`；每個環境各建一把，`supabase-dev`／`supabase-prod`）
 - 本機（Supabase CLI）不經 SMTP，信件在本機郵件測試伺服器（config.toml `[local_smtp]`，`http://127.0.0.1:54324`）查看
 
