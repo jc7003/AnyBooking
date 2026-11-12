@@ -7,7 +7,7 @@
 | S01 | 啟動頁 | `/` | 檢查登入狀態後導向 |
 | S02 | 登入 | `/login` | Email、Google、Apple |
 | S03 | 建立個人資料 | `/onboarding/profile` | 首次登入：名稱、電話（選填） |
-| S04 | 通知中心 | `/notifications` | 通知列表、全部標為已讀 |
+| S04 | 通知中心 | `/notifications` | 通知列表、全部標為已讀；入口是 C01／M02 AppBar 的鈴鐺（含未讀徽章，[07 §2.3](07-notifications-calendar.md)） |
 | S05 | 對話列表 | `/chats` | 依最後訊息時間排序，未讀圓點 |
 | S06 | 聊天室 | `/chats/:conversationId` | 見 [08 §1.7](08-chat-and-time-off.md) |
 | S07 | 設定 | `/settings` | 個人資料、通知、行事曆同步、切換為店家、隱私權政策、登出、刪除帳號 |

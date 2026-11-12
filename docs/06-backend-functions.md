@@ -131,6 +131,9 @@ App 端自行判斷（不是後端錯誤碼）：
 
 ### `mark_notifications_read(p_ids bigint[]) → void`
 - 傳入空陣列代表全部標為已讀
+- 只更新呼叫者自己、尚未讀過的通知（`read_at is null`）
+
+`register_device`、`unregister_device`、`mark_notifications_read` 都需要登入（`NOT_AUTHENTICATED`）；`p_platform` 不是 `ios`／`android`、token 為空 → `INVALID_INPUT`。`unregister_device` 只刪除屬於呼叫者的 token。
 
 ## 7. 帳號
 
@@ -164,11 +167,20 @@ App 端自行判斷（不是後端錯誤碼）：
 
 - 每個排程本身都是一個 SQL 函式，方便測試；排程只負責呼叫
 - 處理時使用 `for update skip locked`，避免與 RPC 互相等待
+- 函式接受 `p_now timestamptz default now()`，回傳處理的筆數；只給 pg_cron 呼叫，不開放給 App
+- 事件的 `actor = 'system'`、`actor_id = null`
+- `expire_pending_bookings` 設定 `closed_at = p_now`；`completed` 不是終止狀態，不設定 `closed_at`
+- `notify_expiring_soon`、`send_reminders` 只處理 `expires_at`／`starts_at` 還在未來的預約；寫入事件時 `on conflict do nothing`（唯一索引 `booking_events_reminder_once`）
+- `send_reminders`：開始前已不足 1 小時才被處理到（例如很晚才確認）時，只發 `reminded_1h`，不補發 `reminded_24h`
+- pg_cron 以 UTC 計時：`cleanup_old_notifications` 排在 `0 19 * * *`（台北 03:00）
 
 ## 10. Edge Functions
 
 ### `send-push`
-- 觸發：Database Webhook，`notifications` AFTER INSERT
+- 觸發：`notifications` AFTER INSERT 的 trigger，以 `pg_net`（`net.http_post`）呼叫 Edge Function，body 與 Supabase Database Webhook 相同：`{ "type": "INSERT", "table": "notifications", "record": {...} }`
+  - 呼叫網址與共享密鑰存在 Supabase Vault：`send_push_url`、`send_push_secret`（每個環境各自設定，不寫在 migration）；**未設定時 trigger 不呼叫**（例如跑 pgTAP 時）
+  - 不用 Dashboard 建立 Database Webhook，因為那樣網址會寫死在資料庫裡，無法用 migration 管理三個環境
+  - Edge Function 關閉 JWT 驗證（`verify_jwt = false`），改以 header `x-webhook-secret` 比對共享密鑰
 - 流程：
   1. 以 service role 查詢 `devices where user_id = record.user_id`
   2. 以 FCM HTTP v1 API 發送，payload：
@@ -181,8 +193,8 @@ App 端自行判斷（不是後端錯誤碼）：
      ```
   3. 回應 `UNREGISTERED` 或 `INVALID_ARGUMENT` → 刪除該 token
   4. 更新 `notifications.push_sent_at`
-- Secrets：`FCM_SERVICE_ACCOUNT`（JSON）、`FCM_PROJECT_ID`
-- 驗證 webhook 來源：檢查自訂 header 中的共享密鑰
+- Secrets：`FCM_SERVICE_ACCOUNT`（JSON，專案 ID 取自其中的 `project_id`）、`PUSH_WEBHOOK_SECRET`（與 Vault 的 `send_push_secret` 相同）
+- `data` 一律是字串（FCM 規定），`notification_id` 轉成字串
 
 ### `delete-account`
 - 由 App 在 `delete_my_account()` 成功後呼叫

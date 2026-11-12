@@ -77,7 +77,7 @@
 | 5.2 | SQL：cron 函式（逾時、完成、即將逾時、提醒） | pgTAP：用固定時間測試；提醒不會重複發送 |
 | 5.3 | 設定 pg_cron 排程 | dev 環境實際觀察到自動失效 |
 | 5.4 | Edge Function `send-push` + Database Webhook | 本機以 curl 觸發可以收到推播 |
-| 5.5 | App：FCM 設定（iOS APNs、Android）、token 註冊 | **真機**收得到推播 |
+| 5.5 | App：FCM 設定（iOS APNs、Android）、token 註冊 | **真機**收得到推播（iOS APNs 延後到申請 Apple Developer 後） |
 | 5.6 | App：前景橫幅、點擊導航、冷啟動導航 | 三種情境都在真機測過 |
 | 5.7 | App：S04 通知中心 + 未讀徽章 | — |
 

@@ -15,8 +15,30 @@
 | `reminder_1h` | 客人 | 預約即將開始 | 14:00 阿哲理髮 剪髮，地址：… | 預約詳情 |
 | `new_message` | 對方 | <寄件者名稱> | <訊息前 50 字> | 對話 |
 
-- 時間一律以**店家時區**格式化，格式 `M/d（E）HH:mm`
+- 時間一律以**店家時區**格式化，格式 `M/d（E）HH:mm`（`booking_created` 的確認期限用 `M/d HH:mm`）
 - 文案集中在 SQL 函式 `render_notification()`，修改時只改一處
+- 客人名稱取 `profiles.display_name`，空字串時顯示「客人」
+
+### 1.1 事件 → 通知（`booking_events` trigger）
+
+| event | 條件 | type | 接收者 | `data.route` |
+|---|---|---|---|---|
+| `created` | | `booking_created` | 店家擁有者 | `/merchant/bookings/<id>` |
+| `confirmed` | | `booking_confirmed` | 客人 | `/bookings/<id>` |
+| `rejected` | | `booking_rejected` | 客人 | `/bookings/<id>` |
+| `expired` | | `booking_expired` | 客人 | `/shops/<shop_id>` |
+| `cancelled` | actor = customer | `booking_cancelled` | 店家擁有者 | `/merchant/bookings/<id>` |
+| `cancelled` | actor = merchant，`payload.source = 'time_off'` | `booking_cancelled_time_off` | 客人 | `/chats/<conversation_id>` |
+| `cancelled` | actor = merchant（其他） | `booking_cancelled` | 客人 | `/bookings/<id>` |
+| `cancelled` | actor = system（帳號刪除） | `booking_cancelled` | 客人與店家擁有者 | 各自的預約詳情 |
+| `expiring_soon` | | `booking_expiring_soon` | 店家擁有者 | `/merchant/bookings/<id>` |
+| `reminded_24h` | | `reminder_24h` | 客人 | `/bookings/<id>` |
+| `reminded_1h` | | `reminder_1h` | 客人 | `/bookings/<id>` |
+| `completed`、`no_show` | | （不通知） | | |
+
+- `notifications.data`：`{ "route": "...", "booking_id": "<id>" }`
+- 沒有原因（`payload.reason`）時，`booking_rejected`、`booking_cancelled` 的內文省略「：<原因>」；店家沒有地址時，`reminder_1h` 省略「，地址：…」
+- 系統訊息（寫入 `messages`）在 M7 對話功能實作（[10](10-dev-tasks.md) 7.2）
 
 ## 2. App 端推播處理
 
@@ -30,7 +52,7 @@
 
 | App 狀態 | 行為 |
 |---|---|
-| 前景 | 不跳系統通知，改用 App 內橫幅（SnackBar 或自訂 banner）；同時重新整理相關資料 |
+| 前景 | 不跳系統通知，改用 App 內橫幅（SnackBar，含「查看」按鈕依 `data.route` 導航）；相關資料由 Realtime 重新整理 |
 | 背景 / 關閉 | 系統顯示通知；點擊後依 `data.route` 用 go_router 導航 |
 | 冷啟動點擊 | `getInitialMessage()` 取得資料，啟動完成後導航 |
 
@@ -38,7 +60,8 @@
 
 ### 2.3 App 內通知中心
 - 讀取 `notifications` 表，依時間倒序，支援分頁
-- 未讀數顯示在底部導覽列的徽章
+- 未讀數顯示在鈴鐺圖示的徽章；鈴鐺放在客人「首頁」（C01）與店家「今日」（M02）的 AppBar，點擊進入 S04（底部導覽列沒有通知分頁）
+- 點擊一則通知：標為已讀，依 `data.route` 導航
 - 以 Realtime 訂閱 `notifications`（`user_id = 自己`）即時更新
 
 ## 3. 行事曆同步
