@@ -67,7 +67,7 @@ create table shop_settings (
                           check (lead_time_minutes in (0,30,60,120,180,360,720,1440)),
   lead_time_prev_day_at   time not null default '21:00',
   confirm_timeout_hours   int  not null default 12 check (confirm_timeout_hours in (1,3,6,12,24,48)),
-  daily_limit_per_customer int check (daily_limit_per_customer between 1 and 10), -- null = 不限制
+  daily_limit_per_customer int default 1 check (daily_limit_per_customer between 1 and 10), -- null = 不限制；預設 1（docs/01 §2.3）
   updated_at              timestamptz not null default now()
 );
 -- 建立 shop 時以 trigger 自動建立一筆預設 shop_settings
