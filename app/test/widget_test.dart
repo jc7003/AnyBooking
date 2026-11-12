@@ -11,6 +11,7 @@ import 'package:anybooking/features/profile/data/profile_repository.dart';
 
 import 'package:anybooking/features/mode/data/app_mode_repository.dart';
 import 'package:anybooking/features/notifications/data/device_repository.dart';
+import 'package:anybooking/features/notifications/data/notification_repository.dart';
 import 'package:anybooking/features/notifications/data/push_messaging.dart';
 import 'package:anybooking/features/notifications/domain/push_message.dart';
 import 'package:anybooking/features/settings/ui/settings/settings_view.dart';
@@ -20,6 +21,7 @@ import 'helpers/fake_app_mode_repository.dart';
 import 'helpers/fake_auth_repository.dart';
 import 'helpers/fake_booking_repository.dart';
 import 'helpers/fake_business_hours_repository.dart';
+import 'helpers/fake_notification_repository.dart';
 import 'helpers/fake_profile_repository.dart';
 import 'helpers/fake_push.dart';
 import 'helpers/fake_shop_repository.dart';
@@ -31,6 +33,7 @@ Future<FakeAuthRepository> pumpApp(
   FakeShopRepository? shops,
   FakeAppModeRepository? modes,
   FakePushMessaging? push,
+  FakeNotificationRepository? notifications,
 }) async {
   final repository = FakeAuthRepository(signedInAs: user);
   await tester.pumpWidget(
@@ -50,6 +53,9 @@ Future<FakeAuthRepository> pumpApp(
         ),
         pushMessagingProvider.overrideWithValue(push ?? FakePushMessaging()),
         deviceRepositoryProvider.overrideWithValue(FakeDeviceRepository()),
+        notificationRepositoryProvider.overrideWithValue(
+          notifications ?? FakeNotificationRepository(),
+        ),
       ],
       child: const AnyBookingApp(),
     ),
@@ -68,6 +74,50 @@ Finder navTab(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
 void main() {
+  testWidgets('bell shows unread count and opens the notification center', (
+    tester,
+  ) async {
+    final notifications = FakeNotificationRepository([
+      testNotification(1, readAt: DateTime.utc(2026)),
+      testNotification(2, title: '新預約待確認'),
+    ]);
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1'),
+      notifications: notifications,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('notifications.bell')),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const Key('notifications.bell')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, '通知'), findsOneWidget);
+    expect(find.text('新預約待確認'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('notification.2')));
+    await tester.pumpAndSettle();
+    expect(notifications.calls, contains('markRead [2]'));
+    expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+  });
+
+  testWidgets('mark all read hides the button', (tester) async {
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1'),
+      notifications: FakeNotificationRepository([testNotification(1)]),
+    );
+    await tester.tap(find.byKey(const Key('notifications.bell')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('notifications.markAllRead')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('notifications.markAllRead')), findsNothing);
+  });
+
   group('push notifications (docs/07 §2.2)', () {
     const message = PushMessage(
       title: '預約已確認',
