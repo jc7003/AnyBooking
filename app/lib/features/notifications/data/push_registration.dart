@@ -56,7 +56,8 @@ class PushRegistration extends _$PushRegistration {
 
   /// 登出「之前」呼叫（RPC 需要登入）：移除伺服器上的 token 並刪除本機 token
   Future<void> unregister() async {
-    await _refresh?.cancel();
+    // 不等待取消完成：取消後就不會再收到 token 更新
+    unawaited(_refresh?.cancel());
     _refresh = null;
     final token = _token;
     _token = null;
