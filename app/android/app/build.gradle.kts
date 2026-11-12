@@ -71,10 +71,15 @@ android {
         }
     }
 
+    // debug 與 release 都用 upload key 簽章（Google 登入只需登記一組 SHA-1）
+    // 找不到 keystore 檔時退回 Android 預設的 debug 簽章，方便沒有 keystore 的環境建置
+    val appSigning = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
     buildTypes {
+        debug {
+            signingConfig = appSigning
+        }
         release {
-            // 找不到 keystore 檔時退回 debug 簽章，方便沒有 keystore 的環境建置
-            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
+            signingConfig = appSigning
         }
     }
 }
