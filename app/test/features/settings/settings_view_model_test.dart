@@ -7,19 +7,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:anybooking/features/mode/data/app_mode_repository.dart';
+import 'package:anybooking/features/notifications/data/device_repository.dart';
+import 'package:anybooking/features/notifications/data/push_messaging.dart';
+import 'package:anybooking/features/notifications/data/push_registration.dart';
 import 'package:anybooking/features/shop/data/shop_repository.dart';
 
 import '../../helpers/fake_app_mode_repository.dart';
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_push.dart';
 import '../../helpers/fake_shop_repository.dart';
 
 void main() {
   late FakeAuthRepository repository;
   late FakeShopRepository shops;
   late FakeAppModeRepository modes;
+  late FakeDeviceRepository devices;
   late ProviderContainer container;
 
   setUp(() {
+    devices = FakeDeviceRepository();
     repository = FakeAuthRepository(signedInAs: const AuthUser(id: 'u1'));
     shops = FakeShopRepository();
     modes = FakeAppModeRepository();
@@ -28,6 +34,8 @@ void main() {
         authRepositoryProvider.overrideWithValue(repository),
         shopRepositoryProvider.overrideWithValue(shops),
         appModeRepositoryProvider.overrideWithValue(modes),
+        pushMessagingProvider.overrideWithValue(FakePushMessaging()),
+        deviceRepositoryProvider.overrideWithValue(devices),
       ],
       retry: (_, _) => null,
     );
@@ -46,6 +54,14 @@ void main() {
     expect(repository.calls, ['signOut']);
     expect(repository.currentUser, isNull);
     expect(container.read(settingsViewModelProvider), isNull);
+  });
+
+  test('signOut removes the push token before signing out', () async {
+    container.listen(pushRegistrationProvider, (_, _) {});
+    await Future<void>.delayed(Duration.zero);
+    await container.read(settingsViewModelProvider.notifier).signOut();
+    expect(devices.calls, ['register token-1 android', 'unregister token-1']);
+    expect(repository.currentUser, isNull);
   });
 
   test('signOut failure is exposed as an error', () async {
