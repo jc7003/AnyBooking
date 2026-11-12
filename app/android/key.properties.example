@@ -1,0 +1,6 @@
+# 複製成 key.properties（不進版控）後填入實際值
+# storeFile 可用絕對路徑；~ 不會展開
+storeFile=/Users/<you>/keystores/anybooking-upload.jks
+storePassword=<keystore 密碼>
+keyAlias=<alias>
+keyPassword=<key 密碼>
