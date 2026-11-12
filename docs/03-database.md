@@ -288,6 +288,21 @@ create index on notifications (user_id, created_at desc);
 ### 7.1 客人看不到別人的預約，但時段計算需要知道哪些時段被佔用
 `get_available_slots` 是 `security definer` 函式，在函式內讀取所有預約，但**只回傳時段，不回傳任何預約資料**。
 
+### 7.2 Storage（照片）
+
+資料表只存 Storage 路徑（`shops.cover_path`、`profiles.avatar_path`），圖片放在 Supabase Storage。
+
+| bucket | 公開 | 路徑 | 寫入（insert／update／delete） |
+|---|---|---|---|
+| `shop-covers` | 是 | `<shop_id>/<時間戳>.<副檔名>` | 該店家的 `owner_id = auth.uid()` |
+| `avatars` | 是 | `<user_id>/<時間戳>.<副檔名>` | 第一層資料夾 = `auth.uid()` |
+
+- **公開 bucket**：讀取不需權限，App 與網站以公開網址直接顯示。路徑含 uuid，無法猜測；但取得網址的人都能看到圖片（大頭貼也是）
+- 每次更換照片用新檔名（避免快取到舊圖），更新欄位後刪除舊檔
+- 限制：單檔 5 MB，只允許 `image/jpeg`、`image/png`、`image/webp`（設定在 bucket）；App 上傳前縮到最長邊 1600px
+- 刪除帳號匿名化時（[06](06-backend-functions.md)），一併刪除該使用者的大頭貼檔案
+- Storage policy 也要有 pgTAP 測試：他人不能寫入別人的資料夾
+
 ## 8. 時間工具函式
 
 ```sql
