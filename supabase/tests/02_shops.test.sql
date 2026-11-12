@@ -45,7 +45,7 @@ select results_eq(
   $$select booking_window_months, buffer_minutes, lead_time_mode::text, lead_time_minutes,
            lead_time_prev_day_at, confirm_timeout_hours, daily_limit_per_customer
       from public.shop_settings$$,
-  $$values (3, 10, 'minutes_before', 120, '21:00'::time, 12, null::int)$$,
+  $$values (3, 10, 'minutes_before', 120, '21:00'::time, 12, 1)$$,
   'creating a shop creates default settings');
 
 update public.shop_settings set buffer_minutes = 15;
