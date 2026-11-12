@@ -25,7 +25,6 @@ app/android/local.properties
 **/service-account*.json
 *.jks
 *.keystore
-**/key.properties
 supabase/.temp/
 supabase/.branches/
 
