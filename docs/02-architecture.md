@@ -139,6 +139,10 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
   - `env/dev.json`：雲端 `anybooking-dev`
   - `env/prod.json`：雲端 `anybooking-prod`
 - iOS / Android 以 flavor 區分 bundle id：`com.jc7003.anybooking.dev`、`com.jc7003.anybooking`
+- Android release 簽章（upload key）：
+  - keystore 放在專案外（開發者電腦 `~/keystores/anybooking-upload.jks`），並另外備份；遺失就無法用同一把 key 更新 App
+  - 簽章資訊寫在 `app/android/key.properties`（`storeFile`、`storePassword`、`keyAlias`、`keyPassword`），不進版控，範本為 `app/android/key.properties.example`
+  - 沒有 `key.properties` 時 release 退回 debug 簽章，方便沒有 keystore 的環境建置
 
 ### 6.1 Google 登入設定
 
@@ -146,7 +150,7 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 - env 檔的 `GOOGLE_WEB_CLIENT_ID`（Web 用戶端 ID，可公開）；未設定時登入頁不顯示 Google 按鈕
 - Google Cloud（Firebase 專案 `anybooking-eee7b` 同一個 GCP 專案）需建立：
   - OAuth 用戶端「網頁應用程式」→ 其 ID 填入 env 與 Supabase
-  - OAuth 用戶端「Android」× 2：package name `com.jc7003.anybooking.dev`／`com.jc7003.anybooking`，各填對應簽章的 SHA-1
+  - OAuth 用戶端「Android」：每個 package name（`com.jc7003.anybooking.dev`／`com.jc7003.anybooking`）× 每把簽章（debug key、upload key；上架後再加 Google Play 應用程式簽署金鑰）各一個，填該簽章的 SHA-1
 - Supabase Dashboard → Authentication → Sign In / Providers → Google：啟用，Client IDs 填 Web 用戶端 ID（多個以逗號分隔），Client Secret 填 Web 用戶端密鑰
 - Apple 登入：延後到申請 Apple Developer 之後
 
