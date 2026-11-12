@@ -17,6 +17,7 @@ import '../../../domain/day_timeline.dart';
 import '../../booking_text.dart';
 import '../../reason_dialog.dart';
 import 'today_view_model.dart';
+import '../../../../notifications/ui/bell/notification_bell.dart';
 
 /// M02 今日（/merchant/today）
 class TodayView extends ConsumerStatefulWidget {
@@ -75,6 +76,7 @@ class _TodayViewState extends ConsumerState<TodayView> {
           final today? => l10n.todayTitle(dateWithWeekday(today, l10n)),
           null => l10n.navToday,
         }),
+        actions: const [NotificationBell()],
       ),
       body: switch (async) {
         // 重新查詢時保留原本的畫面（帶著舊資料的讀取中／錯誤）
