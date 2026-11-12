@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/config/env.dart';
 import '../features/notifications/data/push_registration.dart';
 import '../l10n/app_localizations.dart';
+import 'push_handler.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -36,6 +37,8 @@ class AnyBookingApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) =>
+          PushHandler(child: child ?? const SizedBox.shrink()),
     );
   }
 }

@@ -1527,6 +1527,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'依日期篩選'**
   String get merchantBookingsFilterDate;
+
+  /// 前景推播橫幅的按鈕：開啟相關畫面
+  ///
+  /// In zh, this message translates to:
+  /// **'查看'**
+  String get pushView;
 }
 
 class _AppLocalizationsDelegate

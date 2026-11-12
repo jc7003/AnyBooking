@@ -475,5 +475,9 @@
     }
   },
   "merchantBookingsPending": "待確認",
-  "merchantBookingsFilterDate": "依日期篩選"
+  "merchantBookingsFilterDate": "依日期篩選",
+  "pushView": "查看",
+  "@pushView": {
+    "description": "前景推播橫幅的按鈕：開啟相關畫面"
+  }
 }

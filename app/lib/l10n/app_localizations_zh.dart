@@ -785,4 +785,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantBookingsFilterDate => '依日期篩選';
+
+  @override
+  String get pushView => '查看';
 }
