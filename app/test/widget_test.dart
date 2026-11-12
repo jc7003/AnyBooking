@@ -2,6 +2,7 @@ import 'package:anybooking/app/app.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
+import 'package:anybooking/features/shop/data/business_hours_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,7 @@ import 'package:anybooking/features/shop/data/shop_repository.dart';
 import 'helpers/fake_app_mode_repository.dart';
 import 'helpers/fake_auth_repository.dart';
 import 'helpers/fake_booking_repository.dart';
+import 'helpers/fake_business_hours_repository.dart';
 import 'helpers/fake_profile_repository.dart';
 import 'helpers/fake_shop_repository.dart';
 
@@ -38,6 +40,9 @@ Future<FakeAuthRepository> pumpApp(
           modes ?? FakeAppModeRepository(),
         ),
         bookingRepositoryProvider.overrideWithValue(FakeBookingRepository()),
+        businessHoursRepositoryProvider.overrideWithValue(
+          FakeBusinessHoursRepository(),
+        ),
       ],
       child: const AnyBookingApp(),
     ),
@@ -45,6 +50,12 @@ Future<FakeAuthRepository> pumpApp(
   await tester.pumpAndSettle();
   return repository;
 }
+
+/// M02 的標題是「今日 M/d（E）」
+Finder todayAppBar() => find.descendant(
+  of: find.byType(AppBar),
+  matching: find.textContaining(RegExp(r'^今日 \d+/\d+')),
+);
 
 Finder navTab(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -157,7 +168,7 @@ void main() {
       await tester.tap(find.byKey(const Key('settings.switchToMerchant')));
       await tester.pumpAndSettle();
 
-      expect(find.widgetWithText(AppBar, '今日'), findsOneWidget);
+      expect(todayAppBar(), findsOneWidget);
       expect(navTab('今日'), findsOneWidget);
       expect(navTab('首頁'), findsNothing);
       expect(modes.stored['u1'], AppMode.merchant);
@@ -201,7 +212,7 @@ void main() {
         shops: FakeShopRepository(shop: testShop()),
         modes: modes,
       );
-      expect(find.widgetWithText(AppBar, '今日'), findsOneWidget);
+      expect(todayAppBar(), findsOneWidget);
     });
   });
 }
