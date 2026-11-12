@@ -97,5 +97,63 @@
   "settingsSwitchToCustomer": "切換為客人",
   "merchantServicesTitle": "服務項目",
   "merchantHoursTitle": "營業時間",
-  "merchantRulesTitle": "預約規則"
+  "merchantRulesTitle": "預約規則",
+  "delete": "刪除",
+  "servicesEmpty": "還沒有服務項目",
+  "servicesAdd": "新增服務",
+  "serviceEditTitle": "編輯服務",
+  "serviceNewTitle": "新增服務",
+  "serviceNameLabel": "名稱",
+  "serviceNameRequired": "請輸入名稱",
+  "serviceDurationLabel": "時長",
+  "servicePriceLabel": "價格（選填）",
+  "servicePriceInvalid": "請輸入 0 以上的整數",
+  "serviceDescriptionLabel": "說明（選填）",
+  "serviceActiveLabel": "上架",
+  "serviceActiveHint": "下架的服務不會出現在客人端，已成立的預約不受影響",
+  "serviceInactive": "已下架",
+  "serviceDeleteConfirm": "確定要刪除「{name}」嗎？",
+  "@serviceDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceReorderHint": "長按拖曳可調整順序",
+  "durationMinutes": "{minutes} 分鐘",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} 小時",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} 小時 {minutes} 分鐘",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "priceTwd": "NT${price}",
+  "@priceTwd": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -274,4 +274,74 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get merchantRulesTitle => '預約規則';
+
+  @override
+  String get delete => '刪除';
+
+  @override
+  String get servicesEmpty => '還沒有服務項目';
+
+  @override
+  String get servicesAdd => '新增服務';
+
+  @override
+  String get serviceEditTitle => '編輯服務';
+
+  @override
+  String get serviceNewTitle => '新增服務';
+
+  @override
+  String get serviceNameLabel => '名稱';
+
+  @override
+  String get serviceNameRequired => '請輸入名稱';
+
+  @override
+  String get serviceDurationLabel => '時長';
+
+  @override
+  String get servicePriceLabel => '價格（選填）';
+
+  @override
+  String get servicePriceInvalid => '請輸入 0 以上的整數';
+
+  @override
+  String get serviceDescriptionLabel => '說明（選填）';
+
+  @override
+  String get serviceActiveLabel => '上架';
+
+  @override
+  String get serviceActiveHint => '下架的服務不會出現在客人端，已成立的預約不受影響';
+
+  @override
+  String get serviceInactive => '已下架';
+
+  @override
+  String serviceDeleteConfirm(String name) {
+    return '確定要刪除「$name」嗎？';
+  }
+
+  @override
+  String get serviceReorderHint => '長按拖曳可調整順序';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分鐘';
+  }
+
+  @override
+  String priceTwd(int price) {
+    return 'NT\$$price';
+  }
 }

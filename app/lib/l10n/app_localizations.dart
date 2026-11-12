@@ -621,6 +621,126 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'預約規則'**
   String get merchantRulesTitle;
+
+  /// No description provided for @delete.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除'**
+  String get delete;
+
+  /// No description provided for @servicesEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'還沒有服務項目'**
+  String get servicesEmpty;
+
+  /// No description provided for @servicesAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增服務'**
+  String get servicesAdd;
+
+  /// No description provided for @serviceEditTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'編輯服務'**
+  String get serviceEditTitle;
+
+  /// No description provided for @serviceNewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增服務'**
+  String get serviceNewTitle;
+
+  /// No description provided for @serviceNameLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'名稱'**
+  String get serviceNameLabel;
+
+  /// No description provided for @serviceNameRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入名稱'**
+  String get serviceNameRequired;
+
+  /// No description provided for @serviceDurationLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'時長'**
+  String get serviceDurationLabel;
+
+  /// No description provided for @servicePriceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'價格（選填）'**
+  String get servicePriceLabel;
+
+  /// No description provided for @servicePriceInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'請輸入 0 以上的整數'**
+  String get servicePriceInvalid;
+
+  /// No description provided for @serviceDescriptionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'說明（選填）'**
+  String get serviceDescriptionLabel;
+
+  /// No description provided for @serviceActiveLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'上架'**
+  String get serviceActiveLabel;
+
+  /// No description provided for @serviceActiveHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'下架的服務不會出現在客人端，已成立的預約不受影響'**
+  String get serviceActiveHint;
+
+  /// No description provided for @serviceInactive.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下架'**
+  String get serviceInactive;
+
+  /// No description provided for @serviceDeleteConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定要刪除「{name}」嗎？'**
+  String serviceDeleteConfirm(String name);
+
+  /// No description provided for @serviceReorderHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'長按拖曳可調整順序'**
+  String get serviceReorderHint;
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分鐘'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時 {minutes} 分鐘'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @priceTwd.
+  ///
+  /// In zh, this message translates to:
+  /// **'NT\${price}'**
+  String priceTwd(int price);
 }
 
 class _AppLocalizationsDelegate
