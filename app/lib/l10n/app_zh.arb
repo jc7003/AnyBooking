@@ -289,5 +289,26 @@
   "searchPrompt": "輸入店名搜尋店家",
   "searchNoResults": "找不到符合的店家",
   "shopServicesHeader": "服務項目",
-  "shopNoServices": "目前沒有可預約的服務"
+  "shopNoServices": "目前沒有可預約的服務",
+  "slotServiceTitle": "{service}（{duration}）",
+  "@slotServiceTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "slotPickDate": "請選擇日期",
+  "periodMorning": "上午",
+  "periodAfternoon": "下午",
+  "periodEvening": "晚上",
+  "dayFull": "此日已額滿",
+  "dayCutoff": "今日已截止線上預約，如需協助請傳訊息給店家",
+  "dayClosed": "公休",
+  "dayOutOfWindow": "尚未開放預約",
+  "dayLimitReached": "你已預約此店家當天的時段",
+  "dayBlocked": "目前無法預約此店家"
 }

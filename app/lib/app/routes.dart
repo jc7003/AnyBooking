@@ -20,7 +20,11 @@ abstract final class Routes {
   static String shop(String shopId) => '/shops/$shopId';
 
   /// C04 選擇時段
-  static String bookSlot(String shopId, {required String serviceId}) =>
-      Uri(path: '/shops/$shopId/book', queryParameters: {'service': serviceId})
-          .toString();
+  static String bookSlot(String shopId, {required String serviceId}) => Uri(
+    path: '/shops/$shopId/book',
+    queryParameters: {'service': serviceId},
+  ).toString();
+
+  /// C05 確認預約（選好的時段以 GoRouter extra 傳入）
+  static String bookConfirm(String shopId) => '/shops/$shopId/book/confirm';
 }

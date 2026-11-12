@@ -7,6 +7,7 @@ import '../features/profile/domain/profile.dart';
 import '../core/widgets/placeholder_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/booking/ui/slot_picker/slot_picker_view.dart';
 import '../features/explore/ui/home/home_view.dart';
 import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
@@ -84,6 +85,14 @@ GoRouter router(Ref ref) {
         path: '/shops/:shopId',
         builder: (_, state) =>
             ShopPageView(shopId: state.pathParameters['shopId']!),
+      ),
+      GoRoute(
+        path: '/shops/:shopId/book',
+        builder: (_, state) => SlotPickerView(
+          shopId: state.pathParameters['shopId']!,
+          // 沒帶服務時畫面會顯示「此服務目前無法預約」
+          serviceId: state.uri.queryParameters['service'] ?? '',
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),

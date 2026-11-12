@@ -1071,6 +1071,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'目前沒有可預約的服務'**
   String get shopNoServices;
+
+  /// No description provided for @slotServiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{service}（{duration}）'**
+  String slotServiceTitle(String service, String duration);
+
+  /// No description provided for @slotPickDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'請選擇日期'**
+  String get slotPickDate;
+
+  /// No description provided for @periodMorning.
+  ///
+  /// In zh, this message translates to:
+  /// **'上午'**
+  String get periodMorning;
+
+  /// No description provided for @periodAfternoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'下午'**
+  String get periodAfternoon;
+
+  /// No description provided for @periodEvening.
+  ///
+  /// In zh, this message translates to:
+  /// **'晚上'**
+  String get periodEvening;
+
+  /// No description provided for @dayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'此日已額滿'**
+  String get dayFull;
+
+  /// No description provided for @dayCutoff.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日已截止線上預約，如需協助請傳訊息給店家'**
+  String get dayCutoff;
+
+  /// No description provided for @dayClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'公休'**
+  String get dayClosed;
+
+  /// No description provided for @dayOutOfWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未開放預約'**
+  String get dayOutOfWindow;
+
+  /// No description provided for @dayLimitReached.
+  ///
+  /// In zh, this message translates to:
+  /// **'你已預約此店家當天的時段'**
+  String get dayLimitReached;
+
+  /// No description provided for @dayBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法預約此店家'**
+  String get dayBlocked;
 }
 
 class _AppLocalizationsDelegate

@@ -529,4 +529,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopNoServices => '目前沒有可預約的服務';
+
+  @override
+  String slotServiceTitle(String service, String duration) {
+    return '$service（$duration）';
+  }
+
+  @override
+  String get slotPickDate => '請選擇日期';
+
+  @override
+  String get periodMorning => '上午';
+
+  @override
+  String get periodAfternoon => '下午';
+
+  @override
+  String get periodEvening => '晚上';
+
+  @override
+  String get dayFull => '此日已額滿';
+
+  @override
+  String get dayCutoff => '今日已截止線上預約，如需協助請傳訊息給店家';
+
+  @override
+  String get dayClosed => '公休';
+
+  @override
+  String get dayOutOfWindow => '尚未開放預約';
+
+  @override
+  String get dayLimitReached => '你已預約此店家當天的時段';
+
+  @override
+  String get dayBlocked => '目前無法預約此店家';
 }
