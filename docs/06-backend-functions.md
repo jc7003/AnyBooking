@@ -58,13 +58,22 @@ App 端自行判斷（不是後端錯誤碼）：
 7. 寫入 `booking_events(event='created')`
 8. 回傳新預約
 
+### 狀態轉換的共通規則（`confirm_booking`、`reject_booking`、`cancel_booking`、`mark_no_show`）
+- 以 `select ... for update` 鎖住預約；預約不存在，或呼叫者既不是該預約的客人也不是該店擁有者 → `NOT_FOUND`（不透露預約是否存在）
+- 客人呼叫只有店家能做的操作 → `NOT_ALLOWED`
+- 先檢查狀態與時間（`INVALID_STATE`），再檢查原因（`REASON_REQUIRED`）
+- 原因去除前後空白，空字串視為未填；有填時寫入 `booking_events.payload = {"reason": "..."}`
+- 進入終止狀態（`rejected`、`cancelled`、`no_show`）時設定 `closed_at`
+- 每次轉換寫一筆 `booking_events`，含 `actor`、`actor_id`、`from_status`、`to_status`
+- 內部版本 `_confirm_booking` 等接受 `p_caller`、`p_now`，供測試注入，不開放給 App
+
 ### `confirm_booking(p_booking_id uuid) → bookings`
 - 呼叫者必須是店家擁有者
 - 狀態必須是 `pending`，且 `now() < expires_at`，否則 `INVALID_STATE`
 - 設定 `status='confirmed'`、`confirmed_at=now()`；event `confirmed`
 
 ### `reject_booking(p_booking_id uuid, p_reason text) → bookings`
-- 呼叫者必須是店家擁有者；狀態必須是 `pending`
+- 呼叫者必須是店家擁有者；狀態必須是 `pending`，且 `now() < expires_at`（[04 §2](04-booking-state-machine.md) T3）
 - 設定 `status='rejected'`、`cancelled_by='merchant'`、`cancel_reason`、`closed_at`；event `rejected`
 
 ### `cancel_booking(p_booking_id uuid, p_reason text) → bookings`
@@ -75,7 +84,7 @@ App 端自行判斷（不是後端錯誤碼）：
 ### `mark_no_show(p_booking_id uuid) → bookings`
 - 呼叫者必須是店家擁有者
 - 狀態為 `confirmed` 或 `completed`，且 `starts_at <= now() < ends_at + 48 小時`
-- event `no_show`
+- 設定 `status='no_show'`、`closed_at`；event `no_show`
 
 ## 4. 請假
 
