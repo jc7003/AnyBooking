@@ -5,7 +5,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
-import '../../../auth/data/auth_repository.dart';
 import '../../data/shop_repository.dart';
 import '../../domain/shop.dart';
 
@@ -34,11 +33,7 @@ abstract class ShopProfileState with _$ShopProfileState {
 class ShopProfileViewModel extends _$ShopProfileViewModel {
   @override
   Future<ShopProfileState> build() async {
-    final userId = ref.read(authRepositoryProvider).currentUser?.id;
-    if (userId == null) throw const AppException(AppErrorCode.notAuthenticated);
-    final shop = await ref.read(shopRepositoryProvider).fetchMine(userId);
-    if (shop == null) throw const AppException(AppErrorCode.notFound);
-    return ShopProfileState(shop: shop);
+    return ShopProfileState(shop: await fetchMyShopOrThrow(ref));
   }
 
   ShopRepository get _repository => ref.read(shopRepositoryProvider);

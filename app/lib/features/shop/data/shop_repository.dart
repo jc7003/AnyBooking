@@ -200,3 +200,13 @@ Future<Shop?> myShop(Ref ref) async {
   if (user == null) return null;
   return ref.read(shopRepositoryProvider).fetchMine(user.id);
 }
+
+/// ViewModel 進入店家設定畫面時使用：直接查詢自己的店家（不依賴快取）。
+/// 未登入 → NOT_AUTHENTICATED；沒有店家 → NOT_FOUND。
+Future<Shop> fetchMyShopOrThrow(Ref ref) async {
+  final userId = ref.read(authRepositoryProvider).currentUser?.id;
+  if (userId == null) throw const AppException(AppErrorCode.notAuthenticated);
+  final shop = await ref.read(shopRepositoryProvider).fetchMine(userId);
+  if (shop == null) throw const AppException(AppErrorCode.notFound);
+  return shop;
+}
