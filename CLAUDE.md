@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 目前狀態
 
-M1（專案骨架）、M2（資料庫與帳號）、M3（店家設定）已完成：`/supabase` 有 schema、RLS、Storage bucket、`save_business_hours` RPC、pgTAP 測試與 seed；`/app` 有登入、建立個人資料、設定頁、客人／店家模式切換，以及店家的 M01 引導流程、M05 店家資料、M06 服務、M07 營業時間、M08 預約規則（`features/shop`）。`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（M4 時段與預約）。本機測試帳號見 `supabase/seed.sql`。
+M1（專案骨架）、M2（資料庫與帳號）、M3（店家設定）、M4（時段與預約）已完成：`/supabase` 有 schema、RLS、Storage bucket、時段計算（`get_available_slots`／`get_available_dates`，共用 `_check_slot`）、預約 RPC（`create_booking` 與確認／拒絕／取消／未到場）、`bookings` 的 Realtime publication，以及 pgTAP 測試（含 dblink 併發測試）與 seed；`/app` 有登入、設定、客人／店家模式切換、店家設定（`features/shop`）、搜尋與店家頁（`features/explore`），以及客人預約流程 C04～C08 與店家 M02～M04（`features/booking`）。通知、排程、行事曆、對話尚未實作（C06 行事曆詢問、C08／M04 傳訊息按鈕等待 M5～M7）。`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（M5 排程與通知）。本機測試帳號見 `supabase/seed.sql`。
 
 ## 常用指令
 
