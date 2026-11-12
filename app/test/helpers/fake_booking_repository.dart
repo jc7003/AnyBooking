@@ -84,8 +84,7 @@ class FakeBookingRepository implements BookingRepository {
   ) async {
     _throwIfNeeded();
     return {
-      for (final id in customerIds)
-        if (names[id] case final name?) id: name,
+      for (final id in customerIds) id: ?names[id],
     };
   }
 
