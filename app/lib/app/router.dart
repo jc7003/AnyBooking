@@ -10,6 +10,7 @@ import '../features/auth/ui/login/login_view.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
 import '../features/settings/ui/settings/settings_view.dart';
+import '../features/shop/ui/profile/shop_profile_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
 import '../l10n/app_localizations.dart';
 import 'customer_shell.dart';
@@ -27,6 +28,7 @@ abstract final class Routes {
   static const chats = '/chats';
   static const settings = '/settings';
   static const merchantSetup = '/merchant/setup';
+  static const merchantProfile = '/merchant/profile';
 }
 
 @Riverpod(keepAlive: true)
@@ -57,6 +59,10 @@ GoRouter router(Ref ref) {
         // 店家模式（M3.6）完成前，結束後回到設定頁
         builder: (context, _) =>
             MerchantSetupView(onCompleted: () => context.go(Routes.settings)),
+      ),
+      GoRoute(
+        path: Routes.merchantProfile,
+        builder: (_, _) => const ShopProfileView(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
