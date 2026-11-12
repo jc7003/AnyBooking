@@ -178,3 +178,12 @@ App 端自行判斷（不是後端錯誤碼）：
 ### `delete-account`
 - 由 App 在 `delete_my_account()` 成功後呼叫
 - 以 service role 刪除 auth 使用者
+
+## 11. 店家設定
+
+### `save_business_hours(p_hours jsonb) → setof business_hours`
+- `p_hours`：整週的時段陣列 `[{"weekday": 1, "open_time": "10:00", "close_time": "12:00"}, …]`；空陣列 = 全部公休
+- 呼叫者的店家（`shops.owner_id = auth.uid()`）；沒有店家 → `NOT_FOUND`
+- 在同一個交易中刪除該店家所有 `business_hours`，再新增 `p_hours`
+- 格式錯誤、不在 :00／:30、結束不晚於開始、同一天重疊（exclusion constraint）→ `INVALID_INPUT`，整筆不變
+- 回傳新增後的全部時段
