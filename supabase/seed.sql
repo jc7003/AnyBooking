@@ -71,3 +71,9 @@ insert into public.business_hours (shop_id, weekday, open_time, close_time)
 select '33333333-3333-3333-3333-000000000002'::uuid, d, '11:00'::time, '19:00'::time from generate_series(1, 5) d
 union all
 select '33333333-3333-3333-3333-000000000002', 6, '10:00', '17:00';
+
+-- ── 推播（docs/06 §10）────────────────────────────────────────
+-- notifications 的 trigger 經由 Docker 網路呼叫本機 Edge Function send-push；
+-- 密鑰需與 supabase/functions/.env 的 PUSH_WEBHOOK_SECRET 相同（本機專用，不是真的密鑰）
+select vault.create_secret('http://supabase_kong_anybooking:8000/functions/v1/send-push', 'send_push_url');
+select vault.create_secret('local-push-secret', 'send_push_secret');
