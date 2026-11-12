@@ -172,7 +172,8 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 |---|---|
 | 資料庫 | `supabase db push --linked` |
 | Edge Function | `supabase functions deploy send-push` |
-| Edge Function 密鑰 | `supabase secrets set FCM_SERVICE_ACCOUNT=...` |
+| Edge Function 密鑰 | `supabase secrets set FCM_SERVICE_ACCOUNT=... PUSH_WEBHOOK_SECRET=...`（本機放 `supabase/functions/.env`，範本 `.env.example`） |
+| 推播 trigger 設定 | 每個環境在 SQL Editor 執行一次 `vault.create_secret`：`send_push_url`、`send_push_secret`（[06 §10](06-backend-functions.md)）；本機由 `seed.sql` 設定 |
 | 網站 | push 到 main 時由 Cloudflare Pages 自動部署 |
 | App | 先 TestFlight / Google Play 封閉測試，之後再正式上架 |
 
