@@ -39,7 +39,9 @@ class SearchViewModel extends _$SearchViewModel {
     }
     state = state.copyWith(query: trimmed, isLoading: true, error: null);
     try {
-      final shops = await ref.read(exploreRepositoryProvider).searchShops(trimmed);
+      final shops = await ref
+          .read(exploreRepositoryProvider)
+          .searchShops(trimmed);
       if (!ref.mounted || request != _latest) return;
       state = state.copyWith(results: shops, isLoading: false);
     } on AppException catch (e) {

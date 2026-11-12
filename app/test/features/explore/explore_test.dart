@@ -110,7 +110,11 @@ void main() {
       await expectLater(
         container.read(provider.future),
         throwsA(
-          isA<AppException>().having((e) => e.code, 'code', AppErrorCode.notFound),
+          isA<AppException>().having(
+            (e) => e.code,
+            'code',
+            AppErrorCode.notFound,
+          ),
         ),
       );
     });

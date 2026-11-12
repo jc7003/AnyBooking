@@ -42,7 +42,10 @@ class ShopPageView extends ConsumerWidget {
                 ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Text(value.shop.name, style: theme.textTheme.headlineSmall),
+                child: Text(
+                  value.shop.name,
+                  style: theme.textTheme.headlineSmall,
+                ),
               ),
               if (value.shop.description case final description?)
                 Padding(
