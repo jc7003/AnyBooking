@@ -73,7 +73,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 5.1 | SQL：`booking_events` trigger → notifications | pgTAP：每個事件產生正確的通知 |
+| [x] 5.1 | SQL：`booking_events` trigger → notifications | pgTAP：每個事件產生正確的通知 |
 | 5.2 | SQL：cron 函式（逾時、完成、即將逾時、提醒） | pgTAP：用固定時間測試；提醒不會重複發送 |
 | 5.3 | 設定 pg_cron 排程 | dev 環境實際觀察到自動失效 |
 | 5.4 | Edge Function `send-push` + Database Webhook | 本機以 curl 觸發可以收到推播 |
