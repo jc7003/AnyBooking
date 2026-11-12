@@ -479,5 +479,12 @@
   "pushView": "查看",
   "@pushView": {
     "description": "前景推播橫幅的按鈕：開啟相關畫面"
-  }
+  },
+  "notificationsTitle": "通知",
+  "@notificationsTitle": {
+    "description": "S04 通知中心標題、鈴鐺的提示文字"
+  },
+  "notificationsMarkAllRead": "全部標為已讀",
+  "notificationsEmpty": "目前沒有通知",
+  "notificationsLoadMore": "載入更多"
 }

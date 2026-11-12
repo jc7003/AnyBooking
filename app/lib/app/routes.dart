@@ -5,6 +5,7 @@ abstract final class Routes {
   static const onboardingProfile = '/onboarding/profile';
   static const home = '/home';
   static const search = '/search';
+  static const notifications = '/notifications';
   static const bookings = '/bookings';
   static const chats = '/chats';
   static const settings = '/settings';

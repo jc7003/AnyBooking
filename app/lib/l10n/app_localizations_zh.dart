@@ -788,4 +788,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pushView => '查看';
+
+  @override
+  String get notificationsTitle => '通知';
+
+  @override
+  String get notificationsMarkAllRead => '全部標為已讀';
+
+  @override
+  String get notificationsEmpty => '目前沒有通知';
+
+  @override
+  String get notificationsLoadMore => '載入更多';
 }

@@ -1533,6 +1533,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'查看'**
   String get pushView;
+
+  /// S04 通知中心標題、鈴鐺的提示文字
+  ///
+  /// In zh, this message translates to:
+  /// **'通知'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部標為已讀'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有通知'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsLoadMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'載入更多'**
+  String get notificationsLoadMore;
 }
 
 class _AppLocalizationsDelegate
