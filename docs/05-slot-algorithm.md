@@ -37,6 +37,16 @@ get_available_dates(p_shop_id uuid, p_service_id uuid, p_month date) → jsonb
 -- 回傳該月每一天的 day_status，月曆用來標示可預約的日期
 ```
 
+- `p_month` 可傳該月任一天，以該月 1 日～月底計算
+- 每一天的 `day_status` 與對同一天呼叫 `get_available_slots` 的結果相同（共用同一個內部函式）
+- 回傳依日期排序的陣列，不含時段：
+```json
+[
+  { "date": "2026-11-01", "day_status": "out_of_window" },
+  { "date": "2026-11-13", "day_status": "open" }
+]
+```
+
 ## 2. 演算法
 
 ```
