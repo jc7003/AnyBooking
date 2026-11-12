@@ -63,7 +63,7 @@ RPC 改變預約狀態
 |---|---|---|
 | `bookings` | 客人：`customer_id = 自己`；店家：`shop_id = 自己的店` | C07、C08、M02、M03、M04 |
 | `messages`、`conversations` | 見 [08 §1](08-chat-and-time-off.md) | S05、S06 |
-| `notifications` | `user_id = 自己`（[07](07-notifications-calendar.md)） | S04 |
+| `notifications` | `user_id = 自己`（[07](07-notifications-calendar.md)） | S04、鈴鐺未讀徽章（C01、M02） |
 
 - 表要加入 publication `supabase_realtime`（migration）。Realtime 會套用 RLS，使用者只會收到自己讀得到的資料列
 - 收到事件**只當作提示**：畫面一律重新查詢，不直接使用事件內容（與推播相同）
