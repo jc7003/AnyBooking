@@ -29,3 +29,15 @@ String dateParam(DateTime date) =>
     '${date.year.toString().padLeft(4, '0')}-'
     '${date.month.toString().padLeft(2, '0')}-'
     '${date.day.toString().padLeft(2, '0')}';
+
+/// 店家時區某天 00:00 的時間點，以 UTC 表示（查詢「某天的預約」用）
+DateTime shopDayStart(DateTime date, String timezone) =>
+    DateTime.fromMillisecondsSinceEpoch(
+      tz.TZDateTime(
+        shopLocation(timezone),
+        date.year,
+        date.month,
+        date.day,
+      ).millisecondsSinceEpoch,
+      isUtc: true,
+    );
