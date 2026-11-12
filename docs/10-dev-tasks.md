@@ -57,7 +57,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 4.1 | SQL：`ceil_to_30min` 等時間工具 | pgTAP |
+| [x] 4.1 | SQL：`ceil_to_30min` 等時間工具 | pgTAP |
 | 4.2 | SQL：`_check_slot` + `get_available_slots` | **[05 §3](05-slot-algorithm.md) A～F 全部案例通過 pgTAP** |
 | 4.3 | SQL：`get_available_dates` | pgTAP |
 | 4.4 | SQL：`create_booking` | **G1～G10 全部通過**，包含併發測試 |
