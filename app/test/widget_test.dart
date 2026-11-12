@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:anybooking/features/profile/data/profile_repository.dart';
 
 import 'package:anybooking/features/mode/data/app_mode_repository.dart';
+import 'package:anybooking/features/notifications/data/device_repository.dart';
+import 'package:anybooking/features/notifications/data/push_messaging.dart';
+import 'package:anybooking/features/notifications/domain/push_message.dart';
 import 'package:anybooking/features/settings/ui/settings/settings_view.dart';
 import 'package:anybooking/features/shop/data/shop_repository.dart';
 
@@ -18,6 +21,7 @@ import 'helpers/fake_auth_repository.dart';
 import 'helpers/fake_booking_repository.dart';
 import 'helpers/fake_business_hours_repository.dart';
 import 'helpers/fake_profile_repository.dart';
+import 'helpers/fake_push.dart';
 import 'helpers/fake_shop_repository.dart';
 
 Future<FakeAuthRepository> pumpApp(
@@ -26,6 +30,7 @@ Future<FakeAuthRepository> pumpApp(
   String displayName = '測試用戶',
   FakeShopRepository? shops,
   FakeAppModeRepository? modes,
+  FakePushMessaging? push,
 }) async {
   final repository = FakeAuthRepository(signedInAs: user);
   await tester.pumpWidget(
@@ -43,6 +48,8 @@ Future<FakeAuthRepository> pumpApp(
         businessHoursRepositoryProvider.overrideWithValue(
           FakeBusinessHoursRepository(),
         ),
+        pushMessagingProvider.overrideWithValue(push ?? FakePushMessaging()),
+        deviceRepositoryProvider.overrideWithValue(FakeDeviceRepository()),
       ],
       child: const AnyBookingApp(),
     ),
@@ -61,6 +68,80 @@ Finder navTab(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
 void main() {
+  group('push notifications (docs/07 §2.2)', () {
+    const message = PushMessage(
+      title: '預約已確認',
+      body: '阿哲理髮 已確認 11/14（五）14:00 剪髮',
+      route: '/bookings/b1',
+    );
+
+    testWidgets('foreground push shows a banner that opens the route', (
+      tester,
+    ) async {
+      final push = FakePushMessaging();
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        push: push,
+      );
+
+      push.foreground.add(message);
+      await tester.pumpAndSettle();
+      expect(find.text('預約已確認\n阿哲理髮 已確認 11/14（五）14:00 剪髮'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(SnackBarAction, '查看'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+    });
+
+    testWidgets('tapping a notification in the background opens the route', (
+      tester,
+    ) async {
+      final push = FakePushMessaging();
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        push: push,
+      );
+
+      push.opened.add(message);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+    });
+
+    testWidgets('cold start opens the route after reaching the home screen', (
+      tester,
+    ) async {
+      final push = FakePushMessaging()..initialMessage = message;
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        push: push,
+      );
+      expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+    });
+
+    testWidgets('cold start while logged out waits until after login', (
+      tester,
+    ) async {
+      final push = FakePushMessaging()..initialMessage = message;
+      await pumpApp(tester, push: push);
+      expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const Key('login.email')),
+        'a@test.dev',
+      );
+      await tester.enterText(
+        find.byKey(const Key('login.password')),
+        'password123',
+      );
+      await tester.tap(find.byKey(const Key('login.submit')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+    });
+  });
+
   testWidgets('logged-out users land on the login screen', (tester) async {
     await pumpApp(tester);
     expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
