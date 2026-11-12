@@ -178,5 +178,108 @@
   "hoursOverlap": "時段重疊",
   "hoursInvalidRange": "結束時間需晚於開始時間",
   "hoursUnsaved": "有尚未儲存的變更",
-  "hoursRangeTo": "至"
+  "hoursRangeTo": "至",
+  "weekdayShort1": "一",
+  "weekdayShort2": "二",
+  "weekdayShort3": "三",
+  "weekdayShort4": "四",
+  "weekdayShort5": "五",
+  "weekdayShort6": "六",
+  "weekdayShort7": "日",
+  "dayToday": "當天",
+  "dayTomorrow": "隔天",
+  "dayAfterTomorrow": "後天",
+  "noLimit": "不限制",
+  "ruleWindowLabel": "可預約範圍",
+  "ruleLeadTimeLabel": "最晚下單時間",
+  "ruleConfirmLabel": "確認期限",
+  "ruleDailyLimitLabel": "每位客人每日上限",
+  "ruleBufferLabel": "時段間緩衝",
+  "rulesFooter": "修改規則不會影響已成立的預約",
+  "ruleMonths": "{months} 個月",
+  "@ruleMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleHours": "{hours} 小時",
+  "@ruleHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleTimes": "{count} 次",
+  "@ruleTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleLeadBefore": "開始前 {duration}",
+  "@ruleLeadBefore": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLeadPrevDay": "前一天 {time}",
+  "@ruleLeadPrevDay": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLeadModeBefore": "開始前",
+  "ruleLeadModePrevDay": "前一天",
+  "ruleLeadPrevDayTimeLabel": "前一天幾點前",
+  "ruleLeadExample": "例：{slot} 的時段，客人最晚要在 {deadline} 前預約",
+  "@ruleLeadExample": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLeadNoLimitExample": "例：客人可以預約到時段開始前",
+  "ruleConfirmExample": "例：客人 {ordered} 下單，你需在{deadline} 前確認；若預約時間更早，則需在預約開始前確認",
+  "@ruleConfirmExample": {
+    "placeholders": {
+      "ordered": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDailyLimitExample": "以預約的服務日期計算，待確認與已確認都會計入",
+  "ruleBufferExample": "例：30 分鐘的服務 10:00 開始，下一個可預約時間為 {next}（緩衝結束後對齊整點或半點）",
+  "@ruleBufferExample": {
+    "placeholders": {
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWindowExample": "例：今天是 {today}，客人最遠可以預約到 {end}",
+  "@ruleWindowExample": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -837,6 +837,192 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'至'**
   String get hoursRangeTo;
+
+  /// No description provided for @weekdayShort1.
+  ///
+  /// In zh, this message translates to:
+  /// **'一'**
+  String get weekdayShort1;
+
+  /// No description provided for @weekdayShort2.
+  ///
+  /// In zh, this message translates to:
+  /// **'二'**
+  String get weekdayShort2;
+
+  /// No description provided for @weekdayShort3.
+  ///
+  /// In zh, this message translates to:
+  /// **'三'**
+  String get weekdayShort3;
+
+  /// No description provided for @weekdayShort4.
+  ///
+  /// In zh, this message translates to:
+  /// **'四'**
+  String get weekdayShort4;
+
+  /// No description provided for @weekdayShort5.
+  ///
+  /// In zh, this message translates to:
+  /// **'五'**
+  String get weekdayShort5;
+
+  /// No description provided for @weekdayShort6.
+  ///
+  /// In zh, this message translates to:
+  /// **'六'**
+  String get weekdayShort6;
+
+  /// No description provided for @weekdayShort7.
+  ///
+  /// In zh, this message translates to:
+  /// **'日'**
+  String get weekdayShort7;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'當天'**
+  String get dayToday;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In zh, this message translates to:
+  /// **'隔天'**
+  String get dayTomorrow;
+
+  /// No description provided for @dayAfterTomorrow.
+  ///
+  /// In zh, this message translates to:
+  /// **'後天'**
+  String get dayAfterTomorrow;
+
+  /// No description provided for @noLimit.
+  ///
+  /// In zh, this message translates to:
+  /// **'不限制'**
+  String get noLimit;
+
+  /// No description provided for @ruleWindowLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'可預約範圍'**
+  String get ruleWindowLabel;
+
+  /// No description provided for @ruleLeadTimeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'最晚下單時間'**
+  String get ruleLeadTimeLabel;
+
+  /// No description provided for @ruleConfirmLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'確認期限'**
+  String get ruleConfirmLabel;
+
+  /// No description provided for @ruleDailyLimitLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'每位客人每日上限'**
+  String get ruleDailyLimitLabel;
+
+  /// No description provided for @ruleBufferLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'時段間緩衝'**
+  String get ruleBufferLabel;
+
+  /// No description provided for @rulesFooter.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改規則不會影響已成立的預約'**
+  String get rulesFooter;
+
+  /// No description provided for @ruleMonths.
+  ///
+  /// In zh, this message translates to:
+  /// **'{months} 個月'**
+  String ruleMonths(int months);
+
+  /// No description provided for @ruleHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小時'**
+  String ruleHours(int hours);
+
+  /// No description provided for @ruleTimes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 次'**
+  String ruleTimes(int count);
+
+  /// No description provided for @ruleLeadBefore.
+  ///
+  /// In zh, this message translates to:
+  /// **'開始前 {duration}'**
+  String ruleLeadBefore(String duration);
+
+  /// No description provided for @ruleLeadPrevDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一天 {time}'**
+  String ruleLeadPrevDay(String time);
+
+  /// No description provided for @ruleLeadModeBefore.
+  ///
+  /// In zh, this message translates to:
+  /// **'開始前'**
+  String get ruleLeadModeBefore;
+
+  /// No description provided for @ruleLeadModePrevDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一天'**
+  String get ruleLeadModePrevDay;
+
+  /// No description provided for @ruleLeadPrevDayTimeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一天幾點前'**
+  String get ruleLeadPrevDayTimeLabel;
+
+  /// No description provided for @ruleLeadExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'例：{slot} 的時段，客人最晚要在 {deadline} 前預約'**
+  String ruleLeadExample(String slot, String deadline);
+
+  /// No description provided for @ruleLeadNoLimitExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'例：客人可以預約到時段開始前'**
+  String get ruleLeadNoLimitExample;
+
+  /// No description provided for @ruleConfirmExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'例：客人 {ordered} 下單，你需在{deadline} 前確認；若預約時間更早，則需在預約開始前確認'**
+  String ruleConfirmExample(String ordered, String deadline);
+
+  /// No description provided for @ruleDailyLimitExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'以預約的服務日期計算，待確認與已確認都會計入'**
+  String get ruleDailyLimitExample;
+
+  /// No description provided for @ruleBufferExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'例：30 分鐘的服務 10:00 開始，下一個可預約時間為 {next}（緩衝結束後對齊整點或半點）'**
+  String ruleBufferExample(String next);
+
+  /// No description provided for @ruleWindowExample.
+  ///
+  /// In zh, this message translates to:
+  /// **'例：今天是 {today}，客人最遠可以預約到 {end}'**
+  String ruleWindowExample(String today, String end);
 }
 
 class _AppLocalizationsDelegate

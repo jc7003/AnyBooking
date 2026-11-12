@@ -394,4 +394,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hoursRangeTo => '至';
+
+  @override
+  String get weekdayShort1 => '一';
+
+  @override
+  String get weekdayShort2 => '二';
+
+  @override
+  String get weekdayShort3 => '三';
+
+  @override
+  String get weekdayShort4 => '四';
+
+  @override
+  String get weekdayShort5 => '五';
+
+  @override
+  String get weekdayShort6 => '六';
+
+  @override
+  String get weekdayShort7 => '日';
+
+  @override
+  String get dayToday => '當天';
+
+  @override
+  String get dayTomorrow => '隔天';
+
+  @override
+  String get dayAfterTomorrow => '後天';
+
+  @override
+  String get noLimit => '不限制';
+
+  @override
+  String get ruleWindowLabel => '可預約範圍';
+
+  @override
+  String get ruleLeadTimeLabel => '最晚下單時間';
+
+  @override
+  String get ruleConfirmLabel => '確認期限';
+
+  @override
+  String get ruleDailyLimitLabel => '每位客人每日上限';
+
+  @override
+  String get ruleBufferLabel => '時段間緩衝';
+
+  @override
+  String get rulesFooter => '修改規則不會影響已成立的預約';
+
+  @override
+  String ruleMonths(int months) {
+    return '$months 個月';
+  }
+
+  @override
+  String ruleHours(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String ruleTimes(int count) {
+    return '$count 次';
+  }
+
+  @override
+  String ruleLeadBefore(String duration) {
+    return '開始前 $duration';
+  }
+
+  @override
+  String ruleLeadPrevDay(String time) {
+    return '前一天 $time';
+  }
+
+  @override
+  String get ruleLeadModeBefore => '開始前';
+
+  @override
+  String get ruleLeadModePrevDay => '前一天';
+
+  @override
+  String get ruleLeadPrevDayTimeLabel => '前一天幾點前';
+
+  @override
+  String ruleLeadExample(String slot, String deadline) {
+    return '例：$slot 的時段，客人最晚要在 $deadline 前預約';
+  }
+
+  @override
+  String get ruleLeadNoLimitExample => '例：客人可以預約到時段開始前';
+
+  @override
+  String ruleConfirmExample(String ordered, String deadline) {
+    return '例：客人 $ordered 下單，你需在$deadline 前確認；若預約時間更早，則需在預約開始前確認';
+  }
+
+  @override
+  String get ruleDailyLimitExample => '以預約的服務日期計算，待確認與已確認都會計入';
+
+  @override
+  String ruleBufferExample(String next) {
+    return '例：30 分鐘的服務 10:00 開始，下一個可預約時間為 $next（緩衝結束後對齊整點或半點）';
+  }
+
+  @override
+  String ruleWindowExample(String today, String end) {
+    return '例：今天是 $today，客人最遠可以預約到 $end';
+  }
 }
