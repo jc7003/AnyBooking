@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 目前狀態
 
-M1（專案骨架）與 M2（資料庫與帳號）已完成：`/supabase` 有 schema、RLS、pgTAP 測試與 seed；`/app` 有登入、建立個人資料、設定頁骨架。`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（M3 店家設定）。本機測試帳號見 `supabase/seed.sql`。
+M1（專案骨架）、M2（資料庫與帳號）、M3（店家設定）已完成：`/supabase` 有 schema、RLS、Storage bucket、`save_business_hours` RPC、pgTAP 測試與 seed；`/app` 有登入、建立個人資料、設定頁、客人／店家模式切換，以及店家的 M01 引導流程、M05 店家資料、M06 服務、M07 營業時間、M08 預約規則（`features/shop`）。`/web` 尚未建立。下一個任務見 `docs/10-dev-tasks.md`（M4 時段與預約）。本機測試帳號見 `supabase/seed.sql`。
 
 ## 常用指令
 
