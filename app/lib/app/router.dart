@@ -7,6 +7,9 @@ import '../features/profile/domain/profile.dart';
 import '../core/widgets/placeholder_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/explore/ui/home/home_view.dart';
+import '../features/explore/ui/search/search_view.dart';
+import '../features/explore/ui/shop_page/shop_page_view.dart';
 import '../features/mode/data/app_mode_repository.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
@@ -18,27 +21,12 @@ import '../features/shop/ui/services/services_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
 import '../l10n/app_localizations.dart';
 import 'app_shell.dart';
+import 'routes.dart';
 import 'splash/splash_view.dart';
 
-part 'router.g.dart';
+export 'routes.dart';
 
-/// 路由路徑以 docs/09-screens.md 為準。
-abstract final class Routes {
-  static const splash = '/';
-  static const login = '/login';
-  static const onboardingProfile = '/onboarding/profile';
-  static const home = '/home';
-  static const bookings = '/bookings';
-  static const chats = '/chats';
-  static const settings = '/settings';
-  static const merchantToday = '/merchant/today';
-  static const merchantBookings = '/merchant/bookings';
-  static const merchantSetup = '/merchant/setup';
-  static const merchantProfile = '/merchant/profile';
-  static const merchantServices = '/merchant/services';
-  static const merchantHours = '/merchant/hours';
-  static const merchantRules = '/merchant/rules';
-}
+part 'router.g.dart';
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
@@ -91,11 +79,21 @@ GoRouter router(Ref ref) {
         builder: (_, _) => const BusinessHoursView(),
       ),
       GoRoute(path: Routes.merchantRules, builder: (_, _) => const RulesView()),
+      GoRoute(path: Routes.search, builder: (_, _) => const SearchView()),
+      GoRoute(
+        path: '/shops/:shopId',
+        builder: (_, state) =>
+            ShopPageView(shopId: state.pathParameters['shopId']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         // 分頁順序與 AppShell 的對應一致；「對話」「設定」兩種模式共用
         branches: [
-          _placeholderBranch(Routes.home, (l10n) => l10n.navHome),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: Routes.home, builder: (_, _) => const HomeView()),
+            ],
+          ),
           _placeholderBranch(Routes.bookings, (l10n) => l10n.navMyBookings),
           _placeholderBranch(Routes.chats, (l10n) => l10n.navChats),
           StatefulShellBranch(

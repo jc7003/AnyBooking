@@ -1,0 +1,26 @@
+/// 路由路徑以 docs/09-screens.md 為準。
+abstract final class Routes {
+  static const splash = '/';
+  static const login = '/login';
+  static const onboardingProfile = '/onboarding/profile';
+  static const home = '/home';
+  static const search = '/search';
+  static const bookings = '/bookings';
+  static const chats = '/chats';
+  static const settings = '/settings';
+  static const merchantToday = '/merchant/today';
+  static const merchantBookings = '/merchant/bookings';
+  static const merchantSetup = '/merchant/setup';
+  static const merchantProfile = '/merchant/profile';
+  static const merchantServices = '/merchant/services';
+  static const merchantHours = '/merchant/hours';
+  static const merchantRules = '/merchant/rules';
+
+  /// C03 店家頁
+  static String shop(String shopId) => '/shops/$shopId';
+
+  /// C04 選擇時段
+  static String bookSlot(String shopId, {required String serviceId}) =>
+      Uri(path: '/shops/$shopId/book', queryParameters: {'service': serviceId})
+          .toString();
+}

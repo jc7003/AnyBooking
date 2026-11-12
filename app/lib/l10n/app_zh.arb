@@ -283,5 +283,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTitle": "搜尋店家",
+  "searchHint": "輸入店名",
+  "searchPrompt": "輸入店名搜尋店家",
+  "searchNoResults": "找不到符合的店家",
+  "shopServicesHeader": "服務項目",
+  "shopNoServices": "目前沒有可預約的服務"
 }

@@ -511,4 +511,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String ruleWindowExample(String today, String end) {
     return '例：今天是 $today，客人最遠可以預約到 $end';
   }
+
+  @override
+  String get searchTitle => '搜尋店家';
+
+  @override
+  String get searchHint => '輸入店名';
+
+  @override
+  String get searchPrompt => '輸入店名搜尋店家';
+
+  @override
+  String get searchNoResults => '找不到符合的店家';
+
+  @override
+  String get shopServicesHeader => '服務項目';
+
+  @override
+  String get shopNoServices => '目前沒有可預約的服務';
 }

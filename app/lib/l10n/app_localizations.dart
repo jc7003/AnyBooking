@@ -1035,6 +1035,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'例：今天是 {today}，客人最遠可以預約到 {end}'**
   String ruleWindowExample(String today, String end);
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜尋店家'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入店名'**
+  String get searchHint;
+
+  /// No description provided for @searchPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入店名搜尋店家'**
+  String get searchPrompt;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到符合的店家'**
+  String get searchNoResults;
+
+  /// No description provided for @shopServicesHeader.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務項目'**
+  String get shopServicesHeader;
+
+  /// No description provided for @shopNoServices.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有可預約的服務'**
+  String get shopNoServices;
 }
 
 class _AppLocalizationsDelegate
