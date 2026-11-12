@@ -5,6 +5,8 @@
   "navMyBookings": "我的預約",
   "navChats": "對話",
   "navSettings": "設定",
+  "navToday": "今日",
+  "navMerchantBookings": "預約",
   "comingSoon": "建置中",
   "errorNotAuthenticated": "請重新登入",
   "errorNotAllowed": "你沒有權限執行此操作",

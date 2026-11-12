@@ -124,6 +124,18 @@ abstract class AppLocalizations {
   /// **'設定'**
   String get navSettings;
 
+  /// No description provided for @navToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日'**
+  String get navToday;
+
+  /// No description provided for @navMerchantBookings.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約'**
+  String get navMerchantBookings;
+
   /// No description provided for @comingSoon.
   ///
   /// In zh, this message translates to:

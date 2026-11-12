@@ -25,6 +25,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navSettings => '設定';
 
   @override
+  String get navToday => '今日';
+
+  @override
+  String get navMerchantBookings => '預約';
+
+  @override
   String get comingSoon => '建置中';
 
   @override

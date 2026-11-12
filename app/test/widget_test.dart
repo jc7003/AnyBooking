@@ -7,13 +7,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:anybooking/features/profile/data/profile_repository.dart';
 
+import 'package:anybooking/features/mode/data/app_mode_repository.dart';
+import 'package:anybooking/features/shop/data/shop_repository.dart';
+
+import 'helpers/fake_app_mode_repository.dart';
 import 'helpers/fake_auth_repository.dart';
 import 'helpers/fake_profile_repository.dart';
+import 'helpers/fake_shop_repository.dart';
 
 Future<FakeAuthRepository> pumpApp(
   WidgetTester tester, {
   AuthUser? user,
   String displayName = '測試用戶',
+  FakeShopRepository? shops,
+  FakeAppModeRepository? modes,
 }) async {
   final repository = FakeAuthRepository(signedInAs: user);
   await tester.pumpWidget(
@@ -22,6 +29,10 @@ Future<FakeAuthRepository> pumpApp(
         authRepositoryProvider.overrideWithValue(repository),
         profileRepositoryProvider.overrideWithValue(
           FakeProfileRepository(displayName: displayName),
+        ),
+        shopRepositoryProvider.overrideWithValue(shops ?? FakeShopRepository()),
+        appModeRepositoryProvider.overrideWithValue(
+          modes ?? FakeAppModeRepository(),
         ),
       ],
       child: const AnyBookingApp(),
