@@ -35,3 +35,6 @@ web/dist/
 # App 環境設定（含 Supabase URL / key），只提交範本
 app/env/*.json
 !app/env/example.json
+
+# 開發者個人參考檔，不進版控
+/import_files/
