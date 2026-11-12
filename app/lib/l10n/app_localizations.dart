@@ -741,6 +741,102 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'NT\${price}'**
   String priceTwd(int price);
+
+  /// No description provided for @weekday1.
+  ///
+  /// In zh, this message translates to:
+  /// **'週一'**
+  String get weekday1;
+
+  /// No description provided for @weekday2.
+  ///
+  /// In zh, this message translates to:
+  /// **'週二'**
+  String get weekday2;
+
+  /// No description provided for @weekday3.
+  ///
+  /// In zh, this message translates to:
+  /// **'週三'**
+  String get weekday3;
+
+  /// No description provided for @weekday4.
+  ///
+  /// In zh, this message translates to:
+  /// **'週四'**
+  String get weekday4;
+
+  /// No description provided for @weekday5.
+  ///
+  /// In zh, this message translates to:
+  /// **'週五'**
+  String get weekday5;
+
+  /// No description provided for @weekday6.
+  ///
+  /// In zh, this message translates to:
+  /// **'週六'**
+  String get weekday6;
+
+  /// No description provided for @weekday7.
+  ///
+  /// In zh, this message translates to:
+  /// **'週日'**
+  String get weekday7;
+
+  /// No description provided for @hoursClosed.
+  ///
+  /// In zh, this message translates to:
+  /// **'公休'**
+  String get hoursClosed;
+
+  /// No description provided for @hoursAddRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增時段'**
+  String get hoursAddRange;
+
+  /// No description provided for @hoursCopyToOtherDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'套用到其他天'**
+  String get hoursCopyToOtherDays;
+
+  /// No description provided for @hoursCopyDialogTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'把{day}的時段套用到：'**
+  String hoursCopyDialogTitle(String day);
+
+  /// No description provided for @hoursCopyApply.
+  ///
+  /// In zh, this message translates to:
+  /// **'套用'**
+  String get hoursCopyApply;
+
+  /// No description provided for @hoursOverlap.
+  ///
+  /// In zh, this message translates to:
+  /// **'時段重疊'**
+  String get hoursOverlap;
+
+  /// No description provided for @hoursInvalidRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'結束時間需晚於開始時間'**
+  String get hoursInvalidRange;
+
+  /// No description provided for @hoursUnsaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'有尚未儲存的變更'**
+  String get hoursUnsaved;
+
+  /// No description provided for @hoursRangeTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'至'**
+  String get hoursRangeTo;
 }
 
 class _AppLocalizationsDelegate

@@ -155,5 +155,28 @@
         "type": "int"
       }
     }
-  }
+  },
+  "weekday1": "週一",
+  "weekday2": "週二",
+  "weekday3": "週三",
+  "weekday4": "週四",
+  "weekday5": "週五",
+  "weekday6": "週六",
+  "weekday7": "週日",
+  "hoursClosed": "公休",
+  "hoursAddRange": "新增時段",
+  "hoursCopyToOtherDays": "套用到其他天",
+  "hoursCopyDialogTitle": "把{day}的時段套用到：",
+  "@hoursCopyDialogTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursCopyApply": "套用",
+  "hoursOverlap": "時段重疊",
+  "hoursInvalidRange": "結束時間需晚於開始時間",
+  "hoursUnsaved": "有尚未儲存的變更",
+  "hoursRangeTo": "至"
 }

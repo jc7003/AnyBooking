@@ -344,4 +344,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String priceTwd(int price) {
     return 'NT\$$price';
   }
+
+  @override
+  String get weekday1 => '週一';
+
+  @override
+  String get weekday2 => '週二';
+
+  @override
+  String get weekday3 => '週三';
+
+  @override
+  String get weekday4 => '週四';
+
+  @override
+  String get weekday5 => '週五';
+
+  @override
+  String get weekday6 => '週六';
+
+  @override
+  String get weekday7 => '週日';
+
+  @override
+  String get hoursClosed => '公休';
+
+  @override
+  String get hoursAddRange => '新增時段';
+
+  @override
+  String get hoursCopyToOtherDays => '套用到其他天';
+
+  @override
+  String hoursCopyDialogTitle(String day) {
+    return '把$day的時段套用到：';
+  }
+
+  @override
+  String get hoursCopyApply => '套用';
+
+  @override
+  String get hoursOverlap => '時段重疊';
+
+  @override
+  String get hoursInvalidRange => '結束時間需晚於開始時間';
+
+  @override
+  String get hoursUnsaved => '有尚未儲存的變更';
+
+  @override
+  String get hoursRangeTo => '至';
 }
