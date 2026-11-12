@@ -8,6 +8,7 @@ import '../../../../../core/time/shop_time.dart';
 import '../../../../shop/data/business_hours_repository.dart';
 import '../../../../shop/data/shop_repository.dart';
 import '../../../../shop/domain/shop.dart';
+import '../../../data/booking_realtime.dart';
 import '../../../data/booking_repository.dart';
 import '../../../domain/booking.dart';
 import '../../../domain/booking_rules.dart';
@@ -42,7 +43,13 @@ abstract class TodayState with _$TodayState {
 @riverpod
 class TodayViewModel extends _$TodayViewModel {
   @override
-  Future<TodayState> build() => _load();
+  Future<TodayState> build() {
+    // 新預約、客人取消等變化時重新查詢（docs/02 §3.1）
+    ref.listen(shopBookingChangesProvider, (_, next) {
+      if (next.hasValue) refresh();
+    });
+    return _load();
+  }
 
   BookingRepository get _bookings => ref.read(bookingRepositoryProvider);
 

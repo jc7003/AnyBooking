@@ -77,7 +77,8 @@ class _TodayViewState extends ConsumerState<TodayView> {
         }),
       ),
       body: switch (async) {
-        AsyncData(:final value) => RefreshIndicator(
+        // 重新查詢時保留原本的畫面（帶著舊資料的讀取中／錯誤）
+        AsyncValue(:final value?) => RefreshIndicator(
           onRefresh: _viewModel.refresh,
           child: ListView(
             padding: const EdgeInsets.only(bottom: 24),

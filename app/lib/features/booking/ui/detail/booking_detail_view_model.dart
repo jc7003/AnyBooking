@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/launch/external_links.dart';
+import '../../data/booking_realtime.dart';
 import '../../data/booking_repository.dart';
 import '../../domain/booking.dart';
 import '../my_bookings/my_bookings_view_model.dart';
@@ -24,8 +25,12 @@ abstract class BookingDetailState with _$BookingDetailState {
 @riverpod
 class BookingDetailViewModel extends _$BookingDetailViewModel {
   @override
-  Future<BookingDetailState> build(String bookingId) async =>
-      BookingDetailState(booking: await _fetch());
+  Future<BookingDetailState> build(String bookingId) async {
+    ref.listen(myBookingChangesProvider, (_, next) {
+      if (next.hasValue) ref.invalidateSelf();
+    });
+    return BookingDetailState(booking: await _fetch());
+  }
 
   BookingRepository get _repository => ref.read(bookingRepositoryProvider);
 

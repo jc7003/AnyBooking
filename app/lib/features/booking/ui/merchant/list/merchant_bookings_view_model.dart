@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../../core/time/clock.dart';
 import '../../../../../core/time/shop_time.dart';
 import '../../../../shop/data/shop_repository.dart';
+import '../../../data/booking_realtime.dart';
 import '../../../data/booking_repository.dart';
 import '../../../domain/booking.dart';
 import '../../../domain/booking_rules.dart';
@@ -28,7 +29,12 @@ abstract class MerchantBookingsState with _$MerchantBookingsState {
 @riverpod
 class MerchantBookingsViewModel extends _$MerchantBookingsViewModel {
   @override
-  Future<MerchantBookingsState> build() => _load(null);
+  Future<MerchantBookingsState> build() {
+    ref.listen(shopBookingChangesProvider, (_, next) {
+      if (next.hasValue) refresh();
+    });
+    return _load(null);
+  }
 
   Future<MerchantBookingsState> _load(DateTime? date) async {
     final shop = await fetchMyShopOrThrow(ref);

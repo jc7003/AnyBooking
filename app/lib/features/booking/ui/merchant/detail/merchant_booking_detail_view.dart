@@ -77,7 +77,8 @@ class MerchantBookingDetailView extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.bookingDetailTitle)),
       body: switch (async) {
-        AsyncData(:final value) => RefreshIndicator(
+        // 重新查詢時保留原本的畫面（帶著舊資料的讀取中／錯誤）
+        AsyncValue(:final value?) => RefreshIndicator(
           onRefresh: () => ref.refresh(provider.future),
           child: _Body(
             state: value,

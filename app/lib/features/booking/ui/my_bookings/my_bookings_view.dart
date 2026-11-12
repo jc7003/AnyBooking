@@ -52,7 +52,8 @@ class _MyBookingsViewState extends ConsumerState<MyBookingsView> {
           ),
         ),
         body: switch (async) {
-          AsyncData(:final value) => TabBarView(
+          // 重新查詢時保留原本的畫面（帶著舊資料的讀取中／錯誤）
+          AsyncValue(:final value?) => TabBarView(
             children: [
               _List(
                 bookings: value.upcoming,

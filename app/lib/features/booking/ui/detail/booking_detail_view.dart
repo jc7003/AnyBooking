@@ -73,7 +73,8 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.bookingDetailTitle)),
       body: switch (async) {
-        AsyncData(:final value) => RefreshIndicator(
+        // 重新查詢時保留原本的畫面（帶著舊資料的讀取中／錯誤）
+        AsyncValue(:final value?) => RefreshIndicator(
           onRefresh: () => ref.refresh(_provider.future),
           child: _Body(
             state: value,

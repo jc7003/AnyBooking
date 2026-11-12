@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/error/app_error_code.dart';
 import '../../../../../core/error/app_exception.dart';
+import '../../../data/booking_realtime.dart';
 import '../../../data/booking_repository.dart';
 import '../../../domain/booking.dart';
 import '../merchant_refresh.dart';
@@ -26,7 +27,12 @@ abstract class MerchantBookingDetailState with _$MerchantBookingDetailState {
 @riverpod
 class MerchantBookingDetailViewModel extends _$MerchantBookingDetailViewModel {
   @override
-  Future<MerchantBookingDetailState> build(String bookingId) => _load();
+  Future<MerchantBookingDetailState> build(String bookingId) {
+    ref.listen(shopBookingChangesProvider, (_, next) {
+      if (next.hasValue) ref.invalidateSelf();
+    });
+    return _load();
+  }
 
   BookingRepository get _repository => ref.read(bookingRepositoryProvider);
 

@@ -5,6 +5,7 @@ import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/time/clock.dart';
 import '../../../auth/data/auth_repository.dart';
+import '../../data/booking_realtime.dart';
 import '../../data/booking_repository.dart';
 import '../../domain/booking.dart';
 import '../../domain/booking_rules.dart';
@@ -24,6 +25,10 @@ abstract class MyBookingsState with _$MyBookingsState {
 /// 每次進入畫面、回到前景、預約有變更時重新查詢。
 @riverpod
 Future<MyBookingsState> myBookings(Ref ref) async {
+  // 預約有變化（例如店家確認）時重新查詢（docs/02 §3.1）
+  ref.listen(myBookingChangesProvider, (_, next) {
+    if (next.hasValue) ref.invalidateSelf();
+  });
   final userId = ref.read(authRepositoryProvider).currentUser?.id;
   if (userId == null) throw const AppException(AppErrorCode.notAuthenticated);
   final all = await ref.read(bookingRepositoryProvider).fetchMine(userId);
