@@ -1557,6 +1557,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'載入更多'**
   String get notificationsLoadMore;
+
+  /// 客人行事曆事件標題（docs/07 §3.3）
+  ///
+  /// In zh, this message translates to:
+  /// **'{service} @ {shop}'**
+  String calendarEventCustomerTitle(String service, String shop);
+
+  /// 店家行事曆事件標題
+  ///
+  /// In zh, this message translates to:
+  /// **'{service} - {customer}'**
+  String calendarEventMerchantTitle(String service, String customer);
+
+  /// No description provided for @calendarEventPhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'電話：{phone}'**
+  String calendarEventPhone(String phone);
+
+  /// No description provided for @calendarEventNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'客人備註：{note}'**
+  String calendarEventNote(String note);
 }
 
 class _AppLocalizationsDelegate

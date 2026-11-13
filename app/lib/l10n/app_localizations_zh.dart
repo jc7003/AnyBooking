@@ -800,4 +800,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationsLoadMore => '載入更多';
+
+  @override
+  String calendarEventCustomerTitle(String service, String shop) {
+    return '$service @ $shop';
+  }
+
+  @override
+  String calendarEventMerchantTitle(String service, String customer) {
+    return '$service - $customer';
+  }
+
+  @override
+  String calendarEventPhone(String phone) {
+    return '電話：$phone';
+  }
+
+  @override
+  String calendarEventNote(String note) {
+    return '客人備註：$note';
+  }
 }

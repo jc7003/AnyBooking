@@ -486,5 +486,45 @@
   },
   "notificationsMarkAllRead": "全部標為已讀",
   "notificationsEmpty": "目前沒有通知",
-  "notificationsLoadMore": "載入更多"
+  "notificationsLoadMore": "載入更多",
+  "calendarEventCustomerTitle": "{service} @ {shop}",
+  "@calendarEventCustomerTitle": {
+    "description": "客人行事曆事件標題（docs/07 §3.3）",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEventMerchantTitle": "{service} - {customer}",
+  "@calendarEventMerchantTitle": {
+    "description": "店家行事曆事件標題",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEventPhone": "電話：{phone}",
+  "@calendarEventPhone": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarEventNote": "客人備註：{note}",
+  "@calendarEventNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  }
 }
