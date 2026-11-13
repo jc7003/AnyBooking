@@ -51,7 +51,7 @@ select is((select type from public.notifications where data ->> 'booking_id' = (
 select is(pg_temp.status((select id from t where name = 'not_yet')), 'pending', 'expire: before expires_at stays pending');
 select is(pg_temp.status((select id from t where name = 'confirmed')), 'confirmed', 'expire: confirmed is untouched');
 select is(public.expire_pending_bookings('2026-11-12 09:00+08'), 0, 'expire: running again does nothing');
-delete from public.bookings; delete from t;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings; delete from t;
 
 -- ── complete_finished_bookings（T8）─────────────────────────
 insert into t values
@@ -66,7 +66,7 @@ select is((select closed_at from public.bookings where id = (select id from t wh
 select is(pg_temp.events((select id from t where name = 'ended')), 'completed system confirmed→completed', 'complete: system event logged');
 select is(pg_temp.status((select id from t where name = 'ongoing')), 'confirmed', 'complete: not finished stays confirmed');
 select is(pg_temp.status((select id from t where name = 'pending')), 'pending', 'complete: pending is never completed');
-delete from public.bookings; delete from t;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings; delete from t;
 
 -- ── notify_expiring_soon ────────────────────────────────────
 -- 現在 11/12 09:00
@@ -84,7 +84,7 @@ select is((select user_id from public.notifications where type = 'booking_expiri
 select is(pg_temp.events((select id from t where name = 'later')), null, 'expiring_soon: more than 1h left → not yet');
 select is(pg_temp.events((select id from t where name = 'short')), null, 'expiring_soon: confirm window ≤ 1h → never sent');
 select is(public.notify_expiring_soon('2026-11-12 09:10+08'), 0, 'expiring_soon: sent only once');
-delete from public.bookings; delete from t;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings; delete from t;
 
 -- ── send_reminders ──────────────────────────────────────────
 -- early：11/1 下單，11/13 10:00 開始；late：11/12 20:00 下單，11/13 11:00 開始（不足 24h）
@@ -109,7 +109,7 @@ delete from public.booking_events; delete from public.notifications;
 -- 很晚才進入處理範圍（例如開始前 30 分才確認）：只發 1h，不補發 24h
 select is(public.send_reminders('2026-11-13 10:30+08'), 1, 'reminders: inside the last hour only 1h is sent');
 select is((select string_agg(event, ',') from public.booking_events), 'reminded_1h', 'reminders: no catch-up 24h reminder');
-delete from public.bookings; delete from t;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings; delete from t;
 
 -- ── cleanup_old_notifications ──────────────────────────────
 delete from public.notifications;

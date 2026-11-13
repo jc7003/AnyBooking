@@ -33,7 +33,7 @@ create function pg_temp.booking(
   p_status public.booking_status default 'pending',
   p_expires timestamptz default '2026-11-12 21:00+08'
 ) returns uuid language sql as $$
-  delete from public.bookings;
+  delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
   insert into public.bookings (shop_id, customer_id, service_id, service_name, duration_minutes, buffer_minutes,
                                starts_at, ends_at, blocked_until, status, expires_at)
   values ('00000000-0000-0000-0000-00000000aa01', '00000000-0000-0000-0000-0000000000c1',

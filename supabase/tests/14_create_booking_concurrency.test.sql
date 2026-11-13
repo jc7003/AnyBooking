@@ -20,7 +20,7 @@ $$;
 -- s = 店家、v = 剪髮 30 分、o = 老闆、x / y = 客人
 create function pg_temp.cleanup() returns text language sql as $$
   select extensions.dblink_exec(pg_temp.connstr(), $q$
-    delete from public.bookings      where shop_id = '00000000-0000-0000-0000-0000000d5001';
+    delete from public.messages where booking_id in (select id from public.bookings      where shop_id = '00000000-0000-0000-0000-0000000d5001'); delete from public.bookings      where shop_id = '00000000-0000-0000-0000-0000000d5001';
     delete from public.conversations where shop_id = '00000000-0000-0000-0000-0000000d5001';
     delete from public.shops         where id      = '00000000-0000-0000-0000-0000000d5001';
     delete from public.profiles where id in ('00000000-0000-0000-0000-0000000d0001',
@@ -117,7 +117,7 @@ select is(
 -- 兩個時段不重疊，exclusion constraint 擋不住；靠 advisory lock 讓第二筆排隊，
 -- 等第一筆 commit 後再檢查每日上限
 select extensions.dblink_exec(pg_temp.connstr(),
-  $q$delete from public.bookings where shop_id = '00000000-0000-0000-0000-0000000d5001'$q$);
+  $q$delete from public.messages where booking_id in (select id from public.bookings where shop_id = '00000000-0000-0000-0000-0000000d5001'); delete from public.bookings where shop_id = '00000000-0000-0000-0000-0000000d5001'$q$);
 select extensions.dblink_exec('a', 'begin');
 select is(
   (select count(*)::int from extensions.dblink('a',

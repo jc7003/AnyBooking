@@ -77,14 +77,14 @@ select pg_temp.create('2026-11-14 10:00');
 select is(
   (select count(*)::int from public.conversations where customer_id = '00000000-0000-0000-0000-0000000000c1'),
   1, 'a second booking reuses the same conversation');
-delete from public.bookings;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
 
 -- ── G10 期限不超過開始時間 ──────────────────────────────────
 select is(
   (select expires_at from pg_temp.create('2026-11-13 10:00', p_now => '2026-11-13 07:00+08')),
   '2026-11-13 10:00+08'::timestamptz,
   'G10 booked 3h before start with 12h timeout: expires_at = starts_at');
-delete from public.bookings;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
 
 -- ── 錯誤 ────────────────────────────────────────────────────
 select throws_ok($$select pg_temp.create('2026-11-12 11:00', p_now => '2026-11-12 09:00:01+08')$$,
@@ -93,7 +93,7 @@ select throws_ok($$select pg_temp.create('2026-11-12 11:00', p_now => '2026-11-1
 select pg_temp.create('2026-11-13 10:00', '00000000-0000-0000-0000-0000000000c2');
 select throws_ok($$select pg_temp.create('2026-11-13 10:30')$$,
   'P0001', 'SLOT_UNAVAILABLE', 'G2 slot was taken by someone else');
-delete from public.bookings;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
 
 select throws_ok($$select pg_temp.create('2026-11-13 10:10')$$,
   'P0001', 'INVALID_SLOT', 'G4 not on :00/:30');
@@ -103,7 +103,7 @@ select throws_ok($$select pg_temp.create('2026-11-13 08:00')$$,
 select pg_temp.create('2026-11-13 13:00');
 select throws_ok($$select pg_temp.create('2026-11-13 15:00')$$,
   'P0001', 'DAILY_LIMIT_REACHED', 'G6 daily limit reached');
-delete from public.bookings;
+delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
 
 select throws_ok($$select pg_temp.create('2026-11-13 10:00', p_service => '00000000-0000-0000-0000-0000000005c3')$$,
   'P0001', 'SERVICE_NOT_AVAILABLE', 'G7 inactive service');

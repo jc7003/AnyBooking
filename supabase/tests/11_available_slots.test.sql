@@ -90,7 +90,7 @@ create function pg_temp.book(
 $$;
 
 create function pg_temp.reset() returns void language sql as $$
-  delete from public.bookings;
+  delete from public.messages where booking_id in (select id from public.bookings); delete from public.bookings;
   delete from public.time_off;
   delete from public.shop_blocks;
   update public.shop_settings
