@@ -1671,6 +1671,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'已加入行事曆'**
   String get bookingAddedToCalendar;
+
+  /// S05 對話列表沒有對話（docs/09 §3.6）
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有對話'**
+  String get chatsEmpty;
+
+  /// No description provided for @chatShopUnknown.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家'**
+  String get chatShopUnknown;
+
+  /// No description provided for @chatUnreadLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'未讀'**
+  String get chatUnreadLabel;
 }
 
 class _AppLocalizationsDelegate

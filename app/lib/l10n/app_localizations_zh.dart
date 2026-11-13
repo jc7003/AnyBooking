@@ -866,4 +866,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bookingAddedToCalendar => '已加入行事曆';
+
+  @override
+  String get chatsEmpty => '目前沒有對話';
+
+  @override
+  String get chatShopUnknown => '店家';
+
+  @override
+  String get chatUnreadLabel => '未讀';
 }

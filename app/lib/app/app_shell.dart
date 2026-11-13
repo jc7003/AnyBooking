@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/chat/ui/conversations/conversations_view_model.dart';
 import '../features/mode/data/app_mode_repository.dart';
 import '../l10n/app_localizations.dart';
 
@@ -26,6 +27,7 @@ class AppShell extends ConsumerWidget {
     final merchant = mode == AppMode.merchant;
     final branches = merchant ? _merchantBranches : _customerBranches;
     final selected = branches.indexOf(navigationShell.currentIndex);
+    final unreadChats = ref.watch(unreadConversationCountProvider);
 
     return Scaffold(
       body: navigationShell,
@@ -64,8 +66,17 @@ class AppShell extends ConsumerWidget {
             ),
           ],
           NavigationDestination(
-            icon: const Icon(Icons.chat_bubble_outline),
-            selectedIcon: const Icon(Icons.chat_bubble),
+            icon: Badge(
+              key: const Key('nav.chatsBadge'),
+              isLabelVisible: unreadChats > 0,
+              label: Text('$unreadChats'),
+              child: const Icon(Icons.chat_bubble_outline),
+            ),
+            selectedIcon: Badge(
+              isLabelVisible: unreadChats > 0,
+              label: Text('$unreadChats'),
+              child: const Icon(Icons.chat_bubble),
+            ),
             label: l10n.navChats,
           ),
           NavigationDestination(

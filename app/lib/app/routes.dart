@@ -37,6 +37,9 @@ abstract final class Routes {
   /// C08 預約詳情（客人）
   static String bookingDetail(String bookingId) => '/bookings/$bookingId';
 
+  /// S06 聊天室
+  static String chat(String conversationId) => '/chats/$conversationId';
+
   /// M04 預約詳情（店家）
   static String merchantBookingDetail(String bookingId) =>
       '/merchant/bookings/$bookingId';

@@ -2,6 +2,7 @@ import 'package:anybooking/app/app.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
 import 'package:anybooking/features/booking/data/booking_realtime.dart';
+import 'package:anybooking/features/chat/data/chat_repository.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:anybooking/features/calendar_sync/data/calendar_sync_controller.dart';
 import 'package:anybooking/features/shop/data/business_hours_repository.dart';
@@ -27,6 +28,7 @@ import 'helpers/fake_calendar_gateway.dart';
 import 'helpers/fake_calendar_preferences.dart';
 import 'helpers/fake_business_hours_repository.dart';
 import 'helpers/fake_notification_repository.dart';
+import 'helpers/fake_chat_repository.dart';
 import 'helpers/fake_profile_repository.dart';
 import 'helpers/fake_push.dart';
 import 'helpers/fake_shop_repository.dart';
@@ -39,6 +41,7 @@ Future<FakeAuthRepository> pumpApp(
   FakeAppModeRepository? modes,
   FakePushMessaging? push,
   FakeNotificationRepository? notifications,
+  FakeChatRepository? chats,
 }) async {
   final repository = FakeAuthRepository(signedInAs: user);
   await tester.pumpWidget(
@@ -61,6 +64,7 @@ Future<FakeAuthRepository> pumpApp(
         notificationRepositoryProvider.overrideWithValue(
           notifications ?? FakeNotificationRepository(),
         ),
+        chatRepositoryProvider.overrideWithValue(chats ?? FakeChatRepository()),
         calendarGatewayProvider.overrideWithValue(FakeCalendarGateway()),
         bookingRealtimeProvider.overrideWithValue(FakeBookingRealtime()),
         calendarPreferencesProvider.overrideWithValue(
@@ -200,6 +204,34 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
     });
+  });
+
+  testWidgets('chats tab shows unread badge and the conversation list', (
+    tester,
+  ) async {
+    final chats = FakeChatRepository(
+      conversations: [
+        testConversation(
+          'c1',
+          customerId: 'u1',
+          lastMessageAt: DateTime.utc(2026, 11, 12, 1),
+          preview: '店家已確認預約',
+        ),
+      ],
+    );
+    await pumpApp(tester, user: const AuthUser(id: 'u1'), chats: chats);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('nav.chatsBadge')),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(navTab('對話'));
+    await tester.pumpAndSettle();
+    expect(find.text('小明理髮'), findsOneWidget);
+    expect(find.text('店家已確認預約'), findsOneWidget);
+    expect(find.byKey(const Key('conversation.unread')), findsOneWidget);
   });
 
   testWidgets('logged-out users land on the login screen', (tester) async {

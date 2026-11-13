@@ -550,5 +550,11 @@
   "@bookingAddToCalendar": {
     "description": "C08 手動加入行事曆按鈕（docs/07 §3.6）"
   },
-  "bookingAddedToCalendar": "已加入行事曆"
+  "bookingAddedToCalendar": "已加入行事曆",
+  "chatsEmpty": "目前沒有對話",
+  "@chatsEmpty": {
+    "description": "S05 對話列表沒有對話（docs/09 §3.6）"
+  },
+  "chatShopUnknown": "店家",
+  "chatUnreadLabel": "未讀"
 }

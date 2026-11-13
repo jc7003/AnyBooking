@@ -4,7 +4,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/profile/domain/profile.dart';
 
-import '../core/widgets/placeholder_screen.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
 import '../features/booking/domain/booking_draft.dart';
@@ -21,6 +20,7 @@ import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
 import '../features/mode/data/app_mode_repository.dart';
 import '../features/calendar_sync/ui/settings/calendar_settings_view.dart';
+import '../features/chat/ui/conversations/conversations_view.dart';
 import '../features/notifications/ui/notification_center/notifications_view.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
@@ -30,7 +30,6 @@ import '../features/shop/ui/profile/shop_profile_view.dart';
 import '../features/shop/ui/rules/rules_view.dart';
 import '../features/shop/ui/services/services_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
-import '../l10n/app_localizations.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 import 'splash/splash_view.dart';
@@ -158,7 +157,14 @@ GoRouter router(Ref ref) {
               ),
             ],
           ),
-          _placeholderBranch(Routes.chats, (l10n) => l10n.navChats),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.chats,
+                builder: (_, _) => const ConversationsView(),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -223,19 +229,4 @@ String? _redirect({
   const merchantTabs = {Routes.merchantToday, Routes.merchantBookings};
   final otherModeTabs = mode == AppMode.merchant ? customerTabs : merchantTabs;
   return otherModeTabs.contains(location) ? modeHome : null;
-}
-
-StatefulShellBranch _placeholderBranch(
-  String path,
-  String Function(AppLocalizations l10n) title,
-) {
-  return StatefulShellBranch(
-    routes: [
-      GoRoute(
-        path: path,
-        builder: (context, _) =>
-            PlaceholderScreen(title: title(AppLocalizations.of(context))),
-      ),
-    ],
-  );
 }
