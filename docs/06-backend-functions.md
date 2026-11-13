@@ -89,18 +89,20 @@ App 端自行判斷（不是後端錯誤碼）：
 ## 4. 請假
 
 ### `preview_time_off(p_starts_at timestamptz, p_ends_at timestamptz) → jsonb`
-- 回傳期間內會受影響的預約（`pending`、`confirmed`，且服務時間 `[starts_at, ends_at)` 與請假重疊）
+- 回傳期間內會受影響的預約（`pending`、`confirmed`，尚未開始，且服務時間 `[starts_at, ends_at)` 與請假重疊；緩衝時間不算）
 - 只讀取，不寫入
+- 回傳依開始時間排序的陣列：`[{ "id", "customer_id", "customer_name", "service_name", "starts_at", "ends_at", "status" }]`（`customer_name` 為 `display_name`，可能是空字串）
+- 檢查與 `create_time_off` 相同（第 1 點）
 
 ### `create_time_off(p_starts_at, p_ends_at, p_reason text, p_message_to_customers text) → jsonb`
-1. 呼叫者必須是店家擁有者；`p_ends_at > p_starts_at`；`p_starts_at` 不可早於現在
-2. 鎖定所有受影響的預約
-3. 若有受影響的預約，`p_message_to_customers` 必填（`REASON_REQUIRED`）
-4. 將受影響的預約全部改為 `cancelled`、`cancelled_by='merchant'`、`cancel_reason = p_message_to_customers`；event `cancelled`，payload 註明 `{"source": "time_off"}`
-5. INSERT `time_off`
+1. 呼叫者必須擁有店家（`NOT_ALLOWED`）；`p_ends_at > p_starts_at`；`p_starts_at` 不可早於現在（容許 5 分鐘誤差，避免網路延遲；App 選「今天」時以現在時間為開始）。違反時 `INVALID_INPUT`
+2. 鎖定所有受影響的預約（範圍同 `preview_time_off`；已經開始的預約不受影響）
+3. 若有受影響的預約，`p_message_to_customers` 必填（`REASON_REQUIRED`），去除前後空白後最多 1000 字（`INVALID_INPUT`）
+4. 將受影響的預約全部改為 `cancelled`、`cancelled_by='merchant'`、`cancel_reason = p_message_to_customers`、`closed_at = now`；event `cancelled`，payload `{"reason": <訊息>, "source": "time_off"}`
+5. INSERT `time_off`（`reason` 選填，只給店家自己看）
 6. 回傳 `{ "time_off_id": ..., "cancelled_booking_ids": [...] }`
 
-整個流程在**同一個交易**內完成。流程設計見 [08](08-chat-and-time-off.md)。
+整個流程在**同一個交易**內完成。預覽與建立之間若有新預約，以建立當下的狀態為準（一併取消）。流程設計見 [08](08-chat-and-time-off.md)。
 
 ### 刪除請假
 店家可以直接 DELETE 尚未開始的 `time_off`（RLS 允許），刪除後時段自動恢復可預約。
