@@ -78,7 +78,7 @@
 | 5.3 | 設定 pg_cron 排程 | dev 環境實際觀察到自動失效 |
 | [x] 5.4 | Edge Function `send-push` + Database Webhook | 本機以 curl 觸發可以收到推播 |
 | [x] 5.5 | App：FCM 設定（iOS APNs、Android）、token 註冊 | **真機**收得到推播（iOS APNs 延後到申請 Apple Developer 後） |
-| 5.6 | App：前景橫幅、點擊導航、冷啟動導航 | 三種情境都在真機測過 |
+| [x] 5.6 | App：前景橫幅、點擊導航、冷啟動導航 | 三種情境都在真機測過 |
 | [x] 5.7 | App：S04 通知中心 + 未讀徽章 | — |
 
 ## M6 行事曆同步
