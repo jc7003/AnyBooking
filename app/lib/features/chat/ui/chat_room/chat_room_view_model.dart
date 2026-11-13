@@ -9,6 +9,7 @@ import '../../../../core/error/app_exception.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../../booking/data/booking_repository.dart';
 import '../../data/chat_repository.dart';
+import '../../data/safety_repository.dart';
 import '../../domain/chat_message.dart';
 import '../../domain/conversation.dart';
 import '../conversations/conversations_view_model.dart';
@@ -36,6 +37,9 @@ abstract class ChatRoomState with _$ChatRoomState {
     @Default(false) bool hasMore,
     @Default(false) bool isLoadingMore,
     @Default(false) bool isSending,
+
+    /// 店家：這位客人已被自己封鎖
+    @Default(false) bool isBlocked,
     AppErrorCode? error,
   }) = _ChatRoomState;
 }
@@ -78,6 +82,20 @@ class ChatRoomViewModel extends _$ChatRoomViewModel {
       title = conversation.shop?.name;
     }
 
+    var blocked = false;
+    if (asMerchant) {
+      try {
+        blocked = await ref
+            .read(safetyRepositoryProvider)
+            .isBlocked(
+              shopId: conversation.shopId,
+              customerId: conversation.customerId,
+            );
+      } on AppException catch (e) {
+        debugPrint('block status failed: $e');
+      }
+    }
+
     final messages = await _repository.fetchMessages(
       conversationId,
       limit: chatPageSize,
@@ -90,6 +108,7 @@ class ChatRoomViewModel extends _$ChatRoomViewModel {
       title: title,
       messages: messages,
       hasMore: messages.length >= chatPageSize,
+      isBlocked: blocked,
     );
   }
 
@@ -159,6 +178,68 @@ class ChatRoomViewModel extends _$ChatRoomViewModel {
       }
       return false;
     }
+  }
+
+  /// 店家：封鎖／解除封鎖這位客人（docs/08 §1.6）。成功回傳 true
+  Future<bool> setBlocked(bool blocked) async {
+    final current = state.value;
+    if (current == null || !current.asMerchant) return false;
+    final safety = ref.read(safetyRepositoryProvider);
+    final c = current.conversation;
+    try {
+      if (blocked) {
+        await safety.block(shopId: c.shopId, customerId: c.customerId);
+      } else {
+        await safety.unblock(shopId: c.shopId, customerId: c.customerId);
+      }
+      if (ref.mounted) {
+        state = AsyncData(
+          (state.value ?? current).copyWith(isBlocked: blocked, error: null),
+        );
+      }
+      return true;
+    } on AppException catch (e) {
+      _showError(current, e.code);
+      return false;
+    }
+  }
+
+  /// 檢舉對方（客人 → 店家；店家 → 客人）。成功回傳 true
+  Future<bool> reportCounterpart(String reason) {
+    final current = state.value;
+    if (current == null) return Future.value(false);
+    final c = current.conversation;
+    return current.asMerchant
+        ? _report(ReportTarget.user, c.customerId, reason)
+        : _report(ReportTarget.shop, c.shopId, reason);
+  }
+
+  /// 檢舉單則訊息
+  Future<bool> reportMessage(int messageId, String reason) =>
+      _report(ReportTarget.message, '$messageId', reason);
+
+  Future<bool> _report(ReportTarget target, String id, String reason) async {
+    final current = state.value;
+    if (current == null) return false;
+    try {
+      await ref
+          .read(safetyRepositoryProvider)
+          .report(
+            reporterId: current.myUserId,
+            target: target,
+            targetId: id,
+            reason: reason,
+          );
+      return true;
+    } on AppException catch (e) {
+      _showError(current, e.code);
+      return false;
+    }
+  }
+
+  void _showError(ChatRoomState fallback, AppErrorCode code) {
+    if (!ref.mounted) return;
+    state = AsyncData((state.value ?? fallback).copyWith(error: code));
   }
 
   /// 加入新訊息（以 id 去重，依 id 排序）

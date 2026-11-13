@@ -12,6 +12,7 @@ import '../../../../core/time/shop_time.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/chat_message.dart';
+import '../report_dialog.dart';
 import 'chat_room_view_model.dart';
 
 /// S06 聊天室（/chats/:conversationId，docs/08 §1.7）
@@ -61,6 +62,83 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
     if (await _viewModel.send(_input.text)) _input.clear();
   }
 
+  void _toast(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _report({int? messageId}) async {
+    final reason = await showReportDialog(context);
+    if (reason == null || !mounted) return;
+    final ok = messageId == null
+        ? await _viewModel.reportCounterpart(reason)
+        : await _viewModel.reportMessage(messageId, reason);
+    if (ok && mounted) _toast(AppLocalizations.of(context).reportDone);
+  }
+
+  Future<void> _block() async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.blockConfirmTitle),
+        content: Text(l10n.blockConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('block.confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.blockConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await _viewModel.setBlocked(true);
+  }
+
+  /// ⋮ 選單（docs/09 §3.7）
+  Widget _menu(ChatRoomState state, AppLocalizations l10n) {
+    final shopId = state.conversation.shopId;
+    return PopupMenuButton<VoidCallback>(
+      key: const Key('chat.menu'),
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        if (state.asMerchant) ...[
+          if (state.isBlocked)
+            PopupMenuItem(
+              key: const Key('chat.menu.unblock'),
+              value: () => _viewModel.setBlocked(false),
+              child: Text(l10n.chatMenuUnblock),
+            )
+          else
+            PopupMenuItem(
+              key: const Key('chat.menu.block'),
+              value: _block,
+              child: Text(l10n.chatMenuBlock),
+            ),
+          PopupMenuItem(
+            key: const Key('chat.menu.report'),
+            value: _report,
+            child: Text(l10n.chatMenuReportCustomer),
+          ),
+        ] else ...[
+          PopupMenuItem(
+            key: const Key('chat.menu.shop'),
+            value: () => context.push(Routes.shop(shopId)),
+            child: Text(l10n.chatMenuShopInfo),
+          ),
+          PopupMenuItem(
+            key: const Key('chat.menu.report'),
+            value: _report,
+            child: Text(l10n.chatMenuReportShop),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -72,11 +150,22 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
               (value.asMerchant ? l10n.customerUnknown : l10n.chatShopUnknown);
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [if (value != null) _menu(value, l10n)],
+      ),
       body: switch (async) {
         AsyncValue(value: final state?) => SafeArea(
           child: Column(
             children: [
+              if (state.isBlocked)
+                Container(
+                  key: const Key('chat.blockedBanner'),
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  color: Theme.of(context).colorScheme.errorContainer,
+                  child: Text(l10n.chatBlockedBanner),
+                ),
               Expanded(child: _messageList(state)),
               if (state.error case final error?)
                 Padding(
@@ -150,6 +239,9 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
                 message: message,
                 mine: message.senderId == state.myUserId,
                 time: hm(local),
+                onReport: message.senderId == state.myUserId
+                    ? null
+                    : () => _report(messageId: message.id),
               ),
           ],
         );
@@ -251,11 +343,31 @@ class _Bubble extends StatelessWidget {
     required this.message,
     required this.mine,
     required this.time,
+    this.onReport,
   });
 
   final ChatMessage message;
   final bool mine;
   final String time;
+
+  /// 長按對方的訊息 → 檢舉此訊息
+  final VoidCallback? onReport;
+
+  Future<void> _showActions(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final report = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: ListTile(
+          key: const Key('chat.reportMessage'),
+          leading: const Icon(Icons.flag_outlined),
+          title: Text(l10n.chatReportMessage),
+          onTap: () => Navigator.of(context).pop(true),
+        ),
+      ),
+    );
+    if (report == true) onReport?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -273,22 +385,25 @@ class _Bubble extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: SelectableText(message.body),
+          child: Text(message.body),
         ),
       ),
     );
     final timeText = Text(time, style: Theme.of(context).textTheme.labelSmall);
-    return Padding(
-      key: Key('chat.message.${message.id}'),
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(
-        mainAxisAlignment: mine
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: mine
-            ? [timeText, const SizedBox(width: 6), Flexible(child: bubble)]
-            : [Flexible(child: bubble), const SizedBox(width: 6), timeText],
+    return GestureDetector(
+      onLongPress: onReport == null ? null : () => _showActions(context),
+      child: Padding(
+        key: Key('chat.message.${message.id}'),
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(
+          mainAxisAlignment: mine
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: mine
+              ? [timeText, const SizedBox(width: 6), Flexible(child: bubble)]
+              : [Flexible(child: bubble), const SizedBox(width: 6), timeText],
+        ),
       ),
     );
   }

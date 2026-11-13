@@ -5,6 +5,7 @@ import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:anybooking/features/chat/data/chat_repository.dart';
+import 'package:anybooking/features/chat/data/safety_repository.dart';
 import 'package:anybooking/features/chat/ui/chat_room/chat_room_view.dart';
 import 'package:anybooking/features/chat/ui/chat_room/chat_room_view_model.dart';
 import 'package:anybooking/l10n/app_localizations.dart';
@@ -17,12 +18,15 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_booking_repository.dart';
 import '../../helpers/fake_chat_repository.dart';
+import '../../helpers/fake_safety_repository.dart';
 
 void main() {
   late FakeChatRepository chats;
+  late FakeSafetyRepository safety;
 
   /// c1：shop-1（u1 的店）與客人 u2
   setUp(() {
+    safety = FakeSafetyRepository();
     chats = FakeChatRepository(
       conversations: [
         testConversation('c1', lastMessageAt: DateTime.utc(2026, 11, 12, 1)),
@@ -47,6 +51,7 @@ void main() {
       FakeBookingRepository()..names = {'u2': '王小明'},
     ),
     chatRepositoryProvider.overrideWithValue(chats..me = me),
+    safetyRepositoryProvider.overrideWithValue(safety),
   ];
 
   group('ChatRoomViewModel', () {
@@ -145,6 +150,38 @@ void main() {
       expect(chats.calls, contains('markRead:c1'));
     });
 
+    test('the owner can block and unblock the customer', () async {
+      start();
+      expect((await state()).isBlocked, isFalse);
+      expect(await vm().setBlocked(true), isTrue);
+      expect(safety.blocked.keys, ['u2']);
+      expect((await state()).isBlocked, isTrue);
+      expect(await vm().setBlocked(false), isTrue);
+      expect(safety.blocked, isEmpty);
+    });
+
+    test('block status is loaded for the owner', () async {
+      safety.blocked = {'u2': DateTime.utc(2026)};
+      start();
+      expect((await state()).isBlocked, isTrue);
+    });
+
+    test('reports target the other side or a message', () async {
+      start();
+      await state();
+      expect(await vm().reportCounterpart('騷擾或不當言論'), isTrue);
+      expect(await vm().reportMessage(2, '其他：說明'), isTrue);
+      expect(safety.reports, ['u1 user u2 騷擾或不當言論', 'u1 message 2 其他：說明']);
+    });
+
+    test('a customer reports the shop', () async {
+      start(me: 'u2');
+      await state();
+      expect(await vm().setBlocked(true), isFalse);
+      await vm().reportCounterpart('詐騙或垃圾訊息');
+      expect(safety.reports, ['u2 shop shop-1 詐騙或垃圾訊息']);
+    });
+
     test('older messages are loaded page by page', () async {
       chats.messages = [
         for (var i = 1; i <= chatPageSize + 5; i++) testMessage(i, body: '#$i'),
@@ -207,6 +244,36 @@ void main() {
             .text,
         isEmpty,
       );
+    });
+
+    testWidgets('owner blocks from the menu after confirming', (tester) async {
+      await pump(tester);
+      await tester.tap(find.byKey(const Key('chat.menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chat.menu.block')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('既有的預約不會自動取消'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('block.confirm')));
+      await tester.pumpAndSettle();
+      expect(safety.blocked.keys, ['u2']);
+      expect(find.byKey(const Key('chat.blockedBanner')), findsOneWidget);
+    });
+
+    testWidgets('long press reports a message', (tester) async {
+      await pump(tester);
+      await tester.longPress(find.text('請問可以改時間嗎？'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chat.reportMessage')));
+      await tester.pumpAndSettle();
+      final submit = find.byKey(const Key('report.submit'));
+      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+      await tester.tap(find.byKey(const Key('report.reason.0')));
+      await tester.enterText(find.byKey(const Key('report.detail')), ' 一直騷擾 ');
+      await tester.pump();
+      await tester.tap(submit);
+      await tester.pumpAndSettle();
+      expect(safety.reports, ['u1 message 2 騷擾或不當言論：一直騷擾']);
+      expect(find.text('已收到檢舉，我們會盡快處理'), findsOneWidget);
     });
 
     testWidgets('blocked customer keeps the draft and sees the reason', (
