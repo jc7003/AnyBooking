@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../app/routes.dart';
 
 import '../../../../../core/error/error_messages.dart';
 import '../../../../../core/format/date_text.dart';
@@ -17,7 +20,6 @@ import '../../../../calendar_sync/ui/calendar_ask.dart';
 import 'merchant_booking_detail_view_model.dart';
 
 /// M04 預約詳情（店家，/merchant/bookings/:id）
-/// 「傳訊息」在 M7 對話功能完成後加入
 class MerchantBookingDetailView extends ConsumerWidget {
   const MerchantBookingDetailView({super.key, required this.bookingId});
 
@@ -60,6 +62,13 @@ class MerchantBookingDetailView extends ConsumerWidget {
       }
     }
 
+    Future<void> openChat() async {
+      final id = await viewModel.openChat();
+      if (id != null && context.mounted) {
+        await context.push(Routes.chat(id));
+      }
+    }
+
     Future<void> markNoShow() async {
       final ok = await showDialog<bool>(
         context: context,
@@ -94,6 +103,7 @@ class MerchantBookingDetailView extends ConsumerWidget {
             onReject: reject,
             onCancel: cancel,
             onNoShow: markNoShow,
+            onMessage: openChat,
           ),
         ),
         AsyncError(:final error) => LoadErrorView(
@@ -114,6 +124,7 @@ class _Body extends StatelessWidget {
     required this.onReject,
     required this.onCancel,
     required this.onNoShow,
+    required this.onMessage,
   });
 
   final MerchantBookingDetailState state;
@@ -122,6 +133,7 @@ class _Body extends StatelessWidget {
   final VoidCallback onReject;
   final VoidCallback onCancel;
   final VoidCallback onNoShow;
+  final VoidCallback onMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -213,6 +225,14 @@ class _Body extends StatelessWidget {
                 child: Text(l10n.merchantMarkNoShow),
               ),
             ),
+          pad(
+            OutlinedButton.icon(
+              key: const Key('merchantDetail.message'),
+              onPressed: onMessage,
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: Text(l10n.chatSendMessage),
+            ),
+          ),
         ],
       ],
     );

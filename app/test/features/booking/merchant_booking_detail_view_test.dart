@@ -4,6 +4,7 @@ import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:anybooking/features/booking/domain/booking.dart';
 import 'package:anybooking/features/booking/ui/merchant/detail/merchant_booking_detail_view.dart';
 import 'package:anybooking/features/calendar_sync/data/calendar_sync_controller.dart';
+import 'package:anybooking/features/chat/data/chat_repository.dart';
 import 'package:anybooking/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/fake_booking_repository.dart';
 import '../../helpers/fake_calendar_gateway.dart';
 import '../../helpers/fake_calendar_preferences.dart';
+import '../../helpers/fake_chat_repository.dart';
 
 void main() {
   Future<FakeBookingRepository> pump(
@@ -20,6 +22,7 @@ void main() {
     Booking booking, {
     required DateTime now,
     FakeCalendarPreferences? calendarPrefs,
+    FakeChatRepository? chats,
   }) async {
     final repository = FakeBookingRepository([booking])
       ..names = {'u1': '王小明'}
@@ -30,6 +33,9 @@ void main() {
           bookingRepositoryProvider.overrideWithValue(repository),
           clockProvider.overrideWithValue(() => now),
           calendarGatewayProvider.overrideWithValue(FakeCalendarGateway()),
+          chatRepositoryProvider.overrideWithValue(
+            chats ?? FakeChatRepository(),
+          ),
           calendarPreferencesProvider.overrideWithValue(
             calendarPrefs ?? FakeCalendarPreferences(auto: false),
           ),
@@ -86,6 +92,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.auto, isFalse);
     expect(find.text('預約確認後，要自動加入手機行事曆嗎？'), findsNothing);
+  });
+
+  testWidgets('「傳訊息」 looks up the conversation with this customer', (
+    tester,
+  ) async {
+    final chats = FakeChatRepository(
+      conversations: [testConversation('c1', customerId: 'u1')],
+    );
+    await pump(tester, testBooking('b'), now: beforeExpiry, chats: chats);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('merchantDetail.message')),
+      100,
+    );
+    expect(find.byKey(const Key('merchantDetail.message')), findsOneWidget);
+    chats.conversations = [];
+    await tester.tap(find.byKey(const Key('merchantDetail.message')));
+    await tester.pumpAndSettle();
+    expect(find.text('找不到資料'), findsOneWidget);
   });
 
   testWidgets('cancelling a confirmed booking requires a reason', (

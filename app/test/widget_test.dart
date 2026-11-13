@@ -162,7 +162,11 @@ void main() {
       tester,
     ) async {
       final push = FakePushMessaging();
-      await pumpApp(tester, user: const AuthUser(id: 'u1'), push: push);
+      await pumpApp(
+        tester,
+        user: const AuthUser(id: 'u1'),
+        push: push,
+      );
       push.opened.add(message);
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
@@ -233,7 +237,11 @@ void main() {
         ),
       ],
     );
-    await pumpApp(tester, user: const AuthUser(id: 'u1'), chats: chats);
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1'),
+      chats: chats,
+    );
     expect(
       find.descendant(
         of: find.byKey(const Key('nav.chatsBadge')),

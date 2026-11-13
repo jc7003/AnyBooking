@@ -23,7 +23,6 @@ import '../reason_dialog.dart';
 import 'booking_detail_view_model.dart';
 
 /// C08 預約詳情（客人，/bookings/:id）
-/// 「傳訊息」在 M7 加入（docs/09 §2.3）
 class BookingDetailView extends ConsumerStatefulWidget {
   const BookingDetailView({super.key, required this.bookingId});
 
@@ -67,6 +66,11 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
     await ref.read(_provider.notifier).cancel(reason);
   }
 
+  Future<void> _openChat() async {
+    final id = await ref.read(_provider.notifier).openChat();
+    if (id != null && mounted) unawaited(context.push(Routes.chat(id)));
+  }
+
   Future<void> _addToCalendar() async {
     final added = await ref.read(_provider.notifier).addToCalendar();
     if (!mounted) return;
@@ -102,6 +106,7 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
                   now,
                 ),
             onAddToCalendar: _addToCalendar,
+            onMessage: _openChat,
             onCancel: _cancel,
             onOpenMap: ref.read(_provider.notifier).openMap,
             onDial: ref.read(_provider.notifier).dial,
@@ -129,6 +134,7 @@ class _Body extends StatelessWidget {
     required this.now,
     required this.canAddToCalendar,
     required this.onAddToCalendar,
+    required this.onMessage,
     required this.onCancel,
     required this.onOpenMap,
     required this.onDial,
@@ -139,6 +145,7 @@ class _Body extends StatelessWidget {
   final DateTime now;
   final bool canAddToCalendar;
   final VoidCallback onAddToCalendar;
+  final VoidCallback onMessage;
   final VoidCallback onCancel;
   final VoidCallback onOpenMap;
   final VoidCallback onDial;
@@ -234,6 +241,14 @@ class _Body extends StatelessWidget {
             ),
           ),
         ),
+      pad(
+        OutlinedButton.icon(
+          key: const Key('detail.message'),
+          onPressed: onMessage,
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: Text(l10n.chatSendMessage),
+        ),
+      ),
       if (canCustomerCancel(b, now))
         pad(
           OutlinedButton(

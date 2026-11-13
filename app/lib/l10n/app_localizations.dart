@@ -1713,6 +1713,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'查看預約'**
   String get chatViewBooking;
+
+  /// C03／C08／M04 開啟對話的按鈕（docs/09 §3.6）
+  ///
+  /// In zh, this message translates to:
+  /// **'傳訊息'**
+  String get chatSendMessage;
 }
 
 class _AppLocalizationsDelegate

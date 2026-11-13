@@ -5,6 +5,7 @@ import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/launch/external_links.dart';
 import '../../../calendar_sync/data/calendar_sync_controller.dart';
+import '../../../chat/data/chat_repository.dart';
 import '../../data/booking_realtime.dart';
 import '../../data/booking_repository.dart';
 import '../../domain/booking.dart';
@@ -77,6 +78,23 @@ class BookingDetailViewModel extends _$BookingDetailViewModel {
     state = AsyncData(next.copyWith(isBusy: false));
     // 列表也要反映新的狀態
     ref.invalidate(myBookingsProvider);
+  }
+
+  /// 「傳訊息」：取得（必要時建立）與店家的對話，回傳對話 id；失敗時顯示錯誤
+  Future<String?> openChat() async {
+    final current = state.value;
+    if (current == null) return null;
+    try {
+      final conversation = await ref
+          .read(chatRepositoryProvider)
+          .getOrCreate(current.booking.shopId);
+      return conversation.id;
+    } on AppException catch (e) {
+      if (ref.mounted) {
+        state = AsyncData((state.value ?? current).copyWith(error: e.code));
+      }
+      return null;
+    }
   }
 
   /// 手動加入行事曆（docs/07 §3.6）。沒有權限時回傳 false

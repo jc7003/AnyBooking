@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/error/app_error_code.dart';
 import '../../../../../core/error/app_exception.dart';
+import '../../../../chat/data/chat_repository.dart';
 import '../../../data/booking_realtime.dart';
 import '../../../data/booking_repository.dart';
 import '../../../domain/booking.dart';
@@ -44,6 +45,30 @@ class MerchantBookingDetailViewModel extends _$MerchantBookingDetailViewModel {
       booking: booking,
       customerName: names[booking.customerId],
     );
+  }
+
+  /// 「傳訊息」：這位客人與自己店的對話 id；找不到時顯示錯誤
+  Future<String?> openChat() async {
+    final current = state.value;
+    if (current == null) return null;
+    final booking = current.booking;
+    try {
+      final conversation = await ref
+          .read(chatRepositoryProvider)
+          .findConversation(
+            shopId: booking.shopId,
+            customerId: booking.customerId,
+          );
+      if (conversation == null) {
+        throw const AppException(AppErrorCode.notFound);
+      }
+      return conversation.id;
+    } on AppException catch (e) {
+      if (ref.mounted) {
+        state = AsyncData((state.value ?? current).copyWith(error: e.code));
+      }
+      return null;
+    }
   }
 
   Future<bool> confirm() => _run(() => _repository.confirm(bookingId));

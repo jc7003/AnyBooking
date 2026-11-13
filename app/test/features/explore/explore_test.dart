@@ -2,18 +2,24 @@ import 'dart:async';
 
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
+import 'package:anybooking/features/auth/data/auth_repository.dart';
+import 'package:anybooking/features/auth/domain/auth_user.dart';
+import 'package:anybooking/features/chat/data/chat_repository.dart';
 import 'package:anybooking/features/explore/data/explore_repository.dart';
 import 'package:anybooking/features/explore/ui/search/search_view_model.dart';
 import 'package:anybooking/features/explore/ui/shop_page/shop_page_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_chat_repository.dart';
 import '../../helpers/fake_explore_repository.dart';
 import '../../helpers/fake_service_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
 
 void main() {
   late FakeExploreRepository repository;
+  late FakeChatRepository chats;
   late ProviderContainer container;
 
   setUp(() {
@@ -28,8 +34,15 @@ void main() {
         testService('off', active: false),
       ],
     );
+    chats = FakeChatRepository(me: 'u9');
     container = ProviderContainer(
-      overrides: [exploreRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        exploreRepositoryProvider.overrideWithValue(repository),
+        authRepositoryProvider.overrideWithValue(
+          FakeAuthRepository(signedInAs: const AuthUser(id: 'u9')),
+        ),
+        chatRepositoryProvider.overrideWithValue(chats),
+      ],
       retry: (_, _) => null,
     );
   });
@@ -92,6 +105,16 @@ void main() {
       expect(s.shop.name, '小明理髮');
       expect(s.services.map((x) => x.id), ['a', 'b']);
       expect(s.coverUrl, isNull);
+    });
+
+    test('「傳訊息」 only when there is a conversation (docs/09 §2)', () async {
+      final provider = shopPageViewModelProvider('shop-1');
+      container.listen(provider, (_, _) {});
+      expect((await container.read(provider.future)).conversationId, isNull);
+
+      chats.conversations = [testConversation('c1', customerId: 'u9')];
+      container.invalidate(provider);
+      expect((await container.read(provider.future)).conversationId, 'c1');
     });
 
     test('cover path becomes a public url', () async {

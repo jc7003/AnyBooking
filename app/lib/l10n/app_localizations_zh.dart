@@ -887,4 +887,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatViewBooking => '查看預約';
+
+  @override
+  String get chatSendMessage => '傳訊息';
 }

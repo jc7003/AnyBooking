@@ -10,7 +10,6 @@ import '../../../shop/domain/service.dart';
 import 'shop_page_view_model.dart';
 
 /// C03 店家頁（/shops/:shopId）
-/// 「傳訊息」按鈕在 M7 對話功能完成後加入（docs/09 §2：有預約紀錄時才顯示）
 class ShopPageView extends ConsumerWidget {
   const ShopPageView({super.key, required this.shopId});
 
@@ -61,6 +60,16 @@ class ShopPageView extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.phone_outlined),
                   title: Text(phone),
+                ),
+              if (value.conversationId case final conversationId?)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: OutlinedButton.icon(
+                    key: const Key('shop.message'),
+                    onPressed: () => context.push(Routes.chat(conversationId)),
+                    icon: const Icon(Icons.chat_bubble_outline),
+                    label: Text(l10n.chatSendMessage),
+                  ),
                 ),
               const Divider(),
               Padding(

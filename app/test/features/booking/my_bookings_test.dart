@@ -10,12 +10,14 @@ import 'package:anybooking/features/booking/domain/booking_rules.dart';
 import 'package:anybooking/features/booking/ui/booking_text.dart';
 import 'package:anybooking/features/booking/ui/detail/booking_detail_view_model.dart';
 import 'package:anybooking/features/booking/ui/my_bookings/my_bookings_view_model.dart';
+import 'package:anybooking/features/chat/data/chat_repository.dart';
 import 'package:anybooking/l10n/app_localizations_zh.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_booking_repository.dart';
+import '../../helpers/fake_chat_repository.dart';
 import '../../helpers/fake_external_links.dart';
 
 /// 台北 11/13 10:00 開始的預約之前一小時
@@ -94,6 +96,7 @@ void main() {
   group('C07 / C08', () {
     late FakeBookingRepository bookings;
     late FakeExternalLinks links;
+    late FakeChatRepository chats;
     late ProviderContainer container;
 
     setUp(() {
@@ -109,6 +112,7 @@ void main() {
         testBooking('other', customerId: 'u2'),
       ]);
       links = FakeExternalLinks();
+      chats = FakeChatRepository()..bookedShops = {'shop-1'};
       container = ProviderContainer(
         overrides: [
           authRepositoryProvider.overrideWithValue(
@@ -116,6 +120,7 @@ void main() {
           ),
           bookingRepositoryProvider.overrideWithValue(bookings),
           externalLinksProvider.overrideWithValue(links),
+          chatRepositoryProvider.overrideWithValue(chats),
           clockProvider.overrideWithValue(() => now),
         ],
         retry: (_, _) => null,
@@ -187,6 +192,19 @@ void main() {
       expect(detailState().error, AppErrorCode.invalidState);
       expect(detailState().booking.status, BookingStatus.rejected);
       expect(detailState().isBusy, isFalse);
+    });
+
+    test('「傳訊息」 opens the conversation with the shop', () async {
+      await container.read(bookingDetailViewModelProvider('mine').future);
+      expect(await detail().openChat(), 'conv-shop-1');
+      expect(chats.calls, contains('getOrCreate:shop-1'));
+    });
+
+    test('「傳訊息」 failure shows the error', () async {
+      await container.read(bookingDetailViewModelProvider('mine').future);
+      chats.nextError = const AppException(AppErrorCode.notAllowed);
+      expect(await detail().openChat(), isNull);
+      expect(detailState().error, AppErrorCode.notAllowed);
     });
 
     test('map navigation opens the shop address', () async {

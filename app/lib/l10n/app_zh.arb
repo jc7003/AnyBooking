@@ -563,5 +563,9 @@
   },
   "chatSend": "送出",
   "chatBlocked": "目前無法傳送訊息給此店家",
-  "chatViewBooking": "查看預約"
+  "chatViewBooking": "查看預約",
+  "chatSendMessage": "傳訊息",
+  "@chatSendMessage": {
+    "description": "C03／C08／M04 開啟對話的按鈕（docs/09 §3.6）"
+  }
 }
