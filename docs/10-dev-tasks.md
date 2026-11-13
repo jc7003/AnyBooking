@@ -95,7 +95,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 7.1 | SQL：`send_message`、`mark_conversation_read`、`get_or_create_conversation` | pgTAP：被封鎖時無法發送 |
+| [x] 7.1 | SQL：`send_message`、`mark_conversation_read`、`get_or_create_conversation` | pgTAP：被封鎖時無法發送 |
 | 7.2 | SQL：trigger 寫入系統訊息 | — |
 | 7.3 | App：S05 對話列表、S06 聊天室（Realtime） | 兩支手機互傳即時顯示 |
 | 7.4 | App：封鎖、檢舉、M12 封鎖名單 | — |
