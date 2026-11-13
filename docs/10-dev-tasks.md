@@ -85,7 +85,7 @@
 
 | # | 任務 | 完成條件 |
 |---|---|---|
-| 6.1 | `CalendarSyncService`（[07 §3.2](07-notifications-calendar.md)） | 同步邏輯有單元測試（以假的行事曆介面測） |
+| [x] 6.1 | `CalendarSyncService`（[07 §3.2](07-notifications-calendar.md)） | 同步邏輯有單元測試（以假的行事曆介面測） |
 | 6.2 | 首次詢問、權限處理 | 拒絕權限時的提示正確 |
 | 6.3 | S08 行事曆設定、選擇行事曆 | — |
 | 6.4 | 預約詳情的手動加入 | — |
