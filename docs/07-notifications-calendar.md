@@ -38,7 +38,14 @@
 
 - `notifications.data`：`{ "route": "...", "booking_id": "<id>" }`
 - 沒有原因（`payload.reason`）時，`booking_rejected`、`booking_cancelled` 的內文省略「：<原因>」；店家沒有地址時，`reminder_1h` 省略「，地址：…」
-- 系統訊息（寫入 `messages`）在 M7 對話功能實作（[10](10-dev-tasks.md) 7.2）
+- 系統訊息（寫入 `messages`）由同一個 trigger 產生，見 [06 §5](06-backend-functions.md)
+
+### 1.2 `new_message`（`send_message` 產生）
+- 標題：寄件者名稱。客人寄出 → 客人的 `display_name`（空字串時「客人」）；店家寄出 → 店名
+- 內文：訊息前 50 字，超過時加「…」
+- 接收者：對方（客人寄出 → 店家擁有者；店家寄出 → 客人）
+- `data`：`{ "route": "/chats/<conversation_id>", "conversation_id": "<id>" }`
+- 對方正在該聊天室（App 前景）時，App 不顯示前景橫幅（推播仍會送出）
 
 ## 2. App 端推播處理
 

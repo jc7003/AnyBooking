@@ -108,18 +108,31 @@ App 端自行判斷（不是後端錯誤碼）：
 ## 5. 對話
 
 ### `send_message(p_conversation_id uuid, p_body text) → messages`
-- 呼叫者必須是對話參與者
-- 客人被該店封鎖 → `BLOCKED`
-- 更新 `conversations.last_message_at`、`last_message_preview`
-- 新增通知給對方（type `new_message`）
+- 呼叫者必須是對話參與者（客人本人或該店擁有者），否則 `NOT_FOUND`（不透露對話是否存在）
+- 內容去除前後空白後須為 1～1000 字，否則 `INVALID_INPUT`
+- 客人被該店封鎖 → `BLOCKED`（店家仍可傳訊息給被封鎖的客人）
+- 更新 `conversations.last_message_at`、`last_message_preview`（內容前 100 字），並把**發送者自己**的 `*_last_read_at` 設為同一時間（自己的訊息不算未讀）
+- 新增通知給對方（type `new_message`，文案見 [07 §1](07-notifications-calendar.md)）
 
 > 也可以讓 App 直接 INSERT `messages`（RLS 限制），再由 trigger 處理後續。**統一用 RPC 比較單純**，建議採用 RPC。
 
 ### `mark_conversation_read(p_conversation_id uuid) → void`
-- 依呼叫者身分更新 `customer_last_read_at` 或 `merchant_last_read_at`
+- 依呼叫者身分更新 `customer_last_read_at` 或 `merchant_last_read_at` 為現在
+- 不是參與者 → `NOT_FOUND`
 
 ### `get_or_create_conversation(p_shop_id uuid) → conversations`
-- 只有在客人與店家**曾經有過預約**時才能建立，否則 `NOT_ALLOWED`
+- 客人使用：只有在客人與店家**曾經有過預約**（任何狀態）時才能建立，否則 `NOT_ALLOWED`
+- 店家不能對自己的店呼叫（`NOT_ALLOWED`）；店家找客人的對話直接查表（RLS）
+- 被封鎖的客人仍可取得對話（看得到歷史訊息），只是不能發送
+
+以上三個函式都需要登入（`NOT_AUTHENTICATED`），內部函式接受 `p_caller`、`p_now` 以便測試。
+
+### 系統訊息（`on_booking_event` trigger，[04 §3](04-booking-state-machine.md)）
+- 與通知同一個 trigger：依事件寫入一則 `kind = 'system'`、帶 `booking_id` 的訊息，文案集中在 `render_system_message()`
+- 對話不存在時自動建立（一般由 `create_booking` 建立）
+- 更新 `last_message_at`、`last_message_preview`；事件的操作者（`actor` 為 customer／merchant）那一方同時更新已讀時間，自己的操作不算未讀；`system` 事件雙方都算未讀
+- 不寫系統訊息的事件：`completed`、`no_show`、`expiring_soon`、`reminded_24h`、`reminded_1h`
+- 系統訊息不產生 `new_message` 通知（預約通知已經涵蓋）
 
 ## 6. 通知與裝置
 
