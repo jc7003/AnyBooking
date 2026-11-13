@@ -526,5 +526,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "calendarAskTitle": "加入行事曆",
+  "@calendarAskTitle": {
+    "description": "首次詢問行事曆同步的標題（docs/07 §3.1）"
+  },
+  "calendarAskMessage": "預約確認後，要自動加入手機行事曆嗎？",
+  "calendarAskYes": "自動加入",
+  "calendarAskNo": "不用了",
+  "calendarPermissionDenied": "需要行事曆權限才能自動加入，可以到系統設定開啟",
+  "calendarOpenSettings": "前往設定"
 }

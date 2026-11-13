@@ -16,6 +16,7 @@ import '../../../domain/booking.dart';
 import '../../../domain/day_timeline.dart';
 import '../../booking_text.dart';
 import '../../reason_dialog.dart';
+import '../../../../calendar_sync/ui/calendar_ask.dart';
 import 'today_view_model.dart';
 import '../../../../notifications/ui/bell/notification_bell.dart';
 
@@ -34,6 +35,12 @@ class _TodayViewState extends ConsumerState<TodayView> {
   Timer? _ticker;
 
   TodayViewModel get _viewModel => ref.read(todayViewModelProvider.notifier);
+
+  Future<void> _confirm(String bookingId) async {
+    if (await _viewModel.confirm(bookingId) && mounted) {
+      await askCalendarSyncIfNeeded(context, ref);
+    }
+  }
 
   @override
   void initState() {
@@ -107,7 +114,7 @@ class _TodayViewState extends ConsumerState<TodayView> {
                     busy: value.busyIds.contains(b.id),
                     onTap: () =>
                         context.push(Routes.merchantBookingDetail(b.id)),
-                    onConfirm: () => _viewModel.confirm(b.id),
+                    onConfirm: () => _confirm(b.id),
                     onReject: () => _reject(b),
                   ),
               _Header(l10n.todayScheduleHeader),

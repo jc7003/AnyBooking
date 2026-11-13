@@ -820,4 +820,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String calendarEventNote(String note) {
     return '客人備註：$note';
   }
+
+  @override
+  String get calendarAskTitle => '加入行事曆';
+
+  @override
+  String get calendarAskMessage => '預約確認後，要自動加入手機行事曆嗎？';
+
+  @override
+  String get calendarAskYes => '自動加入';
+
+  @override
+  String get calendarAskNo => '不用了';
+
+  @override
+  String get calendarPermissionDenied => '需要行事曆權限才能自動加入，可以到系統設定開啟';
+
+  @override
+  String get calendarOpenSettings => '前往設定';
 }

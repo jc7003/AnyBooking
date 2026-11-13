@@ -3,6 +3,7 @@ import 'package:anybooking/core/time/clock.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:anybooking/features/booking/domain/booking.dart';
 import 'package:anybooking/features/booking/ui/merchant/detail/merchant_booking_detail_view.dart';
+import 'package:anybooking/features/calendar_sync/data/calendar_sync_controller.dart';
 import 'package:anybooking/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,12 +11,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fake_booking_repository.dart';
+import '../../helpers/fake_calendar_gateway.dart';
+import '../../helpers/fake_calendar_preferences.dart';
 
 void main() {
   Future<FakeBookingRepository> pump(
     WidgetTester tester,
     Booking booking, {
     required DateTime now,
+    FakeCalendarPreferences? calendarPrefs,
   }) async {
     final repository = FakeBookingRepository([booking])
       ..names = {'u1': '王小明'}
@@ -25,6 +29,10 @@ void main() {
         overrides: [
           bookingRepositoryProvider.overrideWithValue(repository),
           clockProvider.overrideWithValue(() => now),
+          calendarGatewayProvider.overrideWithValue(FakeCalendarGateway()),
+          calendarPreferencesProvider.overrideWithValue(
+            calendarPrefs ?? FakeCalendarPreferences(auto: false),
+          ),
         ],
         child: MaterialApp(
           locale: appLocale,
@@ -58,6 +66,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('已確認'), findsOneWidget);
     expect(find.byKey(const Key('merchantDetail.cancel')), findsOneWidget);
+  });
+
+  testWidgets('first confirm asks about calendar sync once (docs/07 §3.1)', (
+    tester,
+  ) async {
+    final prefs = FakeCalendarPreferences();
+    await pump(
+      tester,
+      testBooking('b'),
+      now: beforeExpiry,
+      calendarPrefs: prefs,
+    );
+    await tester.tap(find.byKey(const Key('merchantDetail.confirm')));
+    await tester.pumpAndSettle();
+    expect(find.text('預約確認後，要自動加入手機行事曆嗎？'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('calendarAsk.no')));
+    await tester.pumpAndSettle();
+    expect(prefs.auto, isFalse);
+    expect(find.text('預約確認後，要自動加入手機行事曆嗎？'), findsNothing);
   });
 
   testWidgets('cancelling a confirmed booking requires a reason', (

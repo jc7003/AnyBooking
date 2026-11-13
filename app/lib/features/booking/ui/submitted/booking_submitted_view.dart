@@ -7,17 +7,33 @@ import '../../../../core/format/date_text.dart';
 import '../../../../core/time/shop_time.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../calendar_sync/ui/calendar_ask.dart';
 import 'booking_submitted_view_model.dart';
 
 /// C06 預約已送出（/bookings/:id/submitted）
-/// 「首次詢問行事曆同步」在 M6 行事曆同步完成後加入（docs/07 §3.1）
-class BookingSubmittedView extends ConsumerWidget {
+/// 第一次預約送出後詢問是否自動加入行事曆（docs/07 §3.1）
+class BookingSubmittedView extends ConsumerStatefulWidget {
   const BookingSubmittedView({super.key, required this.bookingId});
 
   final String bookingId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BookingSubmittedView> createState() =>
+      _BookingSubmittedViewState();
+}
+
+class _BookingSubmittedViewState extends ConsumerState<BookingSubmittedView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) askCalendarSyncIfNeeded(context, ref);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bookingId = widget.bookingId;
     final l10n = AppLocalizations.of(context);
     final provider = bookingSubmittedProvider(bookingId);
     final async = ref.watch(provider);

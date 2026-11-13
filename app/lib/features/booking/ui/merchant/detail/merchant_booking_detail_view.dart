@@ -13,6 +13,7 @@ import '../../../domain/booking_rules.dart';
 import '../../booking_text.dart';
 import '../../booking_tile.dart';
 import '../../reason_dialog.dart';
+import '../../../../calendar_sync/ui/calendar_ask.dart';
 import 'merchant_booking_detail_view_model.dart';
 
 /// M04 預約詳情（店家，/merchant/bookings/:id）
@@ -53,6 +54,12 @@ class MerchantBookingDetailView extends ConsumerWidget {
       if (reason != null) await viewModel.cancel(reason);
     }
 
+    Future<void> confirm() async {
+      if (await viewModel.confirm() && context.mounted) {
+        await askCalendarSyncIfNeeded(context, ref);
+      }
+    }
+
     Future<void> markNoShow() async {
       final ok = await showDialog<bool>(
         context: context,
@@ -83,7 +90,7 @@ class MerchantBookingDetailView extends ConsumerWidget {
           child: _Body(
             state: value,
             now: now,
-            onConfirm: viewModel.confirm,
+            onConfirm: confirm,
             onReject: reject,
             onCancel: cancel,
             onNoShow: markNoShow,

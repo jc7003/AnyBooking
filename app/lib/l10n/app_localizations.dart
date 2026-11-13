@@ -1581,6 +1581,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'客人備註：{note}'**
   String calendarEventNote(String note);
+
+  /// 首次詢問行事曆同步的標題（docs/07 §3.1）
+  ///
+  /// In zh, this message translates to:
+  /// **'加入行事曆'**
+  String get calendarAskTitle;
+
+  /// No description provided for @calendarAskMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'預約確認後，要自動加入手機行事曆嗎？'**
+  String get calendarAskMessage;
+
+  /// No description provided for @calendarAskYes.
+  ///
+  /// In zh, this message translates to:
+  /// **'自動加入'**
+  String get calendarAskYes;
+
+  /// No description provided for @calendarAskNo.
+  ///
+  /// In zh, this message translates to:
+  /// **'不用了'**
+  String get calendarAskNo;
+
+  /// No description provided for @calendarPermissionDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要行事曆權限才能自動加入，可以到系統設定開啟'**
+  String get calendarPermissionDenied;
+
+  /// No description provided for @calendarOpenSettings.
+  ///
+  /// In zh, this message translates to:
+  /// **'前往設定'**
+  String get calendarOpenSettings;
 }
 
 class _AppLocalizationsDelegate
