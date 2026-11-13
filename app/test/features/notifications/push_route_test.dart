@@ -8,8 +8,8 @@ void main() {
     expect(resolvePushRoute('/shops/s1'), '/shops/s1');
   });
 
-  test('conversations open the chat list until M7', () {
-    expect(resolvePushRoute('/chats/c1'), '/chats');
+  test('conversations open the chat room', () {
+    expect(resolvePushRoute('/chats/c1'), '/chats/c1');
   });
 
   test('missing or external routes are ignored', () {

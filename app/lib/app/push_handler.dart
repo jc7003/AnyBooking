@@ -13,7 +13,7 @@ import 'open_route.dart';
 import 'router.dart';
 
 /// 收到推播時的行為（docs/07 §2.2）：
-/// - 前景：App 內橫幅（SnackBar），按「查看」開啟相關畫面
+/// - 前景：App 內橫幅（SnackBar），按「查看」開啟相關畫面（已經在該畫面時不顯示）
 /// - 背景點擊通知、冷啟動點擊通知：開啟 `data.route`
 /// 冷啟動時路由還在啟動頁／登入頁，先記下目的地，進入主畫面後再開啟。
 class PushHandler extends ConsumerStatefulWidget {
@@ -90,6 +90,8 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
     if (!mounted) return;
     final l10n = AppLocalizations.of(context);
     final route = resolvePushRoute(message.route);
+    // 正在看的畫面（例如同一個聊天室）收到推播：畫面會自己更新，不顯示橫幅
+    if (route != null && route == _currentPath()) return;
     final text = [
       message.title,
       message.body,
@@ -109,6 +111,11 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
                 ),
         ),
       );
+  }
+
+  String? _currentPath() {
+    final configuration = _router.routerDelegate.currentConfiguration;
+    return configuration.isEmpty ? null : configuration.uri.path;
   }
 
   @override
