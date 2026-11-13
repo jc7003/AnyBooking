@@ -33,8 +33,6 @@ CalendarPreferences calendarPreferences(Ref ref) =>
 Future<Map<String, CalendarSyncEntry>> calendarSyncEntries(Ref ref) =>
     ref.read(calendarPreferencesProvider).entries();
 
-enum CalendarEnableResult { enabled, permissionDenied }
-
 /// 行事曆同步的觸發與執行（docs/07 §3.2）：
 /// 登入後、預約有變化（Realtime）時同步；回到前景由 [CalendarSyncHost] 呼叫 [sync]。
 /// 同步失敗不影響 App 其他功能，只記錄 log。
@@ -135,21 +133,6 @@ class CalendarSyncController extends _$CalendarSyncController {
         ),
     ];
   }
-
-  /// 首次詢問選「自動加入」或設定頁打開開關：要求權限，允許後開始同步
-  Future<CalendarEnableResult> enableAutoSync() async {
-    final calendar = ref.read(calendarGatewayProvider);
-    final granted =
-        await calendar.permission() == CalendarPermission.granted ||
-        await calendar.requestPermission() == CalendarPermission.granted;
-    await _prefs.setAutoSync(granted);
-    if (!granted) return CalendarEnableResult.permissionDenied;
-    unawaited(sync());
-    return CalendarEnableResult.enabled;
-  }
-
-  /// 首次詢問選「不用了」或設定頁關閉開關
-  Future<void> disableAutoSync() => _prefs.setAutoSync(false);
 
   /// 預約詳情的「加入行事曆」（客人）。回傳是否加入成功（沒有權限時為 false）
   Future<bool> addManually(Booking booking) async {

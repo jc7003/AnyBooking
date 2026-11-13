@@ -6,6 +6,7 @@ import 'package:anybooking/features/auth/domain/auth_user.dart';
 import 'package:anybooking/features/booking/data/booking_realtime.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
 import 'package:anybooking/features/booking/domain/booking.dart';
+import 'package:anybooking/features/calendar_sync/data/calendar_settings_controller.dart';
 import 'package:anybooking/features/calendar_sync/data/calendar_sync_controller.dart';
 import 'package:anybooking/features/shop/data/shop_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -61,6 +62,9 @@ void main() {
 
   CalendarSyncController controller() =>
       container.read(calendarSyncControllerProvider.notifier);
+
+  CalendarSettingsController settings() =>
+      container.read(calendarSettingsControllerProvider.notifier);
 
   /// 等待 listen 觸發的同步跑完
   Future<void> settle() async {
@@ -137,21 +141,33 @@ void main() {
       ..granted = false
       ..grantOnRequest = false;
     expect(
-      await controller().enableAutoSync(),
+      await settings().enableAutoSync(),
       CalendarEnableResult.permissionDenied,
     );
     expect(prefs.auto, isFalse);
 
     calendar.grantOnRequest = true;
     bookings.bookings = [mine('m1')];
-    expect(await controller().enableAutoSync(), CalendarEnableResult.enabled);
+    expect(await settings().enableAutoSync(), CalendarEnableResult.enabled);
     expect(prefs.auto, isTrue);
     await settle();
     expect(prefs.map.keys, ['m1']);
   });
 
+  test('first ask only while the preference is unset', () async {
+    prefs.auto = null;
+    expect(await settings().needsFirstAsk(), isTrue);
+    prefs.auto = false;
+    expect(await settings().needsFirstAsk(), isFalse);
+  });
+
+  test('openSystemSettings opens the app settings', () async {
+    await settings().openSystemSettings();
+    expect(calendar.calls, contains('openSettings'));
+  });
+
   test('disableAutoSync stores false', () async {
-    await controller().disableAutoSync();
+    await settings().disableAutoSync();
     expect(prefs.auto, isFalse);
   });
 
@@ -161,10 +177,9 @@ void main() {
     expect(await controller().addManually(mine('m1')), isTrue);
     expect(prefs.map['m1']?.manual, isTrue);
     expect(calendar.events, hasLength(1));
-    expect(
-      (await container.read(calendarSyncEntriesProvider.future)).keys,
-      ['m1'],
-    );
+    expect((await container.read(calendarSyncEntriesProvider.future)).keys, [
+      'm1',
+    ]);
   });
 
   test('addManually returns false without permission', () async {
