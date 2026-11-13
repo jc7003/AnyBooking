@@ -838,4 +838,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get calendarOpenSettings => '前往設定';
+
+  @override
+  String get calendarAutoSync => '自動加入手機行事曆';
+
+  @override
+  String get calendarAutoSyncHint => '已確認的預約會加入行事曆，改期或取消時一併更新';
+
+  @override
+  String get calendarTarget => '寫入的行事曆';
+
+  @override
+  String get calendarDeviceDefault => '裝置預設行事曆';
+
+  @override
+  String get calendarTargetHint => '只影響之後新增的事件';
+
+  @override
+  String get calendarNoPermission => '尚未允許行事曆權限';
+
+  @override
+  String get calendarLimitations =>
+      '・自動同步在開啟 App 時執行。店家確認後，若一直沒有開啟 App，會在下次開啟時才加入行事曆；推播通知仍會告訴你預約已確認。\n・在行事曆 App 中刪除的預約，不會再被自動加回來。\n・同一支手機上，自己的預約與自己店家的預約都會同步。';
 }

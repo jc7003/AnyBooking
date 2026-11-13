@@ -1617,6 +1617,48 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'前往設定'**
   String get calendarOpenSettings;
+
+  /// S08 行事曆同步開關（docs/07 §3）
+  ///
+  /// In zh, this message translates to:
+  /// **'自動加入手機行事曆'**
+  String get calendarAutoSync;
+
+  /// No description provided for @calendarAutoSyncHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已確認的預約會加入行事曆，改期或取消時一併更新'**
+  String get calendarAutoSyncHint;
+
+  /// No description provided for @calendarTarget.
+  ///
+  /// In zh, this message translates to:
+  /// **'寫入的行事曆'**
+  String get calendarTarget;
+
+  /// No description provided for @calendarDeviceDefault.
+  ///
+  /// In zh, this message translates to:
+  /// **'裝置預設行事曆'**
+  String get calendarDeviceDefault;
+
+  /// No description provided for @calendarTargetHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只影響之後新增的事件'**
+  String get calendarTargetHint;
+
+  /// No description provided for @calendarNoPermission.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未允許行事曆權限'**
+  String get calendarNoPermission;
+
+  /// No description provided for @calendarLimitations.
+  ///
+  /// In zh, this message translates to:
+  /// **'・自動同步在開啟 App 時執行。店家確認後，若一直沒有開啟 App，會在下次開啟時才加入行事曆；推播通知仍會告訴你預約已確認。\n・在行事曆 App 中刪除的預約，不會再被自動加回來。\n・同一支手機上，自己的預約與自己店家的預約都會同步。'**
+  String get calendarLimitations;
 }
 
 class _AppLocalizationsDelegate

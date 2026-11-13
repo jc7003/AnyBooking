@@ -9,6 +9,7 @@ abstract final class Routes {
   static const bookings = '/bookings';
   static const chats = '/chats';
   static const settings = '/settings';
+  static const settingsCalendar = '/settings/calendar';
   static const merchantToday = '/merchant/today';
   static const merchantBookings = '/merchant/bookings';
   static const merchantSetup = '/merchant/setup';

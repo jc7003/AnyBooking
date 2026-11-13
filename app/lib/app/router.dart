@@ -20,6 +20,7 @@ import '../features/explore/ui/home/home_view.dart';
 import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
 import '../features/mode/data/app_mode_repository.dart';
+import '../features/calendar_sync/ui/settings/calendar_settings_view.dart';
 import '../features/notifications/ui/notification_center/notifications_view.dart';
 import '../features/profile/data/profile_repository.dart';
 import '../features/profile/ui/onboarding/onboarding_profile_view.dart';
@@ -90,6 +91,10 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(path: Routes.merchantRules, builder: (_, _) => const RulesView()),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchView()),
+      GoRoute(
+        path: Routes.settingsCalendar,
+        builder: (_, _) => const CalendarSettingsView(),
+      ),
       GoRoute(
         path: Routes.notifications,
         builder: (_, _) => const NotificationsView(),
