@@ -1719,6 +1719,138 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'傳訊息'**
   String get chatSendMessage;
+
+  /// S06 ⋮ 選單（docs/09 §3.7）
+  ///
+  /// In zh, this message translates to:
+  /// **'店家資訊'**
+  String get chatMenuShopInfo;
+
+  /// No description provided for @chatMenuReportShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢舉店家'**
+  String get chatMenuReportShop;
+
+  /// No description provided for @chatMenuReportCustomer.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢舉客人'**
+  String get chatMenuReportCustomer;
+
+  /// No description provided for @chatMenuBlock.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖此客人'**
+  String get chatMenuBlock;
+
+  /// No description provided for @chatMenuUnblock.
+  ///
+  /// In zh, this message translates to:
+  /// **'解除封鎖'**
+  String get chatMenuUnblock;
+
+  /// No description provided for @chatReportMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢舉此訊息'**
+  String get chatReportMessage;
+
+  /// No description provided for @chatBlockedBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'已封鎖此客人'**
+  String get chatBlockedBanner;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'檢舉'**
+  String get reportTitle;
+
+  /// No description provided for @reportReasonHarassment.
+  ///
+  /// In zh, this message translates to:
+  /// **'騷擾或不當言論'**
+  String get reportReasonHarassment;
+
+  /// No description provided for @reportReasonScam.
+  ///
+  /// In zh, this message translates to:
+  /// **'詐騙或垃圾訊息'**
+  String get reportReasonScam;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportDetailLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'補充說明（選填）'**
+  String get reportDetailLabel;
+
+  /// No description provided for @reportSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出檢舉'**
+  String get reportSubmit;
+
+  /// No description provided for @reportDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收到檢舉，我們會盡快處理'**
+  String get reportDone;
+
+  /// No description provided for @blockConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖此客人？'**
+  String get blockConfirmTitle;
+
+  /// No description provided for @blockConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖後，此客人將無法預約你的店，也無法傳送訊息給你。既有的預約不會自動取消。'**
+  String get blockConfirmMessage;
+
+  /// No description provided for @blockConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖'**
+  String get blockConfirm;
+
+  /// No description provided for @blocksTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖名單'**
+  String get blocksTitle;
+
+  /// No description provided for @blocksEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'沒有封鎖的客人'**
+  String get blocksEmpty;
+
+  /// No description provided for @blockedOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'封鎖於 {date}'**
+  String blockedOn(String date);
+
+  /// No description provided for @unblockConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'解除封鎖？'**
+  String get unblockConfirmTitle;
+
+  /// No description provided for @unblockConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'解除後，{name} 可以再次預約與傳送訊息。'**
+  String unblockConfirmMessage(String name);
 }
 
 class _AppLocalizationsDelegate

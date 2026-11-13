@@ -567,5 +567,44 @@
   "chatSendMessage": "傳訊息",
   "@chatSendMessage": {
     "description": "C03／C08／M04 開啟對話的按鈕（docs/09 §3.6）"
+  },
+  "chatMenuShopInfo": "店家資訊",
+  "@chatMenuShopInfo": {
+    "description": "S06 ⋮ 選單（docs/09 §3.7）"
+  },
+  "chatMenuReportShop": "檢舉店家",
+  "chatMenuReportCustomer": "檢舉客人",
+  "chatMenuBlock": "封鎖此客人",
+  "chatMenuUnblock": "解除封鎖",
+  "chatReportMessage": "檢舉此訊息",
+  "chatBlockedBanner": "已封鎖此客人",
+  "reportTitle": "檢舉",
+  "reportReasonHarassment": "騷擾或不當言論",
+  "reportReasonScam": "詐騙或垃圾訊息",
+  "reportReasonOther": "其他",
+  "reportDetailLabel": "補充說明（選填）",
+  "reportSubmit": "送出檢舉",
+  "reportDone": "已收到檢舉，我們會盡快處理",
+  "blockConfirmTitle": "封鎖此客人？",
+  "blockConfirmMessage": "封鎖後，此客人將無法預約你的店，也無法傳送訊息給你。既有的預約不會自動取消。",
+  "blockConfirm": "封鎖",
+  "blocksTitle": "封鎖名單",
+  "blocksEmpty": "沒有封鎖的客人",
+  "blockedOn": "封鎖於 {date}",
+  "@blockedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockConfirmTitle": "解除封鎖？",
+  "unblockConfirmMessage": "解除後，{name} 可以再次預約與傳送訊息。",
+  "@unblockConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

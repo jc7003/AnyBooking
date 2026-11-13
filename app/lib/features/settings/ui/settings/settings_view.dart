@@ -148,6 +148,12 @@ class SettingsView extends ConsumerWidget {
               key: const Key('settings.merchantRules'),
               onTap: () => context.push(Routes.merchantRules),
             ),
+            item(
+              Icons.block,
+              l10n.blocksTitle,
+              key: const Key('settings.merchantBlocks'),
+              onTap: () => context.push(Routes.merchantBlocks),
+            ),
           ],
           const Divider(),
           ListTile(

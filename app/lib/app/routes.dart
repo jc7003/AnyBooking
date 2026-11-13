@@ -17,6 +17,7 @@ abstract final class Routes {
   static const merchantServices = '/merchant/services';
   static const merchantHours = '/merchant/hours';
   static const merchantRules = '/merchant/rules';
+  static const merchantBlocks = '/merchant/blocks';
 
   /// C03 店家頁
   static String shop(String shopId) => '/shops/$shopId';

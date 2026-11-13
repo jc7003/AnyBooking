@@ -20,6 +20,7 @@ import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
 import '../features/mode/data/app_mode_repository.dart';
 import '../features/calendar_sync/ui/settings/calendar_settings_view.dart';
+import '../features/chat/ui/blocks/blocks_view.dart';
 import '../features/chat/ui/chat_room/chat_room_view.dart';
 import '../features/chat/ui/conversations/conversations_view.dart';
 import '../features/notifications/ui/notification_center/notifications_view.dart';
@@ -90,6 +91,10 @@ GoRouter router(Ref ref) {
         builder: (_, _) => const BusinessHoursView(),
       ),
       GoRoute(path: Routes.merchantRules, builder: (_, _) => const RulesView()),
+      GoRoute(
+        path: Routes.merchantBlocks,
+        builder: (_, _) => const BlocksView(),
+      ),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchView()),
       // S06：全螢幕（不在「對話」分頁內），輸入時不顯示底部導覽列
       GoRoute(

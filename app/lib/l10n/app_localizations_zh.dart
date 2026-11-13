@@ -890,4 +890,74 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatSendMessage => '傳訊息';
+
+  @override
+  String get chatMenuShopInfo => '店家資訊';
+
+  @override
+  String get chatMenuReportShop => '檢舉店家';
+
+  @override
+  String get chatMenuReportCustomer => '檢舉客人';
+
+  @override
+  String get chatMenuBlock => '封鎖此客人';
+
+  @override
+  String get chatMenuUnblock => '解除封鎖';
+
+  @override
+  String get chatReportMessage => '檢舉此訊息';
+
+  @override
+  String get chatBlockedBanner => '已封鎖此客人';
+
+  @override
+  String get reportTitle => '檢舉';
+
+  @override
+  String get reportReasonHarassment => '騷擾或不當言論';
+
+  @override
+  String get reportReasonScam => '詐騙或垃圾訊息';
+
+  @override
+  String get reportReasonOther => '其他';
+
+  @override
+  String get reportDetailLabel => '補充說明（選填）';
+
+  @override
+  String get reportSubmit => '送出檢舉';
+
+  @override
+  String get reportDone => '已收到檢舉，我們會盡快處理';
+
+  @override
+  String get blockConfirmTitle => '封鎖此客人？';
+
+  @override
+  String get blockConfirmMessage => '封鎖後，此客人將無法預約你的店，也無法傳送訊息給你。既有的預約不會自動取消。';
+
+  @override
+  String get blockConfirm => '封鎖';
+
+  @override
+  String get blocksTitle => '封鎖名單';
+
+  @override
+  String get blocksEmpty => '沒有封鎖的客人';
+
+  @override
+  String blockedOn(String date) {
+    return '封鎖於 $date';
+  }
+
+  @override
+  String get unblockConfirmTitle => '解除封鎖？';
+
+  @override
+  String unblockConfirmMessage(String name) {
+    return '解除後，$name 可以再次預約與傳送訊息。';
+  }
 }
