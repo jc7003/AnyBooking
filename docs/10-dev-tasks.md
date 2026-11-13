@@ -99,7 +99,7 @@
 | [x] 7.2 | SQL：trigger 寫入系統訊息 | — |
 | 7.3 | App：S05 對話列表、S06 聊天室（Realtime） | 兩支手機互傳即時顯示 |
 | [x] 7.4 | App：封鎖、檢舉、M12 封鎖名單 | — |
-| 7.5 | SQL：`preview_time_off`、`create_time_off` | pgTAP：受影響預約全部取消，客人收到通知與系統訊息 |
+| [x] 7.5 | SQL：`preview_time_off`、`create_time_off` | pgTAP：受影響預約全部取消，客人收到通知與系統訊息 |
 | 7.6 | App：M09 請假列表、M10 新增請假流程 | — |
 
 ## M8 上架準備
