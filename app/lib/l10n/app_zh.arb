@@ -556,5 +556,12 @@
     "description": "S05 對話列表沒有對話（docs/09 §3.6）"
   },
   "chatShopUnknown": "店家",
-  "chatUnreadLabel": "未讀"
+  "chatUnreadLabel": "未讀",
+  "chatInputHint": "輸入訊息…",
+  "@chatInputHint": {
+    "description": "S06 聊天室輸入框（docs/08 §1.7）"
+  },
+  "chatSend": "送出",
+  "chatBlocked": "目前無法傳送訊息給此店家",
+  "chatViewBooking": "查看預約"
 }

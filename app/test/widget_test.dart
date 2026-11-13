@@ -158,6 +158,20 @@ void main() {
       expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
     });
 
+    testWidgets('no banner for a push about the screen already open', (
+      tester,
+    ) async {
+      final push = FakePushMessaging();
+      await pumpApp(tester, user: const AuthUser(id: 'u1'), push: push);
+      push.opened.add(message);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, '預約詳情'), findsOneWidget);
+
+      push.foreground.add(message);
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
     testWidgets('tapping a notification in the background opens the route', (
       tester,
     ) async {

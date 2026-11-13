@@ -44,7 +44,9 @@ class ConversationsView extends ConsumerWidget {
                     final c = item.conversation;
                     final title =
                         item.title ??
-                        (asMerchant ? l10n.customerUnknown : l10n.chatShopUnknown);
+                        (asMerchant
+                            ? l10n.customerUnknown
+                            : l10n.chatShopUnknown);
                     return _ConversationTile(
                       key: Key('conversation.${c.id}'),
                       title: title,

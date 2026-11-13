@@ -875,4 +875,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatUnreadLabel => '未讀';
+
+  @override
+  String get chatInputHint => '輸入訊息…';
+
+  @override
+  String get chatSend => '送出';
+
+  @override
+  String get chatBlocked => '目前無法傳送訊息給此店家';
+
+  @override
+  String get chatViewBooking => '查看預約';
 }

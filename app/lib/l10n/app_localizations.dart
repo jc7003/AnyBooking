@@ -1689,6 +1689,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'未讀'**
   String get chatUnreadLabel;
+
+  /// S06 聊天室輸入框（docs/08 §1.7）
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入訊息…'**
+  String get chatInputHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'送出'**
+  String get chatSend;
+
+  /// No description provided for @chatBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前無法傳送訊息給此店家'**
+  String get chatBlocked;
+
+  /// No description provided for @chatViewBooking.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看預約'**
+  String get chatViewBooking;
 }
 
 class _AppLocalizationsDelegate
