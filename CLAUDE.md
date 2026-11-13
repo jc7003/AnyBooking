@@ -43,7 +43,7 @@ supabase functions deploy send-push
 - **通知管線**：RPC 改變預約狀態 → 寫 `booking_events` → trigger 寫 `notifications` + 系統訊息 → Database Webhook → Edge Function `send-push` → FCM（token 失效時刪除）
 - **定時工作**（逾時失效、標記完成、提醒）由 pg_cron 呼叫 SQL 函式，函式要接受 `p_now` 以便測試
 - **時段**：對齊 30 分鐘格線；「待確認」就佔用時段；建立預約時把店家規則存成快照；重複預約由 exclusion constraint 在資料庫層擋下（`docs/05`、`docs/04`）
-- **行事曆**：`device_calendar` 靜默寫入，在 App 開啟／回到前景時同步，偏好存在手機本地（`docs/07 §3`）
+- **行事曆**：`device_calendar_plus` 靜默寫入，在 App 開啟／回到前景時同步，偏好存在手機本地（`docs/07 §3`）
 - **環境**：local（Supabase CLI）/ dev / prod，App 以 flavor 與 `main_dev.dart`、`main_prod.dart` 區分
 
 ## 規格優先

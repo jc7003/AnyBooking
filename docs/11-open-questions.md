@@ -20,4 +20,4 @@
 | Q11 | App 名稱 | AnyBooking | 定案 | 全部 |
 | Q13 | 網域 | anybooking.page（Cloudflare Registrar，自動續約） | 定案 | 01、02、09 |
 | Q12 | 登入方式是否需要手機號碼簡訊驗證？ | 不需要（Email、Google、Apple） | 定案 | 01 |
-| Q14 | 行事曆寫入套件：`device_calendar` 自 2024-09 未更新，是否改用 `device_calendar_plus` 或 `eventide`？ | M6 開始時實際試用比較後決定；M1.2 先不加入行事曆套件 | 待決 | 02、07 |
+| Q14 | 行事曆寫入套件：`device_calendar` 自 2024-09 未更新，是否改用 `device_calendar_plus` 或 `eventide`？ | **`device_calendar_plus`**（2026-11-13 定案）：持續維護，建立事件回傳 id、可用 id 查詢事件（判斷使用者是否手動刪除）、更新、刪除、列出行事曆、明確要求權限；`eventide` 以預設行事曆建立時拿不到 id | 定案 | 02、07 |
