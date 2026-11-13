@@ -606,5 +606,56 @@
         "type": "String"
       }
     }
-  }
+  },
+  "timeOffTitle": "請假",
+  "@timeOffTitle": {
+    "description": "M09 請假列表（docs/09 §3.8）"
+  },
+  "timeOffEmpty": "目前沒有請假",
+  "timeOffAdd": "新增請假",
+  "timeOffDeleteTitle": "刪除請假？",
+  "timeOffDeleteMessage": "刪除後時段會恢復可預約，但已取消的預約不會恢復。",
+  "timeOffDelete": "刪除",
+  "timeOffAllDay": "整天",
+  "timeOffStartDate": "開始日期",
+  "timeOffEndDate": "結束日期",
+  "timeOffDate": "日期",
+  "timeOffStartTime": "開始時間",
+  "timeOffEndTime": "結束時間",
+  "timeOffReasonLabel": "原因（選填，只有自己看得到）",
+  "timeOffNext": "下一步",
+  "timeOffInvalidRange": "結束時間必須晚於開始時間，且不能早於現在",
+  "timeOffConfirmTitle": "確定請假？",
+  "timeOffConfirmMessage": "{range} 將不開放預約。",
+  "@timeOffConfirmMessage": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "timeOffCreated": "已新增請假",
+  "timeOffAffectedTitle": "以下 {count} 筆預約將被取消",
+  "@timeOffAffectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeOffMessageLabel": "給客人的訊息",
+  "timeOffMessageRequired": "請填寫給客人的訊息",
+  "timeOffDefaultMessage": "很抱歉，店家當天臨時休息，您的預約已取消。歡迎重新預約其他時段，有任何問題可以直接傳訊息給我。",
+  "timeOffCancelAndCreate": "取消這些預約並請假",
+  "timeOffBack": "修改期間",
+  "timeOffDoneTitle": "已請假",
+  "timeOffNotified": "已通知 {count} 位客人",
+  "@timeOffNotified": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeOffDone": "完成"
 }

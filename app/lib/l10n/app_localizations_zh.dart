@@ -960,4 +960,92 @@ class AppLocalizationsZh extends AppLocalizations {
   String unblockConfirmMessage(String name) {
     return '解除後，$name 可以再次預約與傳送訊息。';
   }
+
+  @override
+  String get timeOffTitle => '請假';
+
+  @override
+  String get timeOffEmpty => '目前沒有請假';
+
+  @override
+  String get timeOffAdd => '新增請假';
+
+  @override
+  String get timeOffDeleteTitle => '刪除請假？';
+
+  @override
+  String get timeOffDeleteMessage => '刪除後時段會恢復可預約，但已取消的預約不會恢復。';
+
+  @override
+  String get timeOffDelete => '刪除';
+
+  @override
+  String get timeOffAllDay => '整天';
+
+  @override
+  String get timeOffStartDate => '開始日期';
+
+  @override
+  String get timeOffEndDate => '結束日期';
+
+  @override
+  String get timeOffDate => '日期';
+
+  @override
+  String get timeOffStartTime => '開始時間';
+
+  @override
+  String get timeOffEndTime => '結束時間';
+
+  @override
+  String get timeOffReasonLabel => '原因（選填，只有自己看得到）';
+
+  @override
+  String get timeOffNext => '下一步';
+
+  @override
+  String get timeOffInvalidRange => '結束時間必須晚於開始時間，且不能早於現在';
+
+  @override
+  String get timeOffConfirmTitle => '確定請假？';
+
+  @override
+  String timeOffConfirmMessage(String range) {
+    return '$range 將不開放預約。';
+  }
+
+  @override
+  String get timeOffCreated => '已新增請假';
+
+  @override
+  String timeOffAffectedTitle(int count) {
+    return '以下 $count 筆預約將被取消';
+  }
+
+  @override
+  String get timeOffMessageLabel => '給客人的訊息';
+
+  @override
+  String get timeOffMessageRequired => '請填寫給客人的訊息';
+
+  @override
+  String get timeOffDefaultMessage =>
+      '很抱歉，店家當天臨時休息，您的預約已取消。歡迎重新預約其他時段，有任何問題可以直接傳訊息給我。';
+
+  @override
+  String get timeOffCancelAndCreate => '取消這些預約並請假';
+
+  @override
+  String get timeOffBack => '修改期間';
+
+  @override
+  String get timeOffDoneTitle => '已請假';
+
+  @override
+  String timeOffNotified(int count) {
+    return '已通知 $count 位客人';
+  }
+
+  @override
+  String get timeOffDone => '完成';
 }

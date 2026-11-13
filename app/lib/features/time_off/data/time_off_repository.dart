@@ -31,18 +31,16 @@ class SupabaseTimeOffRepository implements TimeOffRepository {
   final SupabaseClient _client;
 
   @override
-  Future<List<TimeOff>> fetchUpcoming(
-    String shopId, {
-    required DateTime now,
-  }) => _guard(() async {
-    final rows = await _client
-        .from('time_off')
-        .select('id, starts_at, ends_at, reason')
-        .eq('shop_id', shopId)
-        .gt('ends_at', now.toUtc().toIso8601String())
-        .order('starts_at');
-    return rows.map(TimeOff.fromJson).toList();
-  });
+  Future<List<TimeOff>> fetchUpcoming(String shopId, {required DateTime now}) =>
+      _guard(() async {
+        final rows = await _client
+            .from('time_off')
+            .select('id, starts_at, ends_at, reason')
+            .eq('shop_id', shopId)
+            .gt('ends_at', now.toUtc().toIso8601String())
+            .order('starts_at');
+        return rows.map(TimeOff.fromJson).toList();
+      });
 
   @override
   Future<void> delete(String timeOffId) =>

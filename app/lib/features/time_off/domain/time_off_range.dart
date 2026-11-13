@@ -46,10 +46,8 @@ class TimeOffDraft {
   String timezone,
   DateTime now,
 ) {
-  DateTime at(DateTime date, int minutes) => shopDayStart(
-    date,
-    timezone,
-  ).add(Duration(minutes: minutes));
+  DateTime at(DateTime date, int minutes) =>
+      shopDayStart(date, timezone).add(Duration(minutes: minutes));
 
   final DateTime start;
   final DateTime end;

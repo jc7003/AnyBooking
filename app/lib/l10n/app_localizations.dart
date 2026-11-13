@@ -1851,6 +1851,168 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'解除後，{name} 可以再次預約與傳送訊息。'**
   String unblockConfirmMessage(String name);
+
+  /// M09 請假列表（docs/09 §3.8）
+  ///
+  /// In zh, this message translates to:
+  /// **'請假'**
+  String get timeOffTitle;
+
+  /// No description provided for @timeOffEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'目前沒有請假'**
+  String get timeOffEmpty;
+
+  /// No description provided for @timeOffAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增請假'**
+  String get timeOffAdd;
+
+  /// No description provided for @timeOffDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除請假？'**
+  String get timeOffDeleteTitle;
+
+  /// No description provided for @timeOffDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除後時段會恢復可預約，但已取消的預約不會恢復。'**
+  String get timeOffDeleteMessage;
+
+  /// No description provided for @timeOffDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除'**
+  String get timeOffDelete;
+
+  /// No description provided for @timeOffAllDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'整天'**
+  String get timeOffAllDay;
+
+  /// No description provided for @timeOffStartDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'開始日期'**
+  String get timeOffStartDate;
+
+  /// No description provided for @timeOffEndDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'結束日期'**
+  String get timeOffEndDate;
+
+  /// No description provided for @timeOffDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'日期'**
+  String get timeOffDate;
+
+  /// No description provided for @timeOffStartTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'開始時間'**
+  String get timeOffStartTime;
+
+  /// No description provided for @timeOffEndTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'結束時間'**
+  String get timeOffEndTime;
+
+  /// No description provided for @timeOffReasonLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'原因（選填，只有自己看得到）'**
+  String get timeOffReasonLabel;
+
+  /// No description provided for @timeOffNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一步'**
+  String get timeOffNext;
+
+  /// No description provided for @timeOffInvalidRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'結束時間必須晚於開始時間，且不能早於現在'**
+  String get timeOffInvalidRange;
+
+  /// No description provided for @timeOffConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定請假？'**
+  String get timeOffConfirmTitle;
+
+  /// No description provided for @timeOffConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'{range} 將不開放預約。'**
+  String timeOffConfirmMessage(String range);
+
+  /// No description provided for @timeOffCreated.
+  ///
+  /// In zh, this message translates to:
+  /// **'已新增請假'**
+  String get timeOffCreated;
+
+  /// No description provided for @timeOffAffectedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'以下 {count} 筆預約將被取消'**
+  String timeOffAffectedTitle(int count);
+
+  /// No description provided for @timeOffMessageLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'給客人的訊息'**
+  String get timeOffMessageLabel;
+
+  /// No description provided for @timeOffMessageRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'請填寫給客人的訊息'**
+  String get timeOffMessageRequired;
+
+  /// No description provided for @timeOffDefaultMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'很抱歉，店家當天臨時休息，您的預約已取消。歡迎重新預約其他時段，有任何問題可以直接傳訊息給我。'**
+  String get timeOffDefaultMessage;
+
+  /// No description provided for @timeOffCancelAndCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消這些預約並請假'**
+  String get timeOffCancelAndCreate;
+
+  /// No description provided for @timeOffBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改期間'**
+  String get timeOffBack;
+
+  /// No description provided for @timeOffDoneTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已請假'**
+  String get timeOffDoneTitle;
+
+  /// No description provided for @timeOffNotified.
+  ///
+  /// In zh, this message translates to:
+  /// **'已通知 {count} 位客人'**
+  String timeOffNotified(int count);
+
+  /// No description provided for @timeOffDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get timeOffDone;
 }
 
 class _AppLocalizationsDelegate

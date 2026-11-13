@@ -149,6 +149,12 @@ class SettingsView extends ConsumerWidget {
               onTap: () => context.push(Routes.merchantRules),
             ),
             item(
+              Icons.event_busy,
+              l10n.timeOffTitle,
+              key: const Key('settings.merchantTimeOff'),
+              onTap: () => context.push(Routes.merchantTimeOff),
+            ),
+            item(
               Icons.block,
               l10n.blocksTitle,
               key: const Key('settings.merchantBlocks'),

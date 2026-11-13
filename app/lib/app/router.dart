@@ -32,6 +32,8 @@ import '../features/shop/ui/profile/shop_profile_view.dart';
 import '../features/shop/ui/rules/rules_view.dart';
 import '../features/shop/ui/services/services_view.dart';
 import '../features/shop/ui/setup/merchant_setup_view.dart';
+import '../features/time_off/ui/list/time_off_list_view.dart';
+import '../features/time_off/ui/new/new_time_off_view.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 import 'splash/splash_view.dart';
@@ -94,6 +96,13 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.merchantBlocks,
         builder: (_, _) => const BlocksView(),
+      ),
+      GoRoute(
+        path: Routes.merchantTimeOff,
+        builder: (_, _) => const TimeOffListView(),
+        routes: [
+          GoRoute(path: 'new', builder: (_, _) => const NewTimeOffView()),
+        ],
       ),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchView()),
       // S06：全螢幕（不在「對話」分頁內），輸入時不顯示底部導覽列
