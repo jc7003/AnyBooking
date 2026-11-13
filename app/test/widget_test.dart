@@ -376,7 +376,7 @@ void main() {
             matching: find.byType(Scrollable),
           )
           .first;
-      for (final label in ['切換為客人', '店家資料', '服務項目', '營業時間', '預約規則']) {
+      for (final label in ['切換為客人', '店家資料', '服務項目', '營業時間', '預約規則', '封鎖名單']) {
         // 設定頁比測試畫面長，先捲動到該項目
         await tester.scrollUntilVisible(
           find.text(label),
@@ -386,11 +386,16 @@ void main() {
         expect(find.text(label), findsOneWidget, reason: label);
       }
 
+      // 先捲回上方（清單是延遲建立的），再確保整個項目都在畫面內
       await tester.scrollUntilVisible(
         find.byKey(const Key('settings.switchToCustomer')),
         -100,
         scrollable: settingsList,
       );
+      await tester.ensureVisible(
+        find.byKey(const Key('settings.switchToCustomer')),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('settings.switchToCustomer')));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
