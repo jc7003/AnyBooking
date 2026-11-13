@@ -12,6 +12,9 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/time/shop_time.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../calendar_sync/data/calendar_sync_controller.dart';
+import '../../../calendar_sync/domain/calendar_rules.dart';
+import '../../../calendar_sync/ui/calendar_ask.dart';
 import '../../domain/booking.dart';
 import '../../domain/booking_rules.dart';
 import '../booking_text.dart';
@@ -20,7 +23,7 @@ import '../reason_dialog.dart';
 import 'booking_detail_view_model.dart';
 
 /// C08 預約詳情（客人，/bookings/:id）
-/// 「傳訊息」在 M7、「加入行事曆」在 M6 加入（docs/09 §2.3）
+/// 「傳訊息」在 M7 加入（docs/09 §2.3）
 class BookingDetailView extends ConsumerStatefulWidget {
   const BookingDetailView({super.key, required this.bookingId});
 
@@ -64,11 +67,23 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
     await ref.read(_provider.notifier).cancel(reason);
   }
 
+  Future<void> _addToCalendar() async {
+    final added = await ref.read(_provider.notifier).addToCalendar();
+    if (!mounted) return;
+    if (!added) return showCalendarPermissionDenied(context, ref);
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.bookingAddedToCalendar)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final async = ref.watch(_provider);
     final now = ref.watch(clockProvider)();
+    // 對照表讀取中先不顯示「加入行事曆」
+    final calendarEntries = ref.watch(calendarSyncEntriesProvider).value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.bookingDetailTitle)),
@@ -79,6 +94,14 @@ class _BookingDetailViewState extends ConsumerState<BookingDetailView> {
           child: _Body(
             state: value,
             now: now,
+            canAddToCalendar:
+                calendarEntries != null &&
+                canAddToCalendar(
+                  value.booking,
+                  calendarEntries[widget.bookingId],
+                  now,
+                ),
+            onAddToCalendar: _addToCalendar,
             onCancel: _cancel,
             onOpenMap: ref.read(_provider.notifier).openMap,
             onDial: ref.read(_provider.notifier).dial,
@@ -104,6 +127,8 @@ class _Body extends StatelessWidget {
   const _Body({
     required this.state,
     required this.now,
+    required this.canAddToCalendar,
+    required this.onAddToCalendar,
     required this.onCancel,
     required this.onOpenMap,
     required this.onDial,
@@ -112,6 +137,8 @@ class _Body extends StatelessWidget {
 
   final BookingDetailState state;
   final DateTime now;
+  final bool canAddToCalendar;
+  final VoidCallback onAddToCalendar;
   final VoidCallback onCancel;
   final VoidCallback onOpenMap;
   final VoidCallback onDial;
@@ -177,6 +204,15 @@ class _Body extends StatelessWidget {
     Widget pad(Widget child) =>
         Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: child);
     return [
+      if (canAddToCalendar)
+        pad(
+          OutlinedButton.icon(
+            key: const Key('detail.addToCalendar'),
+            onPressed: onAddToCalendar,
+            icon: const Icon(Icons.event_available_outlined),
+            label: Text(l10n.bookingAddToCalendar),
+          ),
+        ),
       if (b.status == BookingStatus.confirmed && b.shop?.address != null)
         pad(
           OutlinedButton.icon(

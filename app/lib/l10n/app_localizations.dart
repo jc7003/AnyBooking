@@ -1659,6 +1659,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'・自動同步在開啟 App 時執行。店家確認後，若一直沒有開啟 App，會在下次開啟時才加入行事曆；推播通知仍會告訴你預約已確認。\n・在行事曆 App 中刪除的預約，不會再被自動加回來。\n・同一支手機上，自己的預約與自己店家的預約都會同步。'**
   String get calendarLimitations;
+
+  /// C08 手動加入行事曆按鈕（docs/07 §3.6）
+  ///
+  /// In zh, this message translates to:
+  /// **'加入行事曆'**
+  String get bookingAddToCalendar;
+
+  /// No description provided for @bookingAddedToCalendar.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入行事曆'**
+  String get bookingAddedToCalendar;
 }
 
 class _AppLocalizationsDelegate

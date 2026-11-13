@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/launch/external_links.dart';
+import '../../../calendar_sync/data/calendar_sync_controller.dart';
 import '../../data/booking_realtime.dart';
 import '../../data/booking_repository.dart';
 import '../../domain/booking.dart';
@@ -76,6 +77,15 @@ class BookingDetailViewModel extends _$BookingDetailViewModel {
     state = AsyncData(next.copyWith(isBusy: false));
     // 列表也要反映新的狀態
     ref.invalidate(myBookingsProvider);
+  }
+
+  /// 手動加入行事曆（docs/07 §3.6）。沒有權限時回傳 false
+  Future<bool> addToCalendar() async {
+    final booking = state.value?.booking;
+    if (booking == null) return false;
+    return ref
+        .read(calendarSyncControllerProvider.notifier)
+        .addManually(booking);
   }
 
   Future<void> openMap() async {
