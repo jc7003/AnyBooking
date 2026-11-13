@@ -1,7 +1,9 @@
 import 'package:anybooking/app/app.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
+import 'package:anybooking/features/booking/data/booking_realtime.dart';
 import 'package:anybooking/features/booking/data/booking_repository.dart';
+import 'package:anybooking/features/calendar_sync/data/calendar_sync_controller.dart';
 import 'package:anybooking/features/shop/data/business_hours_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +21,10 @@ import 'package:anybooking/features/shop/data/shop_repository.dart';
 
 import 'helpers/fake_app_mode_repository.dart';
 import 'helpers/fake_auth_repository.dart';
+import 'helpers/fake_booking_realtime.dart';
 import 'helpers/fake_booking_repository.dart';
+import 'helpers/fake_calendar_gateway.dart';
+import 'helpers/fake_calendar_preferences.dart';
 import 'helpers/fake_business_hours_repository.dart';
 import 'helpers/fake_notification_repository.dart';
 import 'helpers/fake_profile_repository.dart';
@@ -55,6 +60,11 @@ Future<FakeAuthRepository> pumpApp(
         deviceRepositoryProvider.overrideWithValue(FakeDeviceRepository()),
         notificationRepositoryProvider.overrideWithValue(
           notifications ?? FakeNotificationRepository(),
+        ),
+        calendarGatewayProvider.overrideWithValue(FakeCalendarGateway()),
+        bookingRealtimeProvider.overrideWithValue(FakeBookingRealtime()),
+        calendarPreferencesProvider.overrideWithValue(
+          FakeCalendarPreferences(),
         ),
       ],
       child: const AnyBookingApp(),

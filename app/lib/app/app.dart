@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/env.dart';
+import '../features/calendar_sync/ui/calendar_sync_host.dart';
 import '../features/notifications/data/push_registration.dart';
 import '../l10n/app_localizations.dart';
 import 'push_handler.dart';
@@ -37,8 +38,9 @@ class AnyBookingApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) =>
-          PushHandler(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => CalendarSyncHost(
+        child: PushHandler(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }
