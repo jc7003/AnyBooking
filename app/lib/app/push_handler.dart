@@ -34,6 +34,7 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
   static const _entryRoutes = {
     Routes.splash,
     Routes.login,
+    Routes.loginVerify,
     Routes.onboardingProfile,
   };
 

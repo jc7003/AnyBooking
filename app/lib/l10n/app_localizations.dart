@@ -2025,6 +2025,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'操作太頻繁，請稍後再試'**
   String get errorTooManyRequests;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入驗證碼'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailSentTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'驗證碼已寄到 {email}，請輸入信中的 6 位數字。沒收到的話，請看看垃圾郵件匣。'**
+  String verifyEmailSentTo(String email);
+
+  /// No description provided for @verifyEmailCodeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'驗證碼'**
+  String get verifyEmailCodeLabel;
+
+  /// No description provided for @verifyEmailButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'驗證'**
+  String get verifyEmailButton;
+
+  /// No description provided for @verifyEmailResend.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新寄送驗證碼'**
+  String get verifyEmailResend;
+
+  /// No description provided for @verifyEmailResendIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新寄送驗證碼（{seconds} 秒）'**
+  String verifyEmailResendIn(int seconds);
+
+  /// No description provided for @verifyEmailResent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已重新寄送驗證碼'**
+  String get verifyEmailResent;
+
+  /// No description provided for @verifyEmailBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回登入'**
+  String get verifyEmailBack;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import '../features/profile/domain/profile.dart';
 
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/auth/ui/verify_email/verify_email_view.dart';
 import '../features/booking/domain/booking_draft.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
 import '../features/booking/ui/detail/booking_detail_view.dart';
@@ -63,7 +64,18 @@ GoRouter router(Ref ref) {
     ),
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashView()),
-      GoRoute(path: Routes.login, builder: (_, _) => const LoginView()),
+      GoRoute(
+        path: Routes.login,
+        builder: (_, _) => const LoginView(),
+        routes: [
+          GoRoute(
+            path: 'verify',
+            builder: (_, state) => VerifyEmailView(
+              email: state.uri.queryParameters['email'] ?? '',
+            ),
+          ),
+        ],
+      ),
       GoRoute(
         path: Routes.onboardingProfile,
         builder: (_, _) => const OnboardingProfileView(),
@@ -218,10 +230,10 @@ GoRouter router(Ref ref) {
 }
 
 /// 導向規則：
-/// - 未登入 → /login
+/// - 未登入 → /login（S02a 輸入驗證碼除外）
 /// - 已登入、個人資料讀取中或失敗 → /（S01 顯示讀取中／重試）
 /// - 已登入、名稱為空 → /onboarding/profile（S03）
-/// - 已登入、資料完整，但在 / 、/login、/onboarding → 目前模式的首頁
+/// - 已登入、資料完整，但在 / 、/login、/login/verify、/onboarding → 目前模式的首頁
 /// - 客人模式的分頁（首頁、我的預約）與店家模式的分頁（今日、預約）
 ///   依目前模式互相導向；共用的對話、設定與店家設定畫面不受影響
 String? _redirect({
@@ -230,7 +242,10 @@ String? _redirect({
   required AsyncValue<Profile?> profile,
   required AppMode mode,
 }) {
-  if (!loggedIn) return location == Routes.login ? null : Routes.login;
+  const loggedOutRoutes = {Routes.login, Routes.loginVerify};
+  if (!loggedIn) {
+    return loggedOutRoutes.contains(location) ? null : Routes.login;
+  }
 
   final current = profile.value;
   if (current == null) return location == Routes.splash ? null : Routes.splash;
@@ -244,7 +259,12 @@ String? _redirect({
   final modeHome = mode == AppMode.merchant
       ? Routes.merchantToday
       : Routes.home;
-  const entryRoutes = {Routes.splash, Routes.login, Routes.onboardingProfile};
+  const entryRoutes = {
+    Routes.splash,
+    Routes.login,
+    Routes.loginVerify,
+    Routes.onboardingProfile,
+  };
   if (entryRoutes.contains(location)) return modeHome;
 
   const customerTabs = {Routes.home, Routes.bookings};

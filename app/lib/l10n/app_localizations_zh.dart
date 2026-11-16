@@ -1054,4 +1054,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorTooManyRequests => '操作太頻繁，請稍後再試';
+
+  @override
+  String get verifyEmailTitle => '輸入驗證碼';
+
+  @override
+  String verifyEmailSentTo(String email) {
+    return '驗證碼已寄到 $email，請輸入信中的 6 位數字。沒收到的話，請看看垃圾郵件匣。';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '驗證碼';
+
+  @override
+  String get verifyEmailButton => '驗證';
+
+  @override
+  String get verifyEmailResend => '重新寄送驗證碼';
+
+  @override
+  String verifyEmailResendIn(int seconds) {
+    return '重新寄送驗證碼（$seconds 秒）';
+  }
+
+  @override
+  String get verifyEmailResent => '已重新寄送驗證碼';
+
+  @override
+  String get verifyEmailBack => '返回登入';
 }

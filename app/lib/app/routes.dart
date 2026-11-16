@@ -2,6 +2,11 @@
 abstract final class Routes {
   static const splash = '/';
   static const login = '/login';
+
+  /// S02a 輸入驗證碼（Email 以 query 傳入）
+  static const loginVerify = '/login/verify';
+  static String verifyEmail(String email) =>
+      Uri(path: loginVerify, queryParameters: {'email': email}).toString();
   static const onboardingProfile = '/onboarding/profile';
   static const home = '/home';
   static const search = '/search';

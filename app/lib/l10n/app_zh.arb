@@ -659,5 +659,27 @@
   },
   "timeOffDone": "完成",
   "errorOtpInvalid": "驗證碼錯誤或已過期，請重新輸入或重新寄送",
-  "errorTooManyRequests": "操作太頻繁，請稍後再試"
+  "errorTooManyRequests": "操作太頻繁，請稍後再試",
+  "verifyEmailTitle": "輸入驗證碼",
+  "verifyEmailSentTo": "驗證碼已寄到 {email}，請輸入信中的 6 位數字。沒收到的話，請看看垃圾郵件匣。",
+  "@verifyEmailSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailCodeLabel": "驗證碼",
+  "verifyEmailButton": "驗證",
+  "verifyEmailResend": "重新寄送驗證碼",
+  "verifyEmailResendIn": "重新寄送驗證碼（{seconds} 秒）",
+  "@verifyEmailResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailResent": "已重新寄送驗證碼",
+  "verifyEmailBack": "返回登入"
 }
