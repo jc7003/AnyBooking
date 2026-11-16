@@ -24,6 +24,9 @@ class AppException implements Exception {
     'email_exists': AppErrorCode.emailAlreadyRegistered,
     'weak_password': AppErrorCode.weakPassword,
     'email_not_confirmed': AppErrorCode.emailNotConfirmed,
+    'otp_expired': AppErrorCode.otpInvalid,
+    'over_email_send_rate_limit': AppErrorCode.tooManyRequests,
+    'over_request_rate_limit': AppErrorCode.tooManyRequests,
   };
 
   /// 把 Supabase／網路等任何錯誤轉成 [AppException]。
@@ -38,6 +41,11 @@ class AppException implements Exception {
       ),
       AuthWeakPasswordException() => AppException(
         AppErrorCode.weakPassword,
+        cause: error,
+      ),
+      // 頻率限制（HTTP 429，例如重新寄送驗證碼太頻繁）
+      AuthException(statusCode: '429') => AppException(
+        AppErrorCode.tooManyRequests,
         cause: error,
       ),
       AuthException(:final code) => AppException(

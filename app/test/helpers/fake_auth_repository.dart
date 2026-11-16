@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
@@ -73,6 +74,26 @@ class FakeAuthRepository implements AuthRepository {
       _setUser(AuthUser(id: 'user-1', email: email));
     }
     return signUpResult;
+  }
+
+  /// 正確的驗證碼
+  String validCode = '123456';
+
+  @override
+  Future<void> verifySignUpCode({
+    required String email,
+    required String code,
+  }) async {
+    calls.add('verify:$email:$code');
+    _throwIfNeeded();
+    if (code != validCode) throw const AppException(AppErrorCode.otpInvalid);
+    _setUser(AuthUser(id: 'user-1', email: email));
+  }
+
+  @override
+  Future<void> resendSignUpCode(String email) async {
+    calls.add('resend:$email');
+    _throwIfNeeded();
   }
 
   @override

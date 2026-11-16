@@ -253,7 +253,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorEmailNotConfirmed.
   ///
   /// In zh, this message translates to:
-  /// **'請先到信箱點擊驗證連結'**
+  /// **'此 Email 尚未完成驗證，請輸入寄到信箱的驗證碼'**
   String get errorEmailNotConfirmed;
 
   /// No description provided for @loginTitle.
@@ -2013,6 +2013,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'完成'**
   String get timeOffDone;
+
+  /// No description provided for @errorOtpInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'驗證碼錯誤或已過期，請重新輸入或重新寄送'**
+  String get errorOtpInvalid;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作太頻繁，請稍後再試'**
+  String get errorTooManyRequests;
 }
 
 class _AppLocalizationsDelegate

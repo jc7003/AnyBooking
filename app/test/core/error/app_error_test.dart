@@ -104,7 +104,16 @@ void main() {
         '此 Email 已經註冊，請直接登入',
         AppErrorCode.emailAlreadyRegistered,
       ),
-      'email_not_confirmed': ('請先到信箱點擊驗證連結', AppErrorCode.emailNotConfirmed),
+      'email_not_confirmed': (
+        '此 Email 尚未完成驗證，請輸入寄到信箱的驗證碼',
+        AppErrorCode.emailNotConfirmed,
+      ),
+      'otp_expired': ('驗證碼錯誤或已過期，請重新輸入或重新寄送', AppErrorCode.otpInvalid),
+      'over_email_send_rate_limit': (
+        '操作太頻繁，請稍後再試',
+        AppErrorCode.tooManyRequests,
+      ),
+      'over_request_rate_limit': ('操作太頻繁，請稍後再試', AppErrorCode.tooManyRequests),
     };
     for (final MapEntry(key: code, value: (text, expected)) in cases.entries) {
       test('$code maps to "$text"', () {
@@ -132,6 +141,15 @@ void main() {
       expect(
         AppException.from(AuthRetryableFetchException(message: 'offline')).code,
         AppErrorCode.network,
+      );
+    });
+
+    test('any other 429 is tooManyRequests', () {
+      expect(
+        AppException.from(
+          AuthApiException('x', statusCode: '429', code: 'something_new'),
+        ).code,
+        AppErrorCode.tooManyRequests,
       );
     });
 

@@ -14,7 +14,7 @@ enum SignUpResult {
   /// 註冊後直接登入（本機環境不需驗證信）
   signedIn,
 
-  /// 需要先到信箱點驗證連結
+  /// 需要先輸入寄到信箱的驗證碼（S02a）
   confirmationRequired,
 }
 
@@ -31,6 +31,12 @@ abstract interface class AuthRepository {
     required String email,
     required String password,
   });
+
+  /// 以信箱收到的驗證碼完成註冊驗證；成功後即登入
+  Future<void> verifySignUpCode({required String email, required String code});
+
+  /// 重新寄送註冊驗證碼
+  Future<void> resendSignUpCode(String email);
 
   /// 是否有設定 Google 登入（env 的 GOOGLE_WEB_CLIENT_ID）
   bool get isGoogleSignInAvailable;
@@ -73,6 +79,18 @@ class SupabaseAuthRepository implements AuthRepository {
         ? SignUpResult.confirmationRequired
         : SignUpResult.signedIn;
   });
+
+  @override
+  Future<void> verifySignUpCode({
+    required String email,
+    required String code,
+  }) => _guard(
+    () => _auth.verifyOTP(email: email, token: code, type: OtpType.signup),
+  );
+
+  @override
+  Future<void> resendSignUpCode(String email) =>
+      _guard(() => _auth.resend(email: email, type: OtpType.signup));
 
   @override
   bool get isGoogleSignInAvailable => googleWebClientId.isNotEmpty;

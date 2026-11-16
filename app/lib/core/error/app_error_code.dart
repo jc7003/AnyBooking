@@ -21,6 +21,8 @@ enum AppErrorCode {
   emailAlreadyRegistered(null),
   weakPassword(null),
   emailNotConfirmed(null),
+  otpInvalid(null),
+  tooManyRequests(null),
 
   network(null),
   unknown(null);

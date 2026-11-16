@@ -88,7 +88,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errorWeakPassword => '密碼至少需要 6 個字元';
 
   @override
-  String get errorEmailNotConfirmed => '請先到信箱點擊驗證連結';
+  String get errorEmailNotConfirmed => '此 Email 尚未完成驗證，請輸入寄到信箱的驗證碼';
 
   @override
   String get loginTitle => '登入';
@@ -1048,4 +1048,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get timeOffDone => '完成';
+
+  @override
+  String get errorOtpInvalid => '驗證碼錯誤或已過期，請重新輸入或重新寄送';
+
+  @override
+  String get errorTooManyRequests => '操作太頻繁，請稍後再試';
 }
