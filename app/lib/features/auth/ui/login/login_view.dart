@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/routes.dart';
 
 import '../../../../core/error/error_messages.dart';
 import '../../../../core/input/email_input.dart';
@@ -36,6 +39,11 @@ class _LoginViewState extends ConsumerState<LoginView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(loginViewModelProvider);
+    ref.listen(loginViewModelProvider.select((s) => s.verifyEmail), (_, email) {
+      if (email == null) return;
+      ref.read(loginViewModelProvider.notifier).verificationOpened();
+      context.push(Routes.verifyEmail(email));
+    });
     final isSignIn = state.mode == LoginMode.signIn;
 
     String? fieldText(LoginFieldError? error) => switch (error) {
@@ -89,11 +97,6 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   error.message(l10n),
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-              ),
-            if (state.confirmationSent)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Text(l10n.signUpConfirmationSent),
               ),
             FilledButton(
               key: const Key('login.submit'),

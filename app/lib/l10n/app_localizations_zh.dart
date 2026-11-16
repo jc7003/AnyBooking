@@ -121,9 +121,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get passwordTooShort => '密碼至少需要 6 個字元';
 
   @override
-  String get signUpConfirmationSent => '已寄出驗證信，請到信箱點擊連結後再登入';
-
-  @override
   String get logoutButton => '登出';
 
   @override

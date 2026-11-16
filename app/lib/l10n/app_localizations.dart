@@ -316,12 +316,6 @@ abstract class AppLocalizations {
   /// **'密碼至少需要 6 個字元'**
   String get passwordTooShort;
 
-  /// No description provided for @signUpConfirmationSent.
-  ///
-  /// In zh, this message translates to:
-  /// **'已寄出驗證信，請到信箱點擊連結後再登入'**
-  String get signUpConfirmationSent;
-
   /// No description provided for @logoutButton.
   ///
   /// In zh, this message translates to:

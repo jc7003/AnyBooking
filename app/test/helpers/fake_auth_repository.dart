@@ -90,10 +90,14 @@ class FakeAuthRepository implements AuthRepository {
     _setUser(AuthUser(id: 'user-1', email: email));
   }
 
+  /// 設定後，重新寄送驗證碼時丟出這個錯誤
+  AppException? resendError;
+
   @override
   Future<void> resendSignUpCode(String email) async {
     calls.add('resend:$email');
     _throwIfNeeded();
+    if (resendError case final error?) throw error;
   }
 
   @override

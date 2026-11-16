@@ -91,14 +91,53 @@ void main() {
     expect(state().googleAvailable, isTrue);
   });
 
-  test('sign-up that needs email confirmation shows the message and returns to sign-in', () async {
-    repository.signUpResult = SignUpResult.confirmationRequired;
-    viewModel().toggleMode();
+  test(
+    'sign-up that needs verification opens S02a and returns to sign-in',
+    () async {
+      repository.signUpResult = SignUpResult.confirmationRequired;
+      viewModel().toggleMode();
+      await viewModel().submit(
+        email: ' new@test.dev ',
+        password: 'password123',
+      );
+      expect(repository.calls, ['signUp:new@test.dev']);
+      expect(state().verifyEmail, 'new@test.dev');
+      expect(state().mode, LoginMode.signIn);
+      expect(repository.currentUser, isNull);
+
+      viewModel().verificationOpened();
+      expect(state().verifyEmail, isNull);
+    },
+  );
+
+  test(
+    'sign-in with an unverified email resends the code and opens S02a',
+    () async {
+      repository.nextError = const AppException(AppErrorCode.emailNotConfirmed);
+      await viewModel().submit(email: 'new@test.dev', password: 'password123');
+      expect(repository.calls, ['signIn:new@test.dev', 'resend:new@test.dev']);
+      expect(state().verifyEmail, 'new@test.dev');
+      expect(state().error, isNull);
+      expect(state().isSubmitting, isFalse);
+    },
+  );
+
+  test('rate-limited resend still opens S02a (a code was just sent)', () async {
+    repository
+      ..nextError = const AppException(AppErrorCode.emailNotConfirmed)
+      ..resendError = const AppException(AppErrorCode.tooManyRequests);
     await viewModel().submit(email: 'new@test.dev', password: 'password123');
-    expect(repository.calls, ['signUp:new@test.dev']);
-    expect(state().confirmationSent, isTrue);
-    expect(state().mode, LoginMode.signIn);
-    expect(repository.currentUser, isNull);
+    expect(state().verifyEmail, 'new@test.dev');
+    expect(state().error, isNull);
+  });
+
+  test('other resend failure shows the error and stays on S02', () async {
+    repository
+      ..nextError = const AppException(AppErrorCode.emailNotConfirmed)
+      ..resendError = const AppException(AppErrorCode.network);
+    await viewModel().submit(email: 'new@test.dev', password: 'password123');
+    expect(state().verifyEmail, isNull);
+    expect(state().error, AppErrorCode.network);
   });
 
   test('sign-up with an existing email shows emailAlreadyRegistered', () async {

@@ -24,8 +24,8 @@ abstract class LoginState with _$LoginState {
     /// 送出後伺服器回傳的錯誤
     AppErrorCode? error,
 
-    /// 註冊成功但需要先點驗證信
-    @Default(false) bool confirmationSent,
+    /// 需要輸入驗證碼的 Email：View 看到後前往 S02a，再呼叫 [LoginViewModel.verificationOpened]
+    String? verifyEmail,
 
     /// 是否顯示 Google 登入按鈕
     @Default(false) bool googleAvailable,
@@ -58,7 +58,6 @@ class LoginViewModel extends _$LoginViewModel {
       emailError: null,
       passwordError: null,
       error: null,
-      confirmationSent: false,
     );
     try {
       // 使用者取消時回傳 false：回到原畫面，不顯示錯誤
@@ -86,7 +85,6 @@ class LoginViewModel extends _$LoginViewModel {
         emailError: emailError,
         passwordError: passwordError,
         error: null,
-        confirmationSent: false,
       );
       return;
     }
@@ -96,33 +94,53 @@ class LoginViewModel extends _$LoginViewModel {
       emailError: null,
       passwordError: null,
       error: null,
-      confirmationSent: false,
     );
 
     final repository = ref.read(authRepositoryProvider);
     try {
-      var confirmationSent = false;
+      var needsVerification = false;
       if (state.mode == LoginMode.signIn) {
-        await repository.signIn(email: trimmedEmail, password: password);
+        needsVerification = await _signIn(trimmedEmail, password);
       } else {
         final result = await repository.signUp(
           email: trimmedEmail,
           password: password,
         );
-        confirmationSent = result == SignUpResult.confirmationRequired;
+        needsVerification = result == SignUpResult.confirmationRequired;
       }
       if (!ref.mounted) return;
       state = state.copyWith(
         isSubmitting: false,
-        confirmationSent: confirmationSent,
-        // 驗證信寄出後切回登入模式，方便驗證完直接登入
-        mode: confirmationSent ? LoginMode.signIn : state.mode,
+        verifyEmail: needsVerification ? trimmedEmail : null,
+        // 從 S02a 返回時是登入模式，驗證完也可以直接登入
+        mode: needsVerification ? LoginMode.signIn : state.mode,
       );
     } on AppException catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(isSubmitting: false, error: e.code);
     }
   }
+
+  /// 登入；Email 尚未驗證時重新寄送驗證碼（舊的可能已過期）並回傳 true
+  Future<bool> _signIn(String email, String password) async {
+    final repository = ref.read(authRepositoryProvider);
+    try {
+      await repository.signIn(email: email, password: password);
+      return false;
+    } on AppException catch (e) {
+      if (e.code != AppErrorCode.emailNotConfirmed) rethrow;
+    }
+    try {
+      await repository.resendSignUpCode(email);
+    } on AppException catch (e) {
+      // 剛寄過（頻率限制）：沿用信箱裡的驗證碼
+      if (e.code != AppErrorCode.tooManyRequests) rethrow;
+    }
+    return true;
+  }
+
+  /// View 已前往 S02a
+  void verificationOpened() => state = state.copyWith(verifyEmail: null);
 
   static bool _isValidEmail(String email) =>
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);

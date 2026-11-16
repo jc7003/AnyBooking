@@ -285,6 +285,59 @@ void main() {
     expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
   });
 
+  testWidgets('sign-up with a verification code goes to home (S02a)', (
+    tester,
+  ) async {
+    final auth = await pumpApp(tester);
+    auth.signUpResult = SignUpResult.confirmationRequired;
+
+    await tester.tap(find.text('還沒有帳號？註冊'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('login.email')),
+      'new@test.dev',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login.password')),
+      'password123',
+    );
+    await tester.tap(find.byKey(const Key('login.submit')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, '輸入驗證碼'), findsOneWidget);
+    expect(find.textContaining('new@test.dev'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('verify.code')), '000000');
+    await tester.pumpAndSettle();
+    expect(find.text('驗證碼錯誤或已過期，請重新輸入或重新寄送'), findsOneWidget);
+
+    // 輸入滿 6 位自動送出
+    await tester.enterText(find.byKey(const Key('verify.code')), '123456');
+    await tester.pumpAndSettle();
+    expect(auth.calls.last, 'verify:new@test.dev:123456');
+    expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
+  });
+
+  testWidgets('back from S02a returns to sign-in mode', (tester) async {
+    final auth = await pumpApp(tester);
+    auth.signUpResult = SignUpResult.confirmationRequired;
+
+    await tester.tap(find.text('還沒有帳號？註冊'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('login.email')),
+      'new@test.dev',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login.password')),
+      'password123',
+    );
+    await tester.tap(find.byKey(const Key('login.submit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('verify.back')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
+  });
+
   testWidgets('logged-in users can switch between customer tabs', (
     tester,
   ) async {
