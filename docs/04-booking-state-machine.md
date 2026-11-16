@@ -35,7 +35,7 @@
 | T8 | confirmed | completed | 系統 | `now() >= ends_at` | cron `complete_finished_bookings` |
 | T9 | confirmed / completed | no_show | 店家 | `starts_at <= now() < ends_at + 48h` | `mark_no_show` |
 | T10 | pending / confirmed | cancelled | 店家（請假） | 請假期間與預約重疊；原因必填 | `create_time_off` |
-| T11 | pending / confirmed | cancelled | 系統 | 任一方刪除帳號 | `delete_my_account` |
+| T11 | pending / confirmed | cancelled | 系統 | 任一方刪除帳號 | `_delete_account`（經 Edge Function `delete-account`） |
 
 任何不在表中的轉換，函式一律回傳 `INVALID_STATE`。
 

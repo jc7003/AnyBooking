@@ -109,7 +109,7 @@
 | 8.1 | `/web` 靜態網站：首頁、隱私權政策、服務條款 | 部署到 anybooking.page |
 | 8.2 | 店家分享頁 `/s/:shareCode` + deep link 驗證檔 | 點連結可以直接開啟 App |
 | 8.3 | App：deep link 處理、M11 分享與 QR Code | — |
-| 8.4 | 刪除帳號：`delete_my_account` + Edge Function `delete-account` | 刪除後對方看到「已刪除的使用者」 |
+| 8.4 | 刪除帳號：`_delete_account` + Edge Function `delete-account`（需 Email 驗證碼，伺服器檢查 JWT `amr`）+ S09 | 刪除後對方看到「已刪除的使用者」；沒有剛驗證過驗證碼的 session 無法刪除 |
 | 8.5 | Crashlytics、基本事件分析 | — |
 | 8.6 | App 圖示、啟動畫面、商店截圖與說明 | — |
 | 8.7 | 建立 prod 環境（Supabase Pro、Firebase prod App），套用 migration | — |

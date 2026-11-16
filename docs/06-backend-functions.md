@@ -24,6 +24,7 @@
 | `INVALID_STATE` | 此預約狀態已變更，請重新整理 |
 | `REASON_REQUIRED` | 請填寫原因 |
 | `INVALID_INPUT` | 輸入資料不正確 |
+| `REAUTH_REQUIRED` | 驗證已逾時，請重新取得驗證碼（刪除帳號，§7） |
 
 App 端自行判斷（不是後端錯誤碼）：
 
@@ -154,12 +155,21 @@ App 端自行判斷（不是後端錯誤碼）：
 
 ## 7. 帳號
 
-### `delete_my_account() → void`
+刪除帳號只能經由 Edge Function `delete-account`（§10），App 不能直接呼叫 SQL 函式，以便在伺服器端確認使用者剛輸入過 Email 驗證碼。
+
+流程：
+1. App 以 `signInWithOtp(email, shouldCreateUser: false)` 寄驗證碼到登入的 Email（Supabase「Magic Link」範本改用 `{{ .Token }}`，範本存在 `supabase/templates/magic_link.html`）
+2. 使用者輸入驗證碼 → App `verifyOTP(type: email)`，取得新的 session，其 JWT 的 `amr` 含 `{"method": "otp", "timestamp": <驗證時間>}`
+3. App 帶這個 session 呼叫 `delete-account`
+
+適用所有登入方式（Email、Google、Apple）：驗證碼寄到帳號的 Email。
+
+### `_delete_account(p_caller uuid, p_now timestamptz) → void`
+- 只授權給 `service_role`（`revoke execute ... from public, anon, authenticated`），只有 `delete-account` 能呼叫；不提供 `auth.uid()` 的公開版本
 1. 取消所有未來的 `pending`、`confirmed` 預約（`cancelled_by='system'`），通知對方
 2. 若擁有店家：`is_published=false`
 3. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar，設定 `deleted_at`
 4. 刪除 devices
-5. 最後由 Edge Function（需要 service role）呼叫 `auth.admin.deleteUser`
 
 > 預約與對話紀錄保留（對方仍需看到歷史），但個資已匿名化。
 
@@ -214,8 +224,14 @@ App 端自行判斷（不是後端錯誤碼）：
 - `data` 一律是字串（FCM 規定），`notification_id` 轉成字串
 
 ### `delete-account`
-- 由 App 在 `delete_my_account()` 成功後呼叫
-- 以 service role 刪除 auth 使用者
+- 開啟 JWT 驗證（`verify_jwt = true`），由 App 帶使用者的 session 呼叫（流程見 §7）
+- 檢查 JWT 的 `amr`：必須有 `method = "otp"` 且 `timestamp` 在 10 分鐘內；否則回應 403 `{"error": "REAUTH_REQUIRED"}`，不做任何刪除
+  - 只用密碼、Google、Apple 登入的 session，或驗證碼驗證超過 10 分鐘，都不能刪除
+- 通過後以 service role：
+  1. 呼叫 `_delete_account(使用者 id, now())`
+  2. 刪除該使用者在 Storage 的大頭貼（[03](03-database.md)）
+  3. `auth.admin.deleteUser`
+- 成功回應 200 `{"ok": true}`；App 收到後登出並回到 S02
 
 ## 11. 店家設定
 
