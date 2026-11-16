@@ -249,6 +249,11 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
+# 註冊驗證碼（本機 enable_confirmations = false 不會寄出；雲端在 Dashboard 設定同一份內容）
+[auth.email.template.confirmation]
+subject = "AnyBooking 註冊驗證碼"
+content_path = "./supabase/templates/confirmation.html"
+
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"
