@@ -117,11 +117,11 @@
 
 ## 優化項目
 
-**優先順序**：O1 → O4 → O5，都在上架（M8）之前完成（O2、O3 已完成）。O5 實作前先詢問使用者選 (a) 或 (b)。
+**優先順序**：O4 → O5，都在上架（M8）之前完成（O1～O3 已完成）。O5 實作前先詢問使用者選 (a) 或 (b)。
 
 | # | 項目 | 說明 |
 |---|---|---|
-| O1 | 註冊改用 Email 驗證碼 | 目前雲端註冊後要點驗證信的連結（[01](01-requirements.md) §帳號）。改成寄 6 位數驗證碼，在 App 內輸入完成驗證（Supabase `verifyOTP`，Email 範本改用 `{{ .Token }}`）。需先更新 01、09（新增輸入驗證碼的畫面）再實作。**優先**：手機上點驗證連結後會導向 Site URL，網站（M8）完成前沒有可顯示的頁面，改用驗證碼就不需要連結 |
+| [x] O1 | 註冊改用 Email 驗證碼 | 目前雲端註冊後要點驗證信的連結（[01](01-requirements.md) §帳號）。改成寄 6 位數驗證碼，在 App 內輸入完成驗證（Supabase `verifyOTP`，Email 範本改用 `{{ .Token }}`）。需先更新 01、09（新增輸入驗證碼的畫面）再實作。**優先**：手機上點驗證連結後會導向 Site URL，網站（M8）完成前沒有可顯示的頁面，改用驗證碼就不需要連結 |
 | [x] O2 | Email 欄位只能輸入 Email 格式 | 目前已設定 `TextInputType.emailAddress`，但中文輸入法仍可能輸入中文、空白。改為只允許 Email 可用的字元（英數與 `@ . _ % + -`），並關閉自動校正與建議 |
 | [x] O3 | 自訂 SMTP 寄送驗證信 | Supabase 內建寄信服務只供開發用：有寄送數量限制，Hotmail／Outlook 常歸為垃圾郵件。改用自訂 SMTP（例如 Resend），寄件者 `noreply@anybooking.page`，在 Cloudflare DNS 設定 SPF／DKIM；dev、prod 都要在 Dashboard 設定。驗證信、O1 的驗證碼都經由它寄出 |
 | O4 | S07「個人資料」頁 | 目前 S07 的「個人資料」只顯示「即將推出」。新增個人資料頁（建議路徑 `/settings/profile`）：修改名稱（必填）、電話（選填）、大頭貼（上傳到 Storage，`avatar_path`），沿用 S03 的欄位檢查；顯示登入的 Email（不可修改）。直接更新自己的 `profiles`（RLS 已允許）。需先在 09 補上畫面規格；大頭貼的 bucket 與尺寸限制見 03 |
