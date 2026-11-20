@@ -112,6 +112,32 @@ class FakeAuthRepository implements AuthRepository {
     this.newPassword = newPassword;
   }
 
+  @override
+  Future<void> sendReauthCode() async {
+    calls.add('sendReauth');
+    _throwIfNeeded();
+  }
+
+  @override
+  Future<void> verifyReauthCode(String code) async {
+    calls.add('verifyReauth:$code');
+    _throwIfNeeded();
+    if (code != validCode) throw const AppException(AppErrorCode.otpInvalid);
+  }
+
+  /// 設定後，刪除帳號時丟出這個錯誤（驗證碼驗證之後才發生的失敗）
+  AppException? deleteError;
+
+  @override
+  Future<void> deleteAccount() async {
+    calls.add('deleteAccount');
+    if (deleteError case final error?) {
+      deleteError = null;
+      throw error;
+    }
+    _setUser(null);
+  }
+
   /// 設定後，重新寄送驗證碼時丟出這個錯誤
   AppException? resendError;
 

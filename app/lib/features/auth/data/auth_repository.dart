@@ -49,6 +49,15 @@ abstract interface class AuthRepository {
     required String newPassword,
   });
 
+  /// 刪除帳號前的身分驗證：寄 6 位數驗證碼到目前登入帳號的 Email（docs/06 §7）
+  Future<void> sendReauthCode();
+
+  /// 以驗證碼重新登入，取得 10 分鐘內可刪除帳號的 session
+  Future<void> verifyReauthCode(String code);
+
+  /// 呼叫 Edge Function `delete-account`，成功後在本機登出
+  Future<void> deleteAccount();
+
   /// 是否有設定 Google 登入（env 的 GOOGLE_WEB_CLIENT_ID）
   bool get isGoogleSignInAvailable;
 
@@ -125,6 +134,36 @@ class SupabaseAuthRepository implements AuthRepository {
   }) => _guard(() async {
     await _auth.verifyOTP(email: email, token: code, type: OtpType.recovery);
     await _auth.updateUser(UserAttributes(password: newPassword));
+  });
+
+  String _currentEmail() {
+    final email = _auth.currentUser?.email;
+    if (email == null || email.isEmpty) {
+      throw const AppException(AppErrorCode.notAuthenticated);
+    }
+    return email;
+  }
+
+  @override
+  Future<void> sendReauthCode() => _guard(
+    () => _auth.signInWithOtp(email: _currentEmail(), shouldCreateUser: false),
+  );
+
+  @override
+  Future<void> verifyReauthCode(String code) => _guard(
+    () => _auth.verifyOTP(
+      email: _currentEmail(),
+      token: code,
+      type: OtpType.email,
+    ),
+  );
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+    await _client.functions.invoke('delete-account');
+    // 帳號已刪除：本機登出（伺服器上的 session 已失效，不需要再通知伺服器）
+    await _auth.signOut(scope: SignOutScope.local);
+    if (_googleInit != null) await GoogleSignIn.instance.signOut();
   });
 
   @override
