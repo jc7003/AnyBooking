@@ -254,6 +254,11 @@ otp_expiry = 3600
 subject = "AnyBooking 註冊驗證碼"
 content_path = "./supabase/templates/confirmation.html"
 
+# 忘記密碼的驗證碼（resetPasswordForEmail 寄出的信）
+[auth.email.template.recovery]
+subject = "AnyBooking 重設密碼驗證碼"
+content_path = "./supabase/templates/recovery.html"
+
 # 刪除帳號前的身分驗證碼（signInWithOtp 寄出的信）
 [auth.email.template.magic_link]
 subject = "AnyBooking 身分驗證碼"
