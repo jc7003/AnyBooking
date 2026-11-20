@@ -27,6 +27,7 @@ void main() {
     'INVALID_STATE': '此預約狀態已變更，請重新整理',
     'REASON_REQUIRED': '請填寫原因',
     'INVALID_INPUT': '輸入資料不正確',
+    'REAUTH_REQUIRED': '驗證已逾時，請重新取得驗證碼',
   };
 
   group('backend error codes', () {
@@ -76,6 +77,31 @@ void main() {
       );
       expect(
         AppException.from(TimeoutException('slow')).code,
+        AppErrorCode.network,
+      );
+    });
+
+    test('edge function errors use the error code in the body', () {
+      expect(
+        AppException.from(
+          const FunctionException(
+            status: 403,
+            details: {'error': 'REAUTH_REQUIRED'},
+          ),
+        ).code,
+        AppErrorCode.reauthRequired,
+      );
+      expect(
+        AppException.from(const FunctionException(status: 401)).code,
+        AppErrorCode.notAuthenticated,
+      );
+      expect(
+        AppException.from(const FunctionException(status: 500)).code,
+        AppErrorCode.unknown,
+      );
+      expect(
+        AppException.from(const FunctionsFetchException(details: 'offline'))
+            .code,
         AppErrorCode.network,
       );
     });

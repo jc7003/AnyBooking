@@ -1151,4 +1151,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get loginForgotPassword => '忘記密碼？';
+
+  @override
+  String get errorReauthRequired => '驗證已逾時，請重新取得驗證碼';
 }

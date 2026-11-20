@@ -62,6 +62,19 @@ class AppException implements Exception {
         AppErrorCode.invalidInput,
         cause: error,
       ),
+      // Edge Function：送不出去 → 網路；有回應 → body 的 {"error": "<錯誤碼>"}
+      FunctionsFetchException() => AppException(
+        AppErrorCode.network,
+        cause: error,
+      ),
+      FunctionException(status: 401) => AppException(
+        AppErrorCode.notAuthenticated,
+        cause: error,
+      ),
+      FunctionException(:final details) => AppException(switch (details) {
+        {'error': final String code} => AppErrorCode.fromBackendCode(code),
+        _ => AppErrorCode.unknown,
+      }, cause: error),
       SocketException() ||
       TimeoutException() => AppException(AppErrorCode.network, cause: error),
       _ => AppException(AppErrorCode.unknown, cause: error),

@@ -1,6 +1,6 @@
 /// App 內統一的錯誤種類。
 ///
-/// 前 13 個對應後端 RPC 的錯誤碼（docs/06-backend-functions.md §1），
+/// 前 14 個對應後端（RPC、Edge Function）的錯誤碼（docs/06-backend-functions.md §1），
 /// 其餘（登入錯誤、[network]、[unknown]）為 App 端自行判斷。
 enum AppErrorCode {
   notAuthenticated('NOT_AUTHENTICATED'),
@@ -16,6 +16,7 @@ enum AppErrorCode {
   invalidState('INVALID_STATE'),
   reasonRequired('REASON_REQUIRED'),
   invalidInput('INVALID_INPUT'),
+  reauthRequired('REAUTH_REQUIRED'),
   // 登入／註冊（Supabase Auth 的錯誤，docs/06 §1）
   invalidCredentials(null),
   emailAlreadyRegistered(null),

@@ -710,5 +710,6 @@
   "resetPasswordSubmit": "重設密碼",
   "resetPasswordEditEmail": "修改 Email",
   "resetPasswordDone": "密碼已更新",
-  "loginForgotPassword": "忘記密碼？"
+  "loginForgotPassword": "忘記密碼？",
+  "errorReauthRequired": "驗證已逾時，請重新取得驗證碼"
 }

@@ -2205,6 +2205,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'忘記密碼？'**
   String get loginForgotPassword;
+
+  /// No description provided for @errorReauthRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'驗證已逾時，請重新取得驗證碼'**
+  String get errorReauthRequired;
 }
 
 class _AppLocalizationsDelegate
