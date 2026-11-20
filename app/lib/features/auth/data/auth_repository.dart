@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthUser;
@@ -75,10 +76,20 @@ class SupabaseAuthRepository implements AuthRepository {
     required String password,
   }) => _guard(() async {
     final response = await _auth.signUp(email: email, password: password);
-    return response.session == null
-        ? SignUpResult.confirmationRequired
-        : SignUpResult.signedIn;
+    return signUpResultOf(response);
   });
+
+  /// 註冊結果判斷（docs/09 §3.9）。雲端環境註冊已存在的 Email 時，Supabase 不寄信也不回錯誤，
+  /// 只回傳 `identities` 為空的使用者（避免被拿來探測帳號）；這種情況視為 Email 已註冊。
+  @visibleForTesting
+  static SignUpResult signUpResultOf(AuthResponse response) {
+    if (response.session != null) return SignUpResult.signedIn;
+    if (response.user?.identities case final identities?
+        when identities.isEmpty) {
+      throw const AppException(AppErrorCode.emailAlreadyRegistered);
+    }
+    return SignUpResult.confirmationRequired;
+  }
 
   @override
   Future<void> verifySignUpCode({
