@@ -454,3 +454,7 @@ enabled = true
 # docs/06 §10：由資料庫 trigger 以共享密鑰（x-webhook-secret）呼叫，不需要使用者 JWT
 [functions.send-push]
 verify_jwt = false
+
+# 刪除帳號：需要使用者的 JWT（docs/06 §10）
+[functions.delete-account]
+verify_jwt = true
