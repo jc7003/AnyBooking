@@ -132,7 +132,13 @@ App 端自行判斷（不是後端錯誤碼）：
 - 店家不能對自己的店呼叫（`NOT_ALLOWED`）；店家找客人的對話直接查表（RLS）
 - 被封鎖的客人仍可取得對話（看得到歷史訊息），只是不能發送
 
-以上三個函式都需要登入（`NOT_AUTHENTICATED`），內部函式接受 `p_caller`、`p_now` 以便測試。
+### `hide_conversation(p_conversation_id uuid) → text`（移除對話，[08 §1.8](08-chat-and-time-off.md)）
+- 呼叫者必須是對話參與者，否則 `NOT_FOUND`
+- 對方已刪除帳號（`party_deleted_at` 不為 null）→ **刪除整個對話**（訊息一併刪除），回傳 `'deleted'`
+- 其他情況 → 只隱藏自己這一方：設定自己的 `*_hidden_at` 與 `*_last_read_at` 為現在（隱藏前的訊息不再算未讀），回傳 `'hidden'`
+- 已隱藏的對話再呼叫一次：更新隱藏時間，不會出錯
+
+以上四個函式都需要登入（`NOT_AUTHENTICATED`），內部函式接受 `p_caller`、`p_now` 以便測試。
 
 ### 系統訊息（`on_booking_event` trigger，[04 §3](04-booking-state-machine.md)）
 - 與通知同一個 trigger：依事件寫入一則 `kind = 'system'`、帶 `booking_id` 的訊息，文案集中在 `render_system_message()`

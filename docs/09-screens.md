@@ -173,6 +173,7 @@
 - 系統訊息顯示為置中的卡片，帶 `booking_id` 時有 [查看預約]：客人 → C08，店家 → M04
 - 進入聊天室、聊天室開著時收到新訊息 → `mark_conversation_read`；正在看的聊天室收到推播時不顯示前景橫幅
 - 發送失敗（`BLOCKED` 等）時保留輸入框內容並顯示錯誤；被封鎖的客人看到「目前無法傳送訊息給此店家」
+- 移除對話（[08 §1.8](08-chat-and-time-off.md)）：S05 長按對話、S06 ⋮ 選單的 [移除對話]，確認後呼叫 `hide_conversation`；S06 移除後回到 S05，提示「已移除對話」；列表不顯示 `*_hidden_at` 晚於或等於 `last_message_at` 的對話
 - 對方已刪除帳號（`party_deleted_at` 不為 null）：S06 最上方顯示提示「對方已刪除帳號」，輸入框停用並顯示「無法傳送訊息」（[08 §1.6.1](08-chat-and-time-off.md)）
 - 「傳訊息」入口：
   - C08 預約詳情、C03 店家頁（有預約紀錄時）→ `get_or_create_conversation` 後開啟 S06
