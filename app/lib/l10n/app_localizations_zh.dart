@@ -1154,4 +1154,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorReauthRequired => '驗證已逾時，請重新取得驗證碼';
+
+  @override
+  String get deleteAccountWarningTitle => '刪除帳號後無法復原';
+
+  @override
+  String get deleteAccountWarning =>
+      '・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會全部取消，並通知對方\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」';
+
+  @override
+  String deleteAccountCodeHint(String email) {
+    return '為了確認是你本人，我們會寄 6 位數驗證碼到 $email，輸入正確的驗證碼後才能刪除。';
+  }
+
+  @override
+  String get deleteAccountButton => '永久刪除帳號';
+
+  @override
+  String get deleteAccountConfirmTitle => '確定要永久刪除帳號嗎？';
+
+  @override
+  String get deleteAccountConfirmBody => '此操作無法復原。';
+
+  @override
+  String get deleteAccountDone => '帳號已刪除';
 }

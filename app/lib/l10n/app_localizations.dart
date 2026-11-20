@@ -2211,6 +2211,48 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'驗證已逾時，請重新取得驗證碼'**
   String get errorReauthRequired;
+
+  /// No description provided for @deleteAccountWarningTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'刪除帳號後無法復原'**
+  String get deleteAccountWarningTitle;
+
+  /// No description provided for @deleteAccountWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會全部取消，並通知對方\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」'**
+  String get deleteAccountWarning;
+
+  /// No description provided for @deleteAccountCodeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'為了確認是你本人，我們會寄 6 位數驗證碼到 {email}，輸入正確的驗證碼後才能刪除。'**
+  String deleteAccountCodeHint(String email);
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'永久刪除帳號'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'確定要永久刪除帳號嗎？'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'此操作無法復原。'**
+  String get deleteAccountConfirmBody;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'帳號已刪除'**
+  String get deleteAccountDone;
 }
 
 class _AppLocalizationsDelegate

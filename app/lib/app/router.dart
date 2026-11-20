@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../features/profile/domain/profile.dart';
 
 import '../features/auth/data/auth_repository.dart';
+import '../features/auth/ui/delete_account/delete_account_view.dart';
 import '../features/auth/ui/login/login_view.dart';
 import '../features/auth/ui/reset_password/reset_password_view.dart';
 import '../features/auth/ui/verify_email/verify_email_view.dart';
@@ -144,6 +145,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.settingsNotifications,
         builder: (_, _) => const NotificationSettingsView(),
+      ),
+      GoRoute(
+        path: Routes.settingsDeleteAccount,
+        builder: (_, _) => const DeleteAccountView(),
       ),
       GoRoute(
         path: Routes.notifications,

@@ -407,6 +407,43 @@ void main() {
     expect(push.calls, contains('openSystemSettings'));
   });
 
+  testWidgets('deleting the account needs the email code (S09)', (
+    tester,
+  ) async {
+    final auth = await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1', email: 'u1@test.dev'),
+    );
+    await tester.tap(navTab('設定'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('settings.deleteAccount')),
+      100,
+    );
+    await tester.tap(find.byKey(const Key('settings.deleteAccount')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('u1@test.dev'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('deleteAccount.send')));
+    await tester.pumpAndSettle();
+    final delete = find.byKey(const Key('deleteAccount.delete'));
+    expect(tester.widget<FilledButton>(delete).onPressed, isNull);
+
+    await tester.enterText(
+      find.byKey(const Key('deleteAccount.code')),
+      '123456',
+    );
+    await tester.pump();
+    await tester.tap(delete);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('deleteAccount.confirm')));
+    await tester.pumpAndSettle();
+
+    expect(auth.calls, contains('deleteAccount'));
+    expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
+    expect(find.text('帳號已刪除'), findsOneWidget);
+  });
+
   testWidgets('logged-in users can switch between customer tabs', (
     tester,
   ) async {
