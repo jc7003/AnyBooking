@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 目前狀態
 
-M1～M4（骨架、資料庫與帳號、店家設定、時段與預約）已完成。M5（通知與排程）已完成；M6（行事曆同步）、M7（對話與請假）的程式已完成，剩下需要真機驗證的項目（6.5 行事曆、7.3 兩支手機互傳）：`/supabase` 另有通知 trigger 與 `render_notification`、系統訊息 `render_system_message`、pg_cron 排程函式、`send-push` Edge Function 與 pg_net trigger、對話 RPC（`send_message`／`mark_conversation_read`／`get_or_create_conversation`）、請假 RPC（`preview_time_off`／`create_time_off`），以及 `bookings`、`notifications`、`messages`、`conversations` 的 Realtime publication；`/app` 另有 `features/notifications`（FCM、通知中心）、`features/calendar_sync`（`device_calendar_plus`、S08）、`features/chat`（S05、S06、封鎖／檢舉、M12）、`features/time_off`（M09、M10）。`/web` 尚未建立。Email 註冊改用 6 位數驗證碼（S02a `/login/verify`，範本 `supabase/templates/confirmation.html`）。下一個任務見 `docs/10-dev-tasks.md`：O4 個人資料 → O5 通知設定，再進行 M8 上架準備。本機測試帳號見 `supabase/seed.sql`。
+M1～M4（骨架、資料庫與帳號、店家設定、時段與預約）已完成。M5（通知與排程）已完成；M6（行事曆同步）、M7（對話與請假）的程式已完成，剩下需要真機驗證的項目（6.5 行事曆、7.3 兩支手機互傳）：`/supabase` 另有通知 trigger 與 `render_notification`、系統訊息 `render_system_message`、pg_cron 排程函式、`send-push` Edge Function 與 pg_net trigger、對話 RPC（`send_message`／`mark_conversation_read`／`get_or_create_conversation`）、請假 RPC（`preview_time_off`／`create_time_off`），以及 `bookings`、`notifications`、`messages`、`conversations` 的 Realtime publication；`/app` 另有 `features/notifications`（FCM、通知中心）、`features/calendar_sync`（`device_calendar_plus`、S08）、`features/chat`（S05、S06、封鎖／檢舉、M12）、`features/time_off`（M09、M10）。`/web` 尚未建立。Email 註冊改用 6 位數驗證碼（S02a `/login/verify`，範本 `supabase/templates/confirmation.html`）。S07 另有 S10 個人資料（`/settings/profile`，大頭貼）、S11 通知設定（`/settings/notifications`，只顯示權限）。下一個任務見 `docs/10-dev-tasks.md`：M8 上架準備。本機測試帳號見 `supabase/seed.sql`。
 
 ## 常用指令
 
