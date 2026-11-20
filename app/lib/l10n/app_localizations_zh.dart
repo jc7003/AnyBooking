@@ -1119,4 +1119,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationSettingsCenterHint => '關閉推播仍可以在通知中心（鈴鐺）查看所有通知。';
+
+  @override
+  String get errorSamePassword => '新密碼不能與目前的密碼相同';
 }

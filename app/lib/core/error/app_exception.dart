@@ -25,6 +25,7 @@ class AppException implements Exception {
     'weak_password': AppErrorCode.weakPassword,
     'email_not_confirmed': AppErrorCode.emailNotConfirmed,
     'otp_expired': AppErrorCode.otpInvalid,
+    'same_password': AppErrorCode.samePassword,
     'over_email_send_rate_limit': AppErrorCode.tooManyRequests,
     'over_request_rate_limit': AppErrorCode.tooManyRequests,
   };

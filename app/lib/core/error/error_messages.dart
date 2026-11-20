@@ -22,6 +22,7 @@ extension AppErrorCodeMessage on AppErrorCode {
     AppErrorCode.weakPassword => l10n.errorWeakPassword,
     AppErrorCode.emailNotConfirmed => l10n.errorEmailNotConfirmed,
     AppErrorCode.otpInvalid => l10n.errorOtpInvalid,
+    AppErrorCode.samePassword => l10n.errorSamePassword,
     AppErrorCode.tooManyRequests => l10n.errorTooManyRequests,
     AppErrorCode.network => l10n.errorNetwork,
     AppErrorCode.unknown => l10n.errorUnknown,

@@ -109,6 +109,7 @@ void main() {
         AppErrorCode.emailNotConfirmed,
       ),
       'otp_expired': ('驗證碼錯誤或已過期，請重新輸入或重新寄送', AppErrorCode.otpInvalid),
+      'same_password': ('新密碼不能與目前的密碼相同', AppErrorCode.samePassword),
       'over_email_send_rate_limit': (
         '操作太頻繁，請稍後再試',
         AppErrorCode.tooManyRequests,

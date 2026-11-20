@@ -22,6 +22,7 @@ enum AppErrorCode {
   weakPassword(null),
   emailNotConfirmed(null),
   otpInvalid(null),
+  samePassword(null),
   tooManyRequests(null),
 
   network(null),

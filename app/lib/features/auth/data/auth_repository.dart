@@ -39,6 +39,16 @@ abstract interface class AuthRepository {
   /// 重新寄送註冊驗證碼
   Future<void> resendSignUpCode(String email);
 
+  /// 忘記密碼：寄送重設密碼驗證碼（未註冊的 Email 也不會回錯誤）
+  Future<void> sendPasswordResetCode(String email);
+
+  /// 以驗證碼重設密碼：驗證成功即登入，再更新密碼（docs/09 §3.13）
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  });
+
   /// 是否有設定 Google 登入（env 的 GOOGLE_WEB_CLIENT_ID）
   bool get isGoogleSignInAvailable;
 
@@ -102,6 +112,20 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> resendSignUpCode(String email) =>
       _guard(() => _auth.resend(email: email, type: OtpType.signup));
+
+  @override
+  Future<void> sendPasswordResetCode(String email) =>
+      _guard(() => _auth.resetPasswordForEmail(email));
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) => _guard(() async {
+    await _auth.verifyOTP(email: email, token: code, type: OtpType.recovery);
+    await _auth.updateUser(UserAttributes(password: newPassword));
+  });
 
   @override
   bool get isGoogleSignInAvailable => googleWebClientId.isNotEmpty;

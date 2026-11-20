@@ -2145,6 +2145,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'關閉推播仍可以在通知中心（鈴鐺）查看所有通知。'**
   String get notificationSettingsCenterHint;
+
+  /// No description provided for @errorSamePassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'新密碼不能與目前的密碼相同'**
+  String get errorSamePassword;
 }
 
 class _AppLocalizationsDelegate

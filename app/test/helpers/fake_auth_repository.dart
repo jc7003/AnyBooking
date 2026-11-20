@@ -90,6 +90,28 @@ class FakeAuthRepository implements AuthRepository {
     _setUser(AuthUser(id: 'user-1', email: email));
   }
 
+  @override
+  Future<void> sendPasswordResetCode(String email) async {
+    calls.add('sendReset:$email');
+    _throwIfNeeded();
+  }
+
+  /// 重設密碼成功後的密碼
+  String? newPassword;
+
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) async {
+    calls.add('reset:$email:$code');
+    _throwIfNeeded();
+    if (code != validCode) throw const AppException(AppErrorCode.otpInvalid);
+    _setUser(AuthUser(id: 'user-1', email: email));
+    this.newPassword = newPassword;
+  }
+
   /// 設定後，重新寄送驗證碼時丟出這個錯誤
   AppException? resendError;
 

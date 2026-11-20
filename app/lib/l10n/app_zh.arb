@@ -693,5 +693,6 @@
   "notificationSettingsOpenSystem": "前往系統設定",
   "notificationSettingsTypesTitle": "會收到的通知",
   "notificationSettingsTypes": "・預約狀態變更（新預約、確認、拒絕、取消、失效）\n・預約提醒\n・新訊息",
-  "notificationSettingsCenterHint": "關閉推播仍可以在通知中心（鈴鐺）查看所有通知。"
+  "notificationSettingsCenterHint": "關閉推播仍可以在通知中心（鈴鐺）查看所有通知。",
+  "errorSamePassword": "新密碼不能與目前的密碼相同"
 }
