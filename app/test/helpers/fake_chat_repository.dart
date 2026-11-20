@@ -28,6 +28,26 @@ class FakeChatRepository implements ChatRepository {
   final _messageChanges = StreamController<String>.broadcast();
   final _conversationChanges = StreamController<void>.broadcast();
 
+  /// 模擬對方刪除帳號：對話關閉並寫入系統訊息（含 Realtime 事件，docs/08 §1.6.1）
+  void closeByDeletedParty(String conversationId) {
+    conversations = [
+      for (final c in conversations)
+        c.id == conversationId
+            ? c.copyWith(partyDeletedAt: DateTime.utc(2026, 11, 20, 4))
+            : c,
+    ];
+    messages.add(
+      testMessage(
+        _nextId(),
+        conversationId: conversationId,
+        body: '對方已刪除帳號，無法再傳送訊息',
+        senderId: null,
+      ),
+    );
+    _messageChanges.add(conversationId);
+    _conversationChanges.add(null);
+  }
+
   /// 模擬對方傳來訊息（含 Realtime 事件）
   void receive(String conversationId, String body, {String sender = 'other'}) {
     messages.add(
@@ -176,6 +196,7 @@ Conversation testConversation(
   String? preview,
   DateTime? customerReadAt,
   DateTime? merchantReadAt,
+  DateTime? partyDeletedAt,
 }) => Conversation(
   id: id,
   shopId: shopId,
@@ -184,6 +205,7 @@ Conversation testConversation(
   lastMessagePreview: preview,
   customerLastReadAt: customerReadAt,
   merchantLastReadAt: merchantReadAt,
+  partyDeletedAt: partyDeletedAt,
   shop: ConversationShop(id: shopId, name: '小明理髮', timezone: 'Asia/Taipei'),
 );
 

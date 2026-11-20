@@ -158,7 +158,15 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
         AsyncValue(value: final state?) => SafeArea(
           child: Column(
             children: [
-              if (state.isBlocked)
+              if (state.conversation.isPartyDeleted)
+                Container(
+                  key: const Key('chat.partyDeletedBanner'),
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  child: Text(l10n.chatPartyDeletedBanner),
+                )
+              else if (state.isBlocked)
                 Container(
                   key: const Key('chat.blockedBanner'),
                   width: double.infinity,
@@ -250,7 +258,9 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
   }
 
   Widget _inputBar(ChatRoomState state, AppLocalizations l10n) {
-    final canSend = !state.isSending && _input.text.trim().isNotEmpty;
+    final closed = state.conversation.isPartyDeleted;
+    final canSend =
+        !closed && !state.isSending && _input.text.trim().isNotEmpty;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
       child: Row(
@@ -259,12 +269,16 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
             child: TextField(
               key: const Key('chat.input'),
               controller: _input,
+              // 對方已刪除帳號：不能再傳訊息（伺服器也會拒絕）
+              enabled: !closed,
               minLines: 1,
               maxLines: 5,
               maxLength: 1000,
               textInputAction: TextInputAction.newline,
               decoration: InputDecoration(
-                hintText: l10n.chatInputHint,
+                hintText: closed
+                    ? l10n.chatPartyDeletedHint
+                    : l10n.chatInputHint,
                 counterText: '',
                 border: const OutlineInputBorder(),
                 isDense: true,

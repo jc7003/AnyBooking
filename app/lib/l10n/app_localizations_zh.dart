@@ -1160,7 +1160,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountWarning =>
-      '・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會全部取消，並通知對方\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」';
+      '・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會取消並通知對方，之後從對方的預約列表移除\n・與你的對話會保留給對方，但對方無法再傳訊息給你\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」';
 
   @override
   String deleteAccountCodeHint(String email) {
@@ -1178,4 +1178,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteAccountDone => '帳號已刪除';
+
+  @override
+  String get chatPartyDeletedBanner => '對方已刪除帳號，無法再傳送訊息。過去的訊息會保留。';
+
+  @override
+  String get chatPartyDeletedHint => '無法傳送訊息';
 }

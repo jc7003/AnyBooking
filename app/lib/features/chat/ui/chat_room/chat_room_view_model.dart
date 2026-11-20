@@ -123,10 +123,19 @@ class ChatRoomViewModel extends _$ChatRoomViewModel {
         limit: chatPageSize,
       );
       _merge(newer);
+      // 系統訊息可能代表對話狀態改變（例如對方刪除帳號）：重新讀取對話
+      if (newer.any((m) => m.isSystem)) await _reloadConversation();
       if (newer.isNotEmpty) await _markRead();
     } on AppException catch (e) {
       debugPrint('chat refresh failed: $e');
     }
+  }
+
+  Future<void> _reloadConversation() async {
+    final conversation = await _repository.fetchConversation(conversationId);
+    final current = state.value;
+    if (!ref.mounted || conversation == null || current == null) return;
+    state = AsyncData(current.copyWith(conversation: conversation));
   }
 
   /// 捲到最上方時載入更早的訊息

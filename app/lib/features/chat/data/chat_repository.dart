@@ -57,7 +57,8 @@ class SupabaseChatRepository implements ChatRepository {
 
   static const _conversationColumns =
       'id, shop_id, customer_id, last_message_at, last_message_preview, '
-      'customer_last_read_at, merchant_last_read_at, shops(id, name, timezone)';
+      'customer_last_read_at, merchant_last_read_at, party_deleted_at, '
+      'shops(id, name, timezone)';
   static const _messageColumns =
       'id, conversation_id, sender_id, kind, body, booking_id, created_at';
 

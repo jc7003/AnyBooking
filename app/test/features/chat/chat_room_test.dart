@@ -246,6 +246,43 @@ void main() {
       );
     });
 
+    testWidgets('conversation closed by a deleted account disables input', (
+      tester,
+    ) async {
+      chats.conversations = [
+        testConversation('c1', partyDeletedAt: DateTime.utc(2026, 11, 20, 4)),
+      ];
+      await pump(tester);
+      expect(find.byKey(const Key('chat.partyDeletedBanner')), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byKey(const Key('chat.input'))).enabled,
+        isFalse,
+      );
+      expect(find.text('無法傳送訊息'), findsOneWidget);
+      expect(
+        tester.widget<IconButton>(find.byKey(const Key('chat.send'))).onPressed,
+        isNull,
+      );
+      // 過去的訊息仍保留
+      expect(find.text('請問可以改時間嗎？'), findsOneWidget);
+    });
+
+    testWidgets('closes live when the other party deletes the account', (
+      tester,
+    ) async {
+      await pump(tester);
+      expect(find.byKey(const Key('chat.partyDeletedBanner')), findsNothing);
+
+      chats.closeByDeletedParty('c1');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('chat.partyDeletedBanner')), findsOneWidget);
+      expect(find.text('對方已刪除帳號，無法再傳送訊息'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byKey(const Key('chat.input'))).enabled,
+        isFalse,
+      );
+    });
+
     testWidgets('owner blocks from the menu after confirming', (tester) async {
       await pump(tester);
       await tester.tap(find.byKey(const Key('chat.menu')));

@@ -2221,7 +2221,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountWarning.
   ///
   /// In zh, this message translates to:
-  /// **'・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會全部取消，並通知對方\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」'**
+  /// **'・你的名稱、電話、大頭貼會被刪除\n・尚未到來的預約會取消並通知對方，之後從對方的預約列表移除\n・與你的對話會保留給對方，但對方無法再傳訊息給你\n・如果你有店家，店家頁會停止公開，客人無法再預約\n・過去的預約與對話會保留給對方，顯示為「已刪除的使用者」'**
   String get deleteAccountWarning;
 
   /// No description provided for @deleteAccountCodeHint.
@@ -2253,6 +2253,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'帳號已刪除'**
   String get deleteAccountDone;
+
+  /// No description provided for @chatPartyDeletedBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'對方已刪除帳號，無法再傳送訊息。過去的訊息會保留。'**
+  String get chatPartyDeletedBanner;
+
+  /// No description provided for @chatPartyDeletedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法傳送訊息'**
+  String get chatPartyDeletedHint;
 }
 
 class _AppLocalizationsDelegate
