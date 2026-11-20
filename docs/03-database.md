@@ -204,6 +204,7 @@ create table conversations (
   last_message_preview   text,
   customer_last_read_at  timestamptz,
   merchant_last_read_at  timestamptz,
+  party_deleted_at       timestamptz,   -- 客人或店家擁有者刪除帳號的時間；設定後不能再傳訊息（06 §7）
   created_at             timestamptz not null default now(),
   unique (shop_id, customer_id)
 );

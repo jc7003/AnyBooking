@@ -117,6 +117,7 @@ App 端自行判斷（不是後端錯誤碼）：
 - 呼叫者必須是對話參與者（客人本人或該店擁有者），否則 `NOT_FOUND`（不透露對話是否存在）
 - 內容去除前後空白後須為 1～1000 字，否則 `INVALID_INPUT`
 - 客人被該店封鎖 → `BLOCKED`（店家仍可傳訊息給被封鎖的客人）
+- 對話的 `party_deleted_at` 不為 null（任一方已刪除帳號）→ `NOT_ALLOWED`
 - 更新 `conversations.last_message_at`、`last_message_preview`（內容前 100 字），並把**發送者自己**的 `*_last_read_at` 設為同一時間（自己的訊息不算未讀）
 - 新增通知給對方（type `new_message`，文案見 [07 §1](07-notifications-calendar.md)）
 
@@ -167,14 +168,18 @@ App 端自行判斷（不是後端錯誤碼）：
 
 ### `_delete_account(p_caller uuid, p_now timestamptz) → uuid[]`
 - 只授權給 `service_role`（`revoke execute ... from public, anon, authenticated`），只有 `delete-account` 能呼叫；不提供 `auth.uid()` 的公開版本
-1. 取消所有尚未開始（`starts_at > p_now`）的 `pending`、`confirmed` 預約（作為客人或店家擁有者皆是）：`cancelled_by='system'`，寫入 `cancelled` 事件（actor `system`），由 trigger 通知對方並寫系統訊息「對方帳號已刪除，預約已取消」（[04](04-booking-state-machine.md) T11）；已開始的預約不取消
+1. 尚未開始（`starts_at > p_now`）的 `pending`、`confirmed` 預約（作為客人或店家擁有者皆是）：
+   - 先改為 `cancelled`（`cancelled_by='system'`）並寫入 `cancelled` 事件（actor `system`），由 trigger 通知對方「預約已取消（對方帳號已刪除）」並寫系統訊息「對方帳號已刪除，預約已取消」（[04](04-booking-state-machine.md) T11）
+   - 再把這些系統訊息的 `booking_id` 設為 null，然後**刪除這些預約**（`booking_events` 隨之刪除），對方的預約列表不再顯示
+   - 已開始、已結束的預約保留，對方看到的名稱是「已刪除的使用者」
 2. 若擁有店家：`is_published=false`
-3. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar_path，設定 `deleted_at`
-4. 刪除 devices，以及自己的 notifications（步驟 1 也會寫給自己，一併刪除）
-- 再呼叫一次（profile 已有 `deleted_at`）不會出錯，結果相同
-- 回傳被取消的預約 id 陣列
+3. 自己參與的所有對話（作為客人，或自己店的對話）：設定 `party_deleted_at`，並寫入系統訊息「對方已刪除帳號，無法再傳送訊息」（雙方都算未讀）；之後 `send_message` 一律 `NOT_ALLOWED`
+4. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar_path，設定 `deleted_at`
+5. 刪除 devices，以及自己的 notifications（步驟 1 也會寫給自己，一併刪除）
+- 再呼叫一次（profile 已有 `deleted_at`）不會出錯：沒有預約可移除，已設定 `party_deleted_at` 的對話不再寫系統訊息
+- 回傳被移除的預約 id 陣列
 
-> 預約與對話紀錄保留（對方仍需看到歷史），但個資已匿名化。
+> 過去的預約與對話紀錄保留（對方仍需看到歷史），但個資已匿名化。
 
 ## 8. Trigger
 

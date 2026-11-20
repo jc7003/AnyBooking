@@ -35,7 +35,7 @@
 | T8 | confirmed | completed | 系統 | `now() >= ends_at` | cron `complete_finished_bookings` |
 | T9 | confirmed / completed | no_show | 店家 | `starts_at <= now() < ends_at + 48h` | `mark_no_show` |
 | T10 | pending / confirmed | cancelled | 店家（請假） | 請假期間與預約重疊；原因必填 | `create_time_off` |
-| T11 | pending / confirmed | cancelled | 系統 | 任一方刪除帳號 | `_delete_account`（經 Edge Function `delete-account`） |
+| T11 | pending / confirmed（尚未開始） | cancelled → **刪除** | 系統 | 任一方刪除帳號 | `_delete_account`（經 Edge Function `delete-account`）：寫入 `cancelled` 事件讓 trigger 通知對方後，刪除這筆預約 |
 
 任何不在表中的轉換，函式一律回傳 `INVALID_STATE`。
 
@@ -57,7 +57,7 @@
 | T8 完成 | — | — | — |
 | T9 未到場 | —（暫不通知客人） | — | — |
 | T10 請假取消 | 客人：「店家臨時休息，預約已取消」＋訊息 | 店家填寫的訊息 | 雙方：刪除事件 |
-| T11 帳號刪除 | 對方：「預約已取消」 | 「對方帳號已刪除，預約已取消」 | 對方：刪除事件 |
+| T11 帳號刪除 | 對方：「預約已取消（對方帳號已刪除）」，不帶導向路徑（預約已刪除） | 「對方帳號已刪除，預約已取消」（不連結預約） | 對方：刪除事件（預約消失，下次同步時刪除） |
 
 ### 其他事件（狀態不變）
 

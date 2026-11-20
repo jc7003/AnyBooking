@@ -30,7 +30,7 @@
 | `cancelled` | actor = customer | `booking_cancelled` | 店家擁有者 | `/merchant/bookings/<id>` |
 | `cancelled` | actor = merchant，`payload.source = 'time_off'` | `booking_cancelled_time_off` | 客人 | `/chats/<conversation_id>` |
 | `cancelled` | actor = merchant（其他） | `booking_cancelled` | 客人 | `/bookings/<id>` |
-| `cancelled` | actor = system（帳號刪除） | `booking_cancelled` | 客人與店家擁有者 | 各自的預約詳情 |
+| `cancelled` | actor = system（帳號刪除） | `booking_cancelled` | 對方（客人或店家擁有者），內文結尾加「（對方帳號已刪除）」 | 無（預約隨後被刪除） |
 | `expiring_soon` | | `booking_expiring_soon` | 店家擁有者 | `/merchant/bookings/<id>` |
 | `reminded_24h` | | `reminder_24h` | 客人 | `/bookings/<id>` |
 | `reminded_1h` | | `reminder_1h` | 客人 | `/bookings/<id>` |
