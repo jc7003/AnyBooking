@@ -8,7 +8,9 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/time/shop_time.dart';
 import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/error/error_messages.dart';
 import '../../data/chat_scope.dart';
+import '../hide_conversation_dialog.dart';
 import 'conversations_view_model.dart';
 
 /// S05 對話列表（/chats）
@@ -56,6 +58,7 @@ class ConversationsView extends ConsumerWidget {
                           : _timeText(c.lastMessageAt!, c.timezone, now, l10n),
                       unread: item.unread,
                       onTap: () => context.push(Routes.chat(c.id)),
+                      onLongPress: () => _hide(context, ref, item),
                     );
                   },
                 ),
@@ -66,6 +69,27 @@ class ConversationsView extends ConsumerWidget {
         ),
         _ => const Center(child: CircularProgressIndicator()),
       },
+    );
+  }
+
+  /// 長按 → 確認 → 移除對話（docs/08 §1.8）
+  static Future<void> _hide(
+    BuildContext context,
+    WidgetRef ref,
+    ConversationItem item,
+  ) async {
+    final confirmed = await confirmHideConversation(
+      context,
+      partyDeleted: item.conversation.isPartyDeleted,
+    );
+    if (!confirmed || !context.mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final error = await ref
+        .read(conversationsViewModelProvider.notifier)
+        .hide(item.conversation.id);
+    messenger.showSnackBar(
+      SnackBar(content: Text(error?.message(l10n) ?? l10n.chatHidden)),
     );
   }
 
@@ -91,6 +115,7 @@ class _ConversationTile extends StatelessWidget {
     required this.time,
     required this.unread,
     required this.onTap,
+    required this.onLongPress,
   });
 
   final String title;
@@ -98,6 +123,7 @@ class _ConversationTile extends StatelessWidget {
   final String time;
   final bool unread;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +132,7 @@ class _ConversationTile extends StatelessWidget {
     final bold = unread ? const TextStyle(fontWeight: FontWeight.bold) : null;
     return ListTile(
       onTap: onTap,
+      onLongPress: onLongPress,
       leading: CircleAvatar(child: Text(title.characters.first)),
       title: Text(title, style: bold),
       subtitle: Text(

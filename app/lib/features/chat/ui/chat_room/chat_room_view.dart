@@ -13,6 +13,7 @@ import '../../../../core/widgets/async_widgets.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/chat_message.dart';
 import '../report_dialog.dart';
+import '../hide_conversation_dialog.dart';
 import 'chat_room_view_model.dart';
 
 /// S06 聊天室（/chats/:conversationId，docs/08 §1.7）
@@ -98,6 +99,21 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
     if (confirmed == true) await _viewModel.setBlocked(true);
   }
 
+  /// 移除對話後回到對話列表（docs/08 §1.8）
+  Future<void> _hide(ChatRoomState state) async {
+    final confirmed = await confirmHideConversation(
+      context,
+      partyDeleted: state.conversation.isPartyDeleted,
+    );
+    if (!confirmed || !mounted) return;
+    // 先取得 messenger：返回列表後這個畫面就不在了
+    final messenger = ScaffoldMessenger.of(context);
+    final message = AppLocalizations.of(context).chatHidden;
+    if (!await _viewModel.hide() || !mounted) return;
+    context.go(Routes.chats);
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
   /// ⋮ 選單（docs/09 §3.7）
   Widget _menu(ChatRoomState state, AppLocalizations l10n) {
     final shopId = state.conversation.shopId;
@@ -123,6 +139,7 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
             value: _report,
             child: Text(l10n.chatMenuReportCustomer),
           ),
+          _hideItem(state, l10n),
         ] else ...[
           PopupMenuItem(
             key: const Key('chat.menu.shop'),
@@ -134,10 +151,20 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
             value: _report,
             child: Text(l10n.chatMenuReportShop),
           ),
+          _hideItem(state, l10n),
         ],
       ],
     );
   }
+
+  PopupMenuItem<VoidCallback> _hideItem(
+    ChatRoomState state,
+    AppLocalizations l10n,
+  ) => PopupMenuItem(
+    key: const Key('chat.menu.hide'),
+    value: () => _hide(state),
+    child: Text(l10n.chatMenuHide),
+  );
 
   @override
   Widget build(BuildContext context) {

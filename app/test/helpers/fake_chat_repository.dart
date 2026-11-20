@@ -157,6 +157,23 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
+  Future<HideConversationResult> hide(String conversationId) async {
+    calls.add('hide:$conversationId');
+    _throwIfNeeded();
+    final c = conversations.firstWhere((c) => c.id == conversationId);
+    if (c.isPartyDeleted) {
+      conversations.remove(c);
+      messages.removeWhere((m) => m.conversationId == conversationId);
+      return HideConversationResult.deleted;
+    }
+    final asMerchant = c.customerId != me;
+    conversations[conversations.indexOf(c)] = asMerchant
+        ? c.copyWith(merchantHiddenAt: now, merchantLastReadAt: now)
+        : c.copyWith(customerHiddenAt: now, customerLastReadAt: now);
+    return HideConversationResult.hidden;
+  }
+
+  @override
   Future<Conversation> getOrCreate(String shopId) async {
     calls.add('getOrCreate:$shopId');
     _throwIfNeeded();

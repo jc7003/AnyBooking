@@ -1,3 +1,5 @@
+import 'package:anybooking/core/error/app_error_code.dart';
+import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/time/clock.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
@@ -100,5 +102,56 @@ void main() {
     chats.emitConversations();
     await pumpEventQueue();
     expect((await items()).single.conversation.lastMessagePreview, '明天見');
+  });
+
+  group('hide (docs/08 §1.8)', () {
+    ConversationsViewModel vm() =>
+        container.read(conversationsViewModelProvider.notifier);
+
+    test('hides only my side and marks it read', () async {
+      await items();
+      expect(await vm().hide('c-9'), isNull);
+      expect(chats.calls, contains('hide:c-9'));
+      expect(await items(), isEmpty);
+      expect(container.read(unreadConversationCountProvider), 0);
+      final c = chats.conversations.firstWhere((c) => c.id == 'c-9');
+      expect(c.customerHiddenAt, isNotNull);
+      expect(c.merchantHiddenAt, isNull);
+    });
+
+    test('reappears when a new message arrives after hiding', () async {
+      await items();
+      await vm().hide('c-9');
+      chats.conversations = [
+        for (final c in chats.conversations)
+          c.id == 'c-9'
+              ? c.copyWith(lastMessageAt: t2, lastMessagePreview: '在嗎')
+              : c,
+      ];
+      chats.emitConversations();
+      await pumpEventQueue();
+      final list = await items();
+      expect(list.map((i) => i.conversation.id), ['c-9']);
+      expect(list.single.unread, isTrue);
+    });
+
+    test('a conversation with a deleted account is removed for good', () async {
+      modes.stored['u1'] = AppMode.merchant;
+      chats.conversations = [
+        for (final c in chats.conversations)
+          c.id == 's-u3' ? c.copyWith(partyDeletedAt: t2) : c,
+      ];
+      await items();
+      expect(await vm().hide('s-u3'), isNull);
+      expect(chats.conversations.map((c) => c.id), isNot(contains('s-u3')));
+      expect((await items()).map((i) => i.conversation.id), ['s-u2']);
+    });
+
+    test('a failure keeps the conversation and returns the error', () async {
+      await items();
+      chats.nextError = const AppException(AppErrorCode.network);
+      expect(await vm().hide('c-9'), AppErrorCode.network);
+      expect((await items()).map((i) => i.conversation.id), ['c-9']);
+    });
   });
 }

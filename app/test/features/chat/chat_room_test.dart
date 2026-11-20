@@ -182,6 +182,22 @@ void main() {
       expect(safety.reports, ['u2 shop shop-1 詐騙或垃圾訊息']);
     });
 
+    test('hide removes the conversation from my list', () async {
+      start();
+      await state();
+      expect(await vm().hide(), isTrue);
+      expect(chats.calls, contains('hide:c1'));
+      expect(chats.conversations.single.merchantHiddenAt, isNotNull);
+    });
+
+    test('hide failure shows the error', () async {
+      start();
+      await state();
+      chats.nextError = const AppException(AppErrorCode.network);
+      expect(await vm().hide(), isFalse);
+      expect((await state()).error, AppErrorCode.network);
+    });
+
     test('older messages are loaded page by page', () async {
       chats.messages = [
         for (var i = 1; i <= chatPageSize + 5; i++) testMessage(i, body: '#$i'),
@@ -281,6 +297,23 @@ void main() {
         tester.widget<TextField>(find.byKey(const Key('chat.input'))).enabled,
         isFalse,
       );
+    });
+
+    testWidgets('remove from the menu warns when the account was deleted', (
+      tester,
+    ) async {
+      chats.conversations = [
+        testConversation('c1', partyDeletedAt: DateTime.utc(2026, 11, 20, 4)),
+      ];
+      await pump(tester);
+      await tester.tap(find.byKey(const Key('chat.menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('chat.menu.hide')));
+      await tester.pumpAndSettle();
+      expect(find.text('對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。'), findsOneWidget);
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+      expect(chats.calls, isNot(contains('hide:c1')));
     });
 
     testWidgets('owner blocks from the menu after confirming', (tester) async {

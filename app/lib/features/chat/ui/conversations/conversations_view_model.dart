@@ -1,5 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/error/app_error_code.dart';
+import '../../../../core/error/app_exception.dart';
+
 import '../../../booking/data/booking_repository.dart';
 import '../../data/chat_repository.dart';
 import '../../data/chat_scope.dart';
@@ -33,9 +36,17 @@ class ConversationsViewModel extends _$ConversationsViewModel {
     final scope = await ref.watch(chatScopeProvider.future);
     if (scope == null) return const [];
 
-    final conversations = await ref
-        .read(chatRepositoryProvider)
-        .fetchConversations(customerId: scope.userId, shopId: scope.shopId);
+    final conversations = [
+      for (final c
+          in await ref
+              .read(chatRepositoryProvider)
+              .fetchConversations(
+                customerId: scope.userId,
+                shopId: scope.shopId,
+              ))
+        // 自己移除的對話，在有新訊息前不顯示（docs/08 §1.8）
+        if (!c.isHiddenFor(asMerchant: scope.asMerchant)) c,
+    ];
     final names = scope.asMerchant
         ? await ref
               .read(bookingRepositoryProvider)
@@ -51,6 +62,25 @@ class ConversationsViewModel extends _$ConversationsViewModel {
           unread: c.isUnreadFor(asMerchant: scope.asMerchant),
         ),
     ];
+  }
+
+  /// 移除對話（S05 長按）。成功時先從列表拿掉，再重新查詢；失敗回傳錯誤碼
+  Future<AppErrorCode?> hide(String conversationId) async {
+    try {
+      await ref.read(chatRepositoryProvider).hide(conversationId);
+    } on AppException catch (e) {
+      return e.code;
+    }
+    if (!ref.mounted) return null;
+    final current = state.value;
+    if (current != null) {
+      state = AsyncData([
+        for (final i in current)
+          if (i.conversation.id != conversationId) i,
+      ]);
+    }
+    ref.invalidateSelf();
+    return null;
   }
 
   static String? _nonEmpty(String? s) => s == null || s.isEmpty ? null : s;

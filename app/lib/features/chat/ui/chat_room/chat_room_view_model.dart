@@ -213,6 +213,21 @@ class ChatRoomViewModel extends _$ChatRoomViewModel {
     }
   }
 
+  /// 移除對話（docs/08 §1.8）。成功回傳 true，畫面接著回到對話列表
+  Future<bool> hide() async {
+    final current = state.value;
+    if (current == null) return false;
+    try {
+      await _repository.hide(conversationId);
+      // Realtime 也會通知，這裡直接讓列表重新查詢，回到列表時就看不到這個對話
+      ref.invalidate(conversationsViewModelProvider);
+      return true;
+    } on AppException catch (e) {
+      _showError(current, e.code);
+      return false;
+    }
+  }
+
   /// 檢舉對方（客人 → 店家；店家 → 客人）。成功回傳 true
   Future<bool> reportCounterpart(String reason) {
     final current = state.value;

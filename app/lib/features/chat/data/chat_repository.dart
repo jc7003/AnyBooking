@@ -40,6 +40,9 @@ abstract interface class ChatRepository {
 
   Future<void> markRead(String conversationId);
 
+  /// 移除對話（docs/08 §1.8）：一般只隱藏自己這一方；對方已刪除帳號時永久刪除
+  Future<HideConversationResult> hide(String conversationId);
+
   /// 客人開啟與店家的對話（曾經預約過才可以，否則 NOT_ALLOWED）
   Future<Conversation> getOrCreate(String shopId);
 
@@ -58,6 +61,7 @@ class SupabaseChatRepository implements ChatRepository {
   static const _conversationColumns =
       'id, shop_id, customer_id, last_message_at, last_message_preview, '
       'customer_last_read_at, merchant_last_read_at, party_deleted_at, '
+      'customer_hidden_at, merchant_hidden_at, '
       'shops(id, name, timezone)';
   static const _messageColumns =
       'id, conversation_id, sender_id, kind, body, booking_id, created_at';
@@ -136,6 +140,18 @@ class SupabaseChatRepository implements ChatRepository {
       params: {'p_conversation_id': conversationId},
     ),
   );
+
+  @override
+  Future<HideConversationResult> hide(String conversationId) =>
+      _guard(() async {
+        final result = await _client.rpc<String>(
+          'hide_conversation',
+          params: {'p_conversation_id': conversationId},
+        );
+        return result == 'deleted'
+            ? HideConversationResult.deleted
+            : HideConversationResult.hidden;
+      });
 
   @override
   Future<Conversation> getOrCreate(String shopId) => _guard(() async {

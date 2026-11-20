@@ -1184,4 +1184,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatPartyDeletedHint => '無法傳送訊息';
+
+  @override
+  String get chatMenuHide => '移除對話';
+
+  @override
+  String get chatHideTitle => '移除對話？';
+
+  @override
+  String get chatHideMessage => '移除後這個對話會從你的列表隱藏，對方傳來新訊息時會再出現。';
+
+  @override
+  String get chatHideDeletedMessage => '對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。';
+
+  @override
+  String get chatHideConfirm => '移除';
+
+  @override
+  String get chatHidden => '已移除對話';
 }

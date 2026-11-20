@@ -2265,6 +2265,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'無法傳送訊息'**
   String get chatPartyDeletedHint;
+
+  /// No description provided for @chatMenuHide.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除對話'**
+  String get chatMenuHide;
+
+  /// No description provided for @chatHideTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除對話？'**
+  String get chatHideTitle;
+
+  /// No description provided for @chatHideMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除後這個對話會從你的列表隱藏，對方傳來新訊息時會再出現。'**
+  String get chatHideMessage;
+
+  /// No description provided for @chatHideDeletedMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。'**
+  String get chatHideDeletedMessage;
+
+  /// No description provided for @chatHideConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除'**
+  String get chatHideConfirm;
+
+  /// No description provided for @chatHidden.
+  ///
+  /// In zh, this message translates to:
+  /// **'已移除對話'**
+  String get chatHidden;
 }
 
 class _AppLocalizationsDelegate

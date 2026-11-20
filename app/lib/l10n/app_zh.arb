@@ -727,5 +727,11 @@
   "deleteAccountConfirmBody": "此操作無法復原。",
   "deleteAccountDone": "帳號已刪除",
   "chatPartyDeletedBanner": "對方已刪除帳號，無法再傳送訊息。過去的訊息會保留。",
-  "chatPartyDeletedHint": "無法傳送訊息"
+  "chatPartyDeletedHint": "無法傳送訊息",
+  "chatMenuHide": "移除對話",
+  "chatHideTitle": "移除對話？",
+  "chatHideMessage": "移除後這個對話會從你的列表隱藏，對方傳來新訊息時會再出現。",
+  "chatHideDeletedMessage": "對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。",
+  "chatHideConfirm": "移除",
+  "chatHidden": "已移除對話"
 }
