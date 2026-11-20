@@ -7,6 +7,7 @@
 | S01 | 啟動頁 | `/` | 檢查登入狀態後導向 |
 | S02 | 登入 | `/login` | Email、Google、Apple |
 | S02a | 輸入驗證碼 | `/login/verify?email=` | Email 註冊後輸入信箱收到的 6 位數驗證碼，見 §3.9 |
+| S02b | 忘記密碼 | `/login/reset-password?email=` | 寄驗證碼 → 輸入驗證碼與新密碼，見 §3.13 |
 | S03 | 建立個人資料 | `/onboarding/profile` | 首次登入：名稱、電話（選填） |
 | S04 | 通知中心 | `/notifications` | 通知列表、全部標為已讀；入口是 C01／M02 AppBar 的鈴鐺（含未讀徽章，[07 §2.3](07-notifications-calendar.md)） |
 | S05 | 對話列表 | `/chats` | 依最後訊息時間排序，未讀圓點 |
@@ -248,6 +249,17 @@
 - 回到 App（回到前景）時重新讀取權限；變成已開啟時重新註冊推播 token
 - 說明會收到哪些通知：預約狀態變更、預約提醒、新訊息；關閉推播仍可以在通知中心（鈴鐺）查看
 - 不分類型開關（O5 採用方案 a；依類型開關留待之後）
+
+### 3.13 S02b 忘記密碼
+
+- 從 S02 登入模式的 [忘記密碼？] 進入，帶入 S02 已輸入的 Email
+- 步驟 1：Email（格式檢查與 S02 相同）→ [寄送驗證碼] → Supabase `resetPasswordForEmail`
+  - 送出後一律顯示「如果此 Email 已註冊，驗證碼已寄出」：Supabase 對未註冊的 Email 也回應成功且不寄信（避免被拿來探測帳號），App 無法分辨
+- 步驟 2：6 位數驗證碼 + 新密碼（至少 6 個字元）→ [重設密碼] → `verifyOTP(type: recovery)` 取得 session → `updateUser(password)`；成功即登入並提示「密碼已更新」，依 S01 規則導向
+  - [重新寄送驗證碼]：60 秒冷卻，與 S02a 相同；[修改 Email] 回到步驟 1
+- 錯誤：Email 格式不正確、驗證碼錯誤或已過期、密碼太短、新密碼與目前的密碼相同、寄送太頻繁（[06 §1](06-backend-functions.md)）
+- Google／Apple 登入的帳號也可以用這個流程設定密碼，之後可用 Email + 密碼登入
+- 雲端的「Reset Password」Email 範本使用 `{{ .Token }}`（範本存在 `supabase/templates/recovery.html`，貼到 Dashboard）
 
 ## 4. 網站（/web）
 
