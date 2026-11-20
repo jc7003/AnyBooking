@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 truncate public.profiles cascade;
-select plan(22);
+select plan(23);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'owner@test.dev'),
@@ -72,10 +72,12 @@ select is(pg_temp.ev('cancelled', 'merchant', '{"reason": "設備故障"}'),
 select is(pg_temp.ev('cancelled', 'merchant', '{"reason": "家中有事", "source": "time_off"}'),
   'customer|booking_cancelled_time_off|店家臨時休息|阿哲理髮 11/13 臨時休息，你的預約已取消：家中有事|/chats/00000000-0000-0000-0000-00000000cc01',
   'cancelled by time off → customer, routes to the conversation');
-select is(pg_temp.ev('cancelled', 'system'),
-  e'owner|booking_cancelled|預約已取消|王小明 的 11/13（五）14:00 剪髮 預約已取消|/merchant/bookings/00000000-0000-0000-0000-0000000000b1\n'
-  'customer|booking_cancelled|預約已取消|阿哲理髮 11/13（五）14:00 剪髮 的預約已取消|/bookings/00000000-0000-0000-0000-0000000000b1',
-  'cancelled by system → both parties');
+select is(pg_temp.ev('cancelled', 'system', '{"source": "account_deleted", "deleted_user": "00000000-0000-0000-0000-0000000000c1"}'),
+  'owner|booking_cancelled|預約已取消|王小明 的 11/13（五）14:00 剪髮 預約已取消（對方帳號已刪除）|',
+  'customer deleted account → only the owner, no route');
+select is(pg_temp.ev('cancelled', 'system', '{"source": "account_deleted", "deleted_user": "00000000-0000-0000-0000-0000000000a1"}'),
+  'customer|booking_cancelled|預約已取消|阿哲理髮 11/13（五）14:00 剪髮 的預約已取消（對方帳號已刪除）|',
+  'owner deleted account → only the customer, no route');
 select is(pg_temp.ev('expiring_soon'),
   'owner|booking_expiring_soon|預約即將逾時|王小明 的預約將在 1 小時後失效，請盡快確認|/merchant/bookings/00000000-0000-0000-0000-0000000000b1',
   'expiring_soon → owner');

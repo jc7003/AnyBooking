@@ -1,9 +1,9 @@
--- M8.4 刪除帳號的資料處理（docs/06 §7、docs/04 T11）
+-- M8.4 刪除帳號的資料處理（docs/06 §7、docs/04 T11、docs/08 §1.6.1）
 -- 現在 11/20 12:00（台北）
 begin;
 create extension if not exists pgtap with schema extensions;
 truncate public.profiles cascade;
-select plan(24);
+select plan(31);
 
 -- o = 老闆（要刪除）、c = 客人（要刪除）、x = 其他客人、o2 = 其他店老闆
 insert into auth.users (id, email) values
@@ -46,7 +46,7 @@ create function pg_temp.mk(
 $$;
 create function pg_temp.id(p_name text) returns uuid language sql as $$ select id from t where name = p_name $$;
 create function pg_temp.status(p_name text) returns text language sql as $$
-  select status::text from public.bookings where id = pg_temp.id(p_name)
+  select coalesce((select status::text from public.bookings where id = pg_temp.id(p_name)), 'removed')
 $$;
 
 -- 客人 c 的預約（在 B 店）
@@ -60,6 +60,12 @@ select pg_temp.mk('o_confirmed', '2026-11-21 11:00+08', p_customer => '00000000-
 -- 與兩者無關
 select pg_temp.mk('other',       '2026-11-21 12:00+08', p_customer => '00000000-0000-0000-0000-0000000000c2');
 
+-- 客人 c 與 B 店已有的對話（刪除前傳過一則訊息）
+insert into public.conversations (id, shop_id, customer_id) values
+  ('00000000-0000-0000-0000-0000000c0001', '00000000-0000-0000-0000-00000000aa02', '00000000-0000-0000-0000-0000000000c1');
+select public._send_message('00000000-0000-0000-0000-0000000c0001', '明天見', '00000000-0000-0000-0000-0000000000c1',
+                            '2026-11-20 09:00+08');
+
 -- ── 權限：只有 service_role 能執行 ────────────────────────────
 select ok(not has_function_privilege('authenticated', 'public._delete_account(uuid, timestamptz)', 'execute'),
           'authenticated cannot call _delete_account');
@@ -72,24 +78,37 @@ select ok(has_function_privilege('service_role', 'public._delete_account(uuid, t
 create temp table r as
   select public._delete_account('00000000-0000-0000-0000-0000000000c1', '2026-11-20 12:00+08') as ids;
 
-select is((select cardinality(ids) from r), 2, 'returns the two cancelled booking ids');
-select is(pg_temp.status('c_confirmed'), 'cancelled', 'future confirmed booking cancelled');
-select is(pg_temp.status('c_pending'), 'cancelled', 'future pending booking cancelled');
+select is((select cardinality(ids) from r), 2, 'returns the two removed booking ids');
+select is(pg_temp.status('c_confirmed'), 'removed', 'future confirmed booking removed');
+select is(pg_temp.status('c_pending'), 'removed', 'future pending booking removed');
 select is(pg_temp.status('c_started'), 'confirmed', 'booking already started is kept');
 select is(pg_temp.status('c_done'), 'completed', 'past booking is kept');
 select is(pg_temp.status('other'), 'confirmed', 'unrelated booking untouched');
-select is((select cancelled_by::text from public.bookings where id = pg_temp.id('c_confirmed')), 'system',
-          'cancelled_by is system');
-select is((select count(*)::int from public.booking_events
-            where booking_id = pg_temp.id('c_confirmed') and event = 'cancelled' and actor = 'system'),
-          1, 'system cancelled event written');
+select is((select count(*)::int from public.booking_events where booking_id in (select unnest(ids) from r)),
+          0, 'events of removed bookings deleted');
+
+-- 對方（B 店老闆 a2）收到通知：文案註明對方帳號已刪除，不帶導向路徑
 select is((select count(*)::int from public.notifications
             where user_id = '00000000-0000-0000-0000-0000000000a2' and type = 'booking_cancelled'),
-          2, 'shop owner notified for each cancelled booking');
-select is((select body from public.messages
-            where booking_id = pg_temp.id('c_confirmed') and kind = 'system'
-            order by id desc limit 1),
-          '對方帳號已刪除，預約已取消', 'system message tells the other side');
+          2, 'shop owner notified for each removed booking');
+select ok((select bool_and(body like '%（對方帳號已刪除）' and data = '{}'::jsonb)
+             from public.notifications
+            where user_id = '00000000-0000-0000-0000-0000000000a2' and type = 'booking_cancelled'),
+          'notification says the account was deleted and has no route');
+select is((select count(*)::int from public.messages
+            where conversation_id = '00000000-0000-0000-0000-0000000c0001' and kind = 'system'
+              and body = '對方帳號已刪除，預約已取消' and booking_id is null),
+          2, 'cancel system messages kept without booking link');
+
+-- 對話：關閉並告知對方
+select is((select party_deleted_at from public.conversations where id = '00000000-0000-0000-0000-0000000c0001'),
+          '2026-11-20 12:00+08'::timestamptz, 'conversation marked party deleted');
+select is((select last_message_preview from public.conversations where id = '00000000-0000-0000-0000-0000000c0001'),
+          '對方已刪除帳號，無法再傳送訊息', 'closing note is the latest message');
+select is((select body from public.messages where conversation_id = '00000000-0000-0000-0000-0000000c0001' and kind = 'text'),
+          '明天見', 'earlier messages kept');
+select throws_ok($$ select public._send_message('00000000-0000-0000-0000-0000000c0001', '還在嗎', '00000000-0000-0000-0000-0000000000a2', '2026-11-20 12:30+08') $$,
+                 'P0001', 'NOT_ALLOWED', 'cannot message a deleted account');
 
 select is((select display_name from public.profiles where id = '00000000-0000-0000-0000-0000000000c1'),
           '已刪除的使用者', 'profile anonymised');
@@ -105,18 +124,27 @@ select is((select count(*)::int from public.devices where user_id = '00000000-00
 
 -- 再呼叫一次：不出錯、deleted_at 不變
 select is(public._delete_account('00000000-0000-0000-0000-0000000000c1', '2026-11-20 13:00+08'),
-          '{}'::uuid[], 'calling again cancels nothing');
+          '{}'::uuid[], 'calling again removes nothing');
+select is((select count(*)::int from public.messages
+            where conversation_id = '00000000-0000-0000-0000-0000000c0001' and body = '對方已刪除帳號，無法再傳送訊息'),
+          1, 'closing note not repeated');
 select is((select deleted_at from public.profiles where id = '00000000-0000-0000-0000-0000000000c1'),
           '2026-11-20 12:00+08'::timestamptz, 'deleted_at keeps the first time');
 
 -- ── 刪除老闆 o：店家的預約取消、店家停止公開 ──────────────────
 select is(public._delete_account('00000000-0000-0000-0000-0000000000a1', '2026-11-20 12:00+08'),
-          array[pg_temp.id('o_confirmed')], 'shop owner: shop bookings cancelled');
+          array[pg_temp.id('o_confirmed')], 'shop owner: shop bookings removed');
 select is((select is_published from public.shops where id = '00000000-0000-0000-0000-00000000aa01'),
           false, 'shop unpublished');
 select is((select count(*)::int from public.notifications
             where user_id = '00000000-0000-0000-0000-0000000000c2' and type = 'booking_cancelled'),
           1, 'customer of the deleted shop notified');
+select is((select count(*)::int from public.notifications
+            where user_id = '00000000-0000-0000-0000-0000000000a1'), 0, 'deleted owner gets no notifications');
+select ok((select party_deleted_at is not null from public.conversations
+            where shop_id = '00000000-0000-0000-0000-00000000aa01'
+              and customer_id = '00000000-0000-0000-0000-0000000000c2'),
+          'conversation created by the cancellation is closed too');
 
 -- ── 錯誤 ──────────────────────────────────────────────────
 select throws_ok($$ select public._delete_account('00000000-0000-0000-0000-0000000000ff', now()) $$,
