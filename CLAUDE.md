@@ -33,6 +33,7 @@ flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/local.
 # 部署
 supabase db push --linked
 supabase functions deploy send-push
+supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼，docs/06 §10）
 ```
 
 `env/*.json`（Supabase URL / anon key）不進版控，範本為 `env/example.json`。
