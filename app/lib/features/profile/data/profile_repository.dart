@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/error/app_error_code.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/supabase/supabase_client_provider.dart';
 import '../../auth/data/auth_repository.dart';
@@ -17,6 +20,19 @@ abstract interface class ProfileRepository {
     required String displayName,
     String? phone,
   });
+
+  /// 上傳新的大頭貼並更新 `avatar_path`，刪除舊檔（docs/03 §7.2）
+  Future<Profile> uploadAvatar(
+    Profile profile, {
+    required Uint8List bytes,
+    required String fileExtension,
+  });
+
+  /// 移除大頭貼：`avatar_path = null` 並刪除檔案
+  Future<Profile> removeAvatar(Profile profile);
+
+  /// 大頭貼的公開網址
+  String avatarUrl(String path);
 }
 
 class SupabaseProfileRepository implements ProfileRepository {
@@ -50,6 +66,70 @@ class SupabaseProfileRepository implements ProfileRepository {
         .single();
     return Profile.fromJson(row);
   });
+
+  static const _avatarBucket = 'avatars';
+
+  static const _contentTypes = {
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'png': 'image/png',
+    'webp': 'image/webp',
+  };
+
+  @override
+  Future<Profile> uploadAvatar(
+    Profile profile, {
+    required Uint8List bytes,
+    required String fileExtension,
+  }) => _guard(() async {
+    final ext = fileExtension.toLowerCase();
+    final contentType = _contentTypes[ext];
+    // bucket 也會擋，先在 App 端檢查可以給出明確的錯誤
+    if (contentType == null) {
+      throw const AppException(AppErrorCode.invalidInput);
+    }
+    // 每次用新檔名，避免手機快取到舊圖；第一層資料夾必須是自己的 id（Storage policy）
+    final path = '${profile.id}/${DateTime.now().millisecondsSinceEpoch}.$ext';
+    await _client.storage
+        .from(_avatarBucket)
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: contentType),
+        );
+    final updated = await _setAvatarPath(profile.id, path);
+    await _removeFile(profile.avatarPath, keep: path);
+    return updated;
+  });
+
+  @override
+  Future<Profile> removeAvatar(Profile profile) => _guard(() async {
+    final updated = await _setAvatarPath(profile.id, null);
+    await _removeFile(profile.avatarPath);
+    return updated;
+  });
+
+  @override
+  String avatarUrl(String path) =>
+      _client.storage.from(_avatarBucket).getPublicUrl(path);
+
+  Future<Profile> _setAvatarPath(String userId, String? path) async {
+    final row = await _client
+        .from('profiles')
+        .update({'avatar_path': path})
+        .eq('id', userId)
+        .select(_columns)
+        .single();
+    return Profile.fromJson(row);
+  }
+
+  /// 舊檔刪除失敗不影響結果（只是多佔一點空間）
+  Future<void> _removeFile(String? path, {String? keep}) async {
+    if (path == null || path == keep) return;
+    try {
+      await _client.storage.from(_avatarBucket).remove([path]);
+    } catch (_) {}
+  }
 
   static Future<T> _guard<T>(Future<T> Function() action) async {
     try {
