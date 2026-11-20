@@ -89,7 +89,7 @@
 | [x] 6.2 | 首次詢問、權限處理 | 拒絕權限時的提示正確 |
 | [x] 6.3 | S08 行事曆設定、選擇行事曆 | — |
 | [x] 6.4 | 預約詳情的手動加入 | — |
-| 6.5 | 真機驗證：確認 → 新增、取消 → 刪除、使用者手動刪除後不再新增 | iOS、Android 各測一次 |
+| [x] 6.5 | 真機驗證：確認 → 新增、取消 → 刪除、使用者手動刪除後不再新增 | iOS、Android 各測一次（Android 已於 2026-11-20 通過；iOS 延後到申請 Apple Developer 後） |
 
 ## M7 對話與請假
 
@@ -97,7 +97,7 @@
 |---|---|---|
 | [x] 7.1 | SQL：`send_message`、`mark_conversation_read`、`get_or_create_conversation` | pgTAP：被封鎖時無法發送 |
 | [x] 7.2 | SQL：trigger 寫入系統訊息 | — |
-| 7.3 | App：S05 對話列表、S06 聊天室（Realtime） | 兩支手機互傳即時顯示 |
+| [x] 7.3 | App：S05 對話列表、S06 聊天室（Realtime） | 兩支手機互傳即時顯示（Android 已於 2026-11-20 通過） |
 | [x] 7.4 | App：封鎖、檢舉、M12 封鎖名單 | — |
 | [x] 7.5 | SQL：`preview_time_off`、`create_time_off` | pgTAP：受影響預約全部取消，客人收到通知與系統訊息 |
 | [x] 7.6 | App：M09 請假列表、M10 新增請假流程 | — |
