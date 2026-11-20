@@ -683,5 +683,15 @@
   "verifyEmailBack": "返回登入",
   "profileAvatarChange": "更換大頭貼",
   "profileAvatarRemove": "移除大頭貼",
-  "profileEmailLabel": "登入 Email"
+  "profileEmailLabel": "登入 Email",
+  "notificationSettingsPush": "推播通知",
+  "notificationSettingsOn": "已開啟",
+  "notificationSettingsOff": "已關閉",
+  "notificationSettingsNotDetermined": "尚未設定",
+  "notificationSettingsOffHint": "推播關閉時，預約狀態變更與新訊息不會通知你。",
+  "notificationSettingsEnable": "開啟通知",
+  "notificationSettingsOpenSystem": "前往系統設定",
+  "notificationSettingsTypesTitle": "會收到的通知",
+  "notificationSettingsTypes": "・預約狀態變更（新預約、確認、拒絕、取消、失效）\n・預約提醒\n・新訊息",
+  "notificationSettingsCenterHint": "關閉推播仍可以在通知中心（鈴鐺）查看所有通知。"
 }

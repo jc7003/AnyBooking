@@ -11,8 +11,7 @@ import 'settings_view_model.dart';
 
 /// S07 設定（/settings）。依模式顯示「切換為店家／切換為客人」；
 /// 店家模式另有「店家管理」區塊（docs/09 §3.4）。
-/// 其他項目在之後的任務實作：通知（O5）、
-/// 隱私權政策（M8.1）、刪除帳號（M8.4）。
+/// 其他項目在之後的任務實作：隱私權政策（M8.1）、刪除帳號（M8.4）。
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 
@@ -99,7 +98,12 @@ class SettingsView extends ConsumerWidget {
             key: const Key('settings.profile'),
             onTap: () => context.push(Routes.settingsProfile),
           ),
-          item(Icons.notifications_outlined, l10n.settingsNotifications),
+          item(
+            Icons.notifications_outlined,
+            l10n.settingsNotifications,
+            key: const Key('settings.notifications'),
+            onTap: () => context.push(Routes.settingsNotifications),
+          ),
           item(
             Icons.event_outlined,
             l10n.settingsCalendarSync,

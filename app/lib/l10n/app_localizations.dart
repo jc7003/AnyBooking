@@ -2085,6 +2085,66 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'登入 Email'**
   String get profileEmailLabel;
+
+  /// No description provided for @notificationSettingsPush.
+  ///
+  /// In zh, this message translates to:
+  /// **'推播通知'**
+  String get notificationSettingsPush;
+
+  /// No description provided for @notificationSettingsOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'已開啟'**
+  String get notificationSettingsOn;
+
+  /// No description provided for @notificationSettingsOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'已關閉'**
+  String get notificationSettingsOff;
+
+  /// No description provided for @notificationSettingsNotDetermined.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未設定'**
+  String get notificationSettingsNotDetermined;
+
+  /// No description provided for @notificationSettingsOffHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'推播關閉時，預約狀態變更與新訊息不會通知你。'**
+  String get notificationSettingsOffHint;
+
+  /// No description provided for @notificationSettingsEnable.
+  ///
+  /// In zh, this message translates to:
+  /// **'開啟通知'**
+  String get notificationSettingsEnable;
+
+  /// No description provided for @notificationSettingsOpenSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'前往系統設定'**
+  String get notificationSettingsOpenSystem;
+
+  /// No description provided for @notificationSettingsTypesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'會收到的通知'**
+  String get notificationSettingsTypesTitle;
+
+  /// No description provided for @notificationSettingsTypes.
+  ///
+  /// In zh, this message translates to:
+  /// **'・預約狀態變更（新預約、確認、拒絕、取消、失效）\n・預約提醒\n・新訊息'**
+  String get notificationSettingsTypes;
+
+  /// No description provided for @notificationSettingsCenterHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'關閉推播仍可以在通知中心（鈴鐺）查看所有通知。'**
+  String get notificationSettingsCenterHint;
 }
 
 class _AppLocalizationsDelegate

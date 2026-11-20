@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:device_calendar_plus/device_calendar_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -10,6 +11,15 @@ import '../domain/push_message.dart';
 
 part 'push_messaging.g.dart';
 
+/// 這支手機的推播權限（S11，docs/07 §2.4）
+enum PushPermission {
+  granted,
+  denied,
+
+  /// 從未詢問過（iOS；Android 13 以上未詢問時也可能回報為 denied）
+  notDetermined,
+}
+
 /// FCM 的包裝（docs/07 §2）。測試與沒有 Firebase 設定的環境使用 [NoopPushMessaging]。
 abstract interface class PushMessaging {
   /// `ios` 或 `android`（register_device 的 p_platform）
@@ -17,6 +27,12 @@ abstract interface class PushMessaging {
 
   /// 要求通知權限；回傳是否允許
   Future<bool> requestPermission();
+
+  /// 目前的通知權限，不跳出詢問
+  Future<PushPermission> permissionStatus();
+
+  /// 開啟本 App 的系統設定頁（使用者在「通知」開啟權限）
+  Future<void> openSystemSettings();
 
   Future<String?> getToken();
 
@@ -71,6 +87,22 @@ class FirebasePushMessaging implements PushMessaging {
   }
 
   @override
+  Future<PushPermission> permissionStatus() async =>
+      switch ((await _messaging.getNotificationSettings())
+          .authorizationStatus) {
+        AuthorizationStatus.authorized ||
+        AuthorizationStatus.provisional => PushPermission.granted,
+        AuthorizationStatus.notDetermined => PushPermission.notDetermined,
+        AuthorizationStatus.denied ||
+        AuthorizationStatus.deniedPermanently => PushPermission.denied,
+      };
+
+  /// 沿用 device_calendar_plus 的「開啟本 App 設定頁」，不另外加套件（docs/07 §2.4）
+  @override
+  Future<void> openSystemSettings() =>
+      DeviceCalendar.instance.openAppSettings();
+
+  @override
   Future<String?> getToken() => _messaging.getToken();
 
   @override
@@ -108,6 +140,10 @@ class NoopPushMessaging implements PushMessaging {
   String get platform => 'android';
   @override
   Future<bool> requestPermission() async => false;
+  @override
+  Future<PushPermission> permissionStatus() async => PushPermission.denied;
+  @override
+  Future<void> openSystemSettings() async {}
   @override
   Future<String?> getToken() async => null;
   @override

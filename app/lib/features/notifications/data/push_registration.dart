@@ -28,6 +28,9 @@ class PushRegistration extends _$PushRegistration {
     ref.onDispose(() => _refresh?.cancel());
   }
 
+  /// 權限從關閉變成開啟後重新註冊（S11，docs/07 §2.4）
+  Future<void> refresh() => _register();
+
   Future<void> _register() async {
     final messaging = ref.read(pushMessagingProvider);
     try {

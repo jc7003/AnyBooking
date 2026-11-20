@@ -1088,4 +1088,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get profileEmailLabel => '登入 Email';
+
+  @override
+  String get notificationSettingsPush => '推播通知';
+
+  @override
+  String get notificationSettingsOn => '已開啟';
+
+  @override
+  String get notificationSettingsOff => '已關閉';
+
+  @override
+  String get notificationSettingsNotDetermined => '尚未設定';
+
+  @override
+  String get notificationSettingsOffHint => '推播關閉時，預約狀態變更與新訊息不會通知你。';
+
+  @override
+  String get notificationSettingsEnable => '開啟通知';
+
+  @override
+  String get notificationSettingsOpenSystem => '前往系統設定';
+
+  @override
+  String get notificationSettingsTypesTitle => '會收到的通知';
+
+  @override
+  String get notificationSettingsTypes =>
+      '・預約狀態變更（新預約、確認、拒絕、取消、失效）\n・預約提醒\n・新訊息';
+
+  @override
+  String get notificationSettingsCenterHint => '關閉推播仍可以在通知中心（鈴鐺）查看所有通知。';
 }

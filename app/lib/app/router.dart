@@ -21,6 +21,7 @@ import '../features/explore/ui/search/search_view.dart';
 import '../features/explore/ui/shop_page/shop_page_view.dart';
 import '../features/mode/data/app_mode_repository.dart';
 import '../features/calendar_sync/ui/settings/calendar_settings_view.dart';
+import '../features/notifications/ui/settings/notification_settings_view.dart';
 import '../features/profile/ui/edit/profile_edit_view.dart';
 import '../features/chat/ui/blocks/blocks_view.dart';
 import '../features/chat/ui/chat_room/chat_room_view.dart';
@@ -132,6 +133,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.settingsProfile,
         builder: (_, _) => const ProfileEditView(),
+      ),
+      GoRoute(
+        path: Routes.settingsNotifications,
+        builder: (_, _) => const NotificationSettingsView(),
       ),
       GoRoute(
         path: Routes.notifications,

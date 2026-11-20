@@ -24,8 +24,22 @@ class FakePushMessaging implements PushMessaging {
   @override
   Future<bool> requestPermission() async {
     calls.add('requestPermission');
+    asked = true;
     return granted;
   }
+
+  /// 尚未詢問過權限（S11）
+  bool asked = true;
+
+  @override
+  Future<PushPermission> permissionStatus() async => granted
+      ? PushPermission.granted
+      : asked
+      ? PushPermission.denied
+      : PushPermission.notDetermined;
+
+  @override
+  Future<void> openSystemSettings() async => calls.add('openSystemSettings');
 
   @override
   Future<String?> getToken() async => token;

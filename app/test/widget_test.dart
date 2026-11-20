@@ -360,6 +360,25 @@ void main() {
     expect(find.text('已儲存'), findsOneWidget);
   });
 
+  testWidgets('settings opens notification settings (S11)', (tester) async {
+    final push = FakePushMessaging(granted: false);
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1'),
+      push: push,
+    );
+    await tester.tap(navTab('設定'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings.notifications')));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, '通知'), findsOneWidget);
+    expect(find.text('已關閉'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('notificationSettings.enable')));
+    await tester.pumpAndSettle();
+    expect(push.calls, contains('openSystemSettings'));
+  });
+
   testWidgets('logged-in users can switch between customer tabs', (
     tester,
   ) async {
