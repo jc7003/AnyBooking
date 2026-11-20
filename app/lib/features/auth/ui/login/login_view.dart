@@ -108,6 +108,19 @@ class _LoginViewState extends ConsumerState<LoginView> {
                     )
                   : Text(isSignIn ? l10n.loginButton : l10n.signUpButton),
             ),
+            if (isSignIn)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  key: const Key('login.forgotPassword'),
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => context.push(
+                          Routes.resetPassword(_email.text.trim()),
+                        ),
+                  child: Text(l10n.loginForgotPassword),
+                ),
+              ),
             const SizedBox(height: 8),
             TextButton(
               onPressed: state.isSubmitting

@@ -74,7 +74,7 @@ class LoginViewModel extends _$LoginViewModel {
     if (state.isSubmitting) return;
 
     final trimmedEmail = email.trim();
-    final emailError = _isValidEmail(trimmedEmail)
+    final emailError = isValidEmail(trimmedEmail)
         ? null
         : LoginFieldError.emailInvalid;
     final passwordError = password.length >= minPasswordLength
@@ -142,6 +142,7 @@ class LoginViewModel extends _$LoginViewModel {
   /// View 已前往 S02a
   void verificationOpened() => state = state.copyWith(verifyEmail: null);
 
-  static bool _isValidEmail(String email) =>
+  /// Email 格式檢查（S02、S02b 共用）
+  static bool isValidEmail(String email) =>
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
 }

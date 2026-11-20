@@ -2151,6 +2151,60 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'新密碼不能與目前的密碼相同'**
   String get errorSamePassword;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'忘記密碼'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'輸入註冊時使用的 Email，我們會寄 6 位數驗證碼給你，用來設定新密碼。'**
+  String get resetPasswordIntro;
+
+  /// No description provided for @resetPasswordSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'寄送驗證碼'**
+  String get resetPasswordSend;
+
+  /// No description provided for @resetPasswordSentTo.
+  ///
+  /// In zh, this message translates to:
+  /// **'如果 {email} 已註冊，驗證碼已寄出。請輸入信中的 6 位數字並設定新密碼。沒收到的話，請看看垃圾郵件匣。'**
+  String resetPasswordSentTo(String email);
+
+  /// No description provided for @resetPasswordNewLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'新密碼（至少 6 個字元）'**
+  String get resetPasswordNewLabel;
+
+  /// No description provided for @resetPasswordSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'重設密碼'**
+  String get resetPasswordSubmit;
+
+  /// No description provided for @resetPasswordEditEmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'修改 Email'**
+  String get resetPasswordEditEmail;
+
+  /// No description provided for @resetPasswordDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'密碼已更新'**
+  String get resetPasswordDone;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'忘記密碼？'**
+  String get loginForgotPassword;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import '../features/profile/domain/profile.dart';
 
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/ui/login/login_view.dart';
+import '../features/auth/ui/reset_password/reset_password_view.dart';
 import '../features/auth/ui/verify_email/verify_email_view.dart';
 import '../features/booking/domain/booking_draft.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
@@ -74,6 +75,12 @@ GoRouter router(Ref ref) {
             path: 'verify',
             builder: (_, state) => VerifyEmailView(
               email: state.uri.queryParameters['email'] ?? '',
+            ),
+          ),
+          GoRoute(
+            path: 'reset-password',
+            builder: (_, state) => ResetPasswordView(
+              initialEmail: state.uri.queryParameters['email'] ?? '',
             ),
           ),
         ],
@@ -240,10 +247,10 @@ GoRouter router(Ref ref) {
 }
 
 /// 導向規則：
-/// - 未登入 → /login（S02a 輸入驗證碼除外）
+/// - 未登入 → /login（S02a 輸入驗證碼、S02b 忘記密碼除外）
 /// - 已登入、個人資料讀取中或失敗 → /（S01 顯示讀取中／重試）
 /// - 已登入、名稱為空 → /onboarding/profile（S03）
-/// - 已登入、資料完整，但在 / 、/login、/login/verify、/onboarding → 目前模式的首頁
+/// - 已登入、資料完整，但在 / 、/login（含 S02a、S02b）、/onboarding → 目前模式的首頁
 /// - 客人模式的分頁（首頁、我的預約）與店家模式的分頁（今日、預約）
 ///   依目前模式互相導向；共用的對話、設定與店家設定畫面不受影響
 String? _redirect({
@@ -252,7 +259,11 @@ String? _redirect({
   required AsyncValue<Profile?> profile,
   required AppMode mode,
 }) {
-  const loggedOutRoutes = {Routes.login, Routes.loginVerify};
+  const loggedOutRoutes = {
+    Routes.login,
+    Routes.loginVerify,
+    Routes.loginResetPassword,
+  };
   if (!loggedIn) {
     return loggedOutRoutes.contains(location) ? null : Routes.login;
   }
@@ -273,6 +284,7 @@ String? _redirect({
     Routes.splash,
     Routes.login,
     Routes.loginVerify,
+    Routes.loginResetPassword,
     Routes.onboardingProfile,
   };
   if (entryRoutes.contains(location)) return modeHome;

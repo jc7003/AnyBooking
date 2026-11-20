@@ -694,5 +694,21 @@
   "notificationSettingsTypesTitle": "會收到的通知",
   "notificationSettingsTypes": "・預約狀態變更（新預約、確認、拒絕、取消、失效）\n・預約提醒\n・新訊息",
   "notificationSettingsCenterHint": "關閉推播仍可以在通知中心（鈴鐺）查看所有通知。",
-  "errorSamePassword": "新密碼不能與目前的密碼相同"
+  "errorSamePassword": "新密碼不能與目前的密碼相同",
+  "resetPasswordTitle": "忘記密碼",
+  "resetPasswordIntro": "輸入註冊時使用的 Email，我們會寄 6 位數驗證碼給你，用來設定新密碼。",
+  "resetPasswordSend": "寄送驗證碼",
+  "resetPasswordSentTo": "如果 {email} 已註冊，驗證碼已寄出。請輸入信中的 6 位數字並設定新密碼。沒收到的話，請看看垃圾郵件匣。",
+  "@resetPasswordSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPasswordNewLabel": "新密碼（至少 6 個字元）",
+  "resetPasswordSubmit": "重設密碼",
+  "resetPasswordEditEmail": "修改 Email",
+  "resetPasswordDone": "密碼已更新",
+  "loginForgotPassword": "忘記密碼？"
 }

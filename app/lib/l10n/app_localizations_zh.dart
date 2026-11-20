@@ -1122,4 +1122,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errorSamePassword => '新密碼不能與目前的密碼相同';
+
+  @override
+  String get resetPasswordTitle => '忘記密碼';
+
+  @override
+  String get resetPasswordIntro => '輸入註冊時使用的 Email，我們會寄 6 位數驗證碼給你，用來設定新密碼。';
+
+  @override
+  String get resetPasswordSend => '寄送驗證碼';
+
+  @override
+  String resetPasswordSentTo(String email) {
+    return '如果 $email 已註冊，驗證碼已寄出。請輸入信中的 6 位數字並設定新密碼。沒收到的話，請看看垃圾郵件匣。';
+  }
+
+  @override
+  String get resetPasswordNewLabel => '新密碼（至少 6 個字元）';
+
+  @override
+  String get resetPasswordSubmit => '重設密碼';
+
+  @override
+  String get resetPasswordEditEmail => '修改 Email';
+
+  @override
+  String get resetPasswordDone => '密碼已更新';
+
+  @override
+  String get loginForgotPassword => '忘記密碼？';
 }

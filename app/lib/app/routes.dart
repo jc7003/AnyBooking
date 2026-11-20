@@ -7,6 +7,13 @@ abstract final class Routes {
   static const loginVerify = '/login/verify';
   static String verifyEmail(String email) =>
       Uri(path: loginVerify, queryParameters: {'email': email}).toString();
+
+  /// S02b 忘記密碼（S02 已輸入的 Email 以 query 傳入）
+  static const loginResetPassword = '/login/reset-password';
+  static String resetPassword(String email) => Uri(
+    path: loginResetPassword,
+    queryParameters: email.isEmpty ? null : {'email': email},
+  ).toString();
   static const onboardingProfile = '/onboarding/profile';
   static const home = '/home';
   static const search = '/search';

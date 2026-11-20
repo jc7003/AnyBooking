@@ -35,6 +35,7 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
     Routes.splash,
     Routes.login,
     Routes.loginVerify,
+    Routes.loginResetPassword,
     Routes.onboardingProfile,
   };
 

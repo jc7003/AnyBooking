@@ -317,6 +317,34 @@ void main() {
     expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
   });
 
+  testWidgets('forgot password resets with a code and signs in (S02b)', (
+    tester,
+  ) async {
+    final auth = await pumpApp(tester);
+    await tester.enterText(find.byKey(const Key('login.email')), 'a@test.dev');
+    await tester.tap(find.byKey(const Key('login.forgotPassword')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, '忘記密碼'), findsOneWidget);
+
+    // S02 的 Email 已帶入
+    await tester.tap(find.byKey(const Key('reset.send')));
+    await tester.pumpAndSettle();
+    expect(auth.calls.last, 'sendReset:a@test.dev');
+    expect(find.textContaining('a@test.dev'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('reset.code')), '123456');
+    await tester.enterText(
+      find.byKey(const Key('reset.password')),
+      'newpass456',
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('reset.submit')));
+    await tester.pumpAndSettle();
+    expect(auth.newPassword, 'newpass456');
+    expect(find.widgetWithText(AppBar, '首頁'), findsOneWidget);
+    expect(find.text('密碼已更新'), findsOneWidget);
+  });
+
   testWidgets('back from S02a returns to sign-in mode', (tester) async {
     final auth = await pumpApp(tester);
     auth.signUpResult = SignUpResult.confirmationRequired;
