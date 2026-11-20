@@ -338,6 +338,28 @@ void main() {
     expect(find.widgetWithText(AppBar, '登入'), findsOneWidget);
   });
 
+  testWidgets('settings opens the profile page and saves the name (S10)', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      user: const AuthUser(id: 'u1', email: 'u1@test.dev'),
+    );
+    await tester.tap(navTab('設定'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings.profile')));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, '個人資料'), findsOneWidget);
+    expect(find.text('u1@test.dev'), findsOneWidget);
+    expect(find.byKey(const Key('profile.removeAvatar')), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('profile.name')), '新名字');
+    await tester.tap(find.byKey(const Key('profile.save')));
+    await tester.pumpAndSettle();
+    expect(find.text('已儲存'), findsOneWidget);
+  });
+
   testWidgets('logged-in users can switch between customer tabs', (
     tester,
   ) async {

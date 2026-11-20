@@ -2067,6 +2067,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'返回登入'**
   String get verifyEmailBack;
+
+  /// No description provided for @profileAvatarChange.
+  ///
+  /// In zh, this message translates to:
+  /// **'更換大頭貼'**
+  String get profileAvatarChange;
+
+  /// No description provided for @profileAvatarRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'移除大頭貼'**
+  String get profileAvatarRemove;
+
+  /// No description provided for @profileEmailLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'登入 Email'**
+  String get profileEmailLabel;
 }
 
 class _AppLocalizationsDelegate

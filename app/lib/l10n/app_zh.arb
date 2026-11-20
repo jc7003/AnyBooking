@@ -680,5 +680,8 @@
     }
   },
   "verifyEmailResent": "已重新寄送驗證碼",
-  "verifyEmailBack": "返回登入"
+  "verifyEmailBack": "返回登入",
+  "profileAvatarChange": "更換大頭貼",
+  "profileAvatarRemove": "移除大頭貼",
+  "profileEmailLabel": "登入 Email"
 }

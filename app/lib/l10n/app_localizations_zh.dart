@@ -1079,4 +1079,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get verifyEmailBack => '返回登入';
+
+  @override
+  String get profileAvatarChange => '更換大頭貼';
+
+  @override
+  String get profileAvatarRemove => '移除大頭貼';
+
+  @override
+  String get profileEmailLabel => '登入 Email';
 }
