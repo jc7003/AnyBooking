@@ -71,6 +71,11 @@
 - 點擊一則通知：標為已讀，依 `data.route` 導航
 - 以 Realtime 訂閱 `notifications`（`user_id = 自己`）即時更新
 
+### 2.4 通知設定（S11，[09 §3.12](09-screens.md)）
+- 只顯示這支手機的推播權限狀態（Firebase `getNotificationSettings`），不在資料庫存偏好；不分類型開關
+- 權限從關閉變成開啟時（回到前景時檢查），重新執行 §2.1 的註冊流程
+- 開啟系統設定頁使用 App 已有的「開啟本 App 設定頁」功能（`device_calendar_plus` 的 `openAppSettings`，不另外加套件）
+
 ## 3. 行事曆同步
 
 ### 3.1 首次詢問
