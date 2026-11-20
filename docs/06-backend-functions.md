@@ -165,12 +165,14 @@ App 端自行判斷（不是後端錯誤碼）：
 
 適用所有登入方式（Email、Google、Apple）：驗證碼寄到帳號的 Email。
 
-### `_delete_account(p_caller uuid, p_now timestamptz) → void`
+### `_delete_account(p_caller uuid, p_now timestamptz) → uuid[]`
 - 只授權給 `service_role`（`revoke execute ... from public, anon, authenticated`），只有 `delete-account` 能呼叫；不提供 `auth.uid()` 的公開版本
-1. 取消所有未來的 `pending`、`confirmed` 預約（`cancelled_by='system'`），通知對方
+1. 取消所有尚未開始（`starts_at > p_now`）的 `pending`、`confirmed` 預約（作為客人或店家擁有者皆是）：`cancelled_by='system'`，寫入 `cancelled` 事件（actor `system`），由 trigger 通知對方並寫系統訊息「對方帳號已刪除，預約已取消」（[04](04-booking-state-machine.md) T11）；已開始的預約不取消
 2. 若擁有店家：`is_published=false`
-3. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar，設定 `deleted_at`
-4. 刪除 devices
+3. 匿名化 profile：`display_name='已刪除的使用者'`，清除 phone、avatar_path，設定 `deleted_at`
+4. 刪除 devices，以及自己的 notifications（步驟 1 也會寫給自己，一併刪除）
+- 再呼叫一次（profile 已有 `deleted_at`）不會出錯，結果相同
+- 回傳被取消的預約 id 陣列
 
 > 預約與對話紀錄保留（對方仍需看到歷史），但個資已匿名化。
 
