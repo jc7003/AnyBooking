@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌主色（docs/02 §12）：圖示背景與啟動畫面底色 -->
+    <color name="ic_launcher_background">#2F6F73</color>
+    <color name="splash_background">#2F6F73</color>
+</resources>
