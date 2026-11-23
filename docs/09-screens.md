@@ -12,7 +12,7 @@
 | S04 | 通知中心 | `/notifications` | 通知列表、全部標為已讀；入口是 C01／M02 AppBar 的鈴鐺（含未讀徽章，[07 §2.3](07-notifications-calendar.md)） |
 | S05 | 對話列表 | `/chats` | 依最後訊息時間排序，未讀圓點 |
 | S06 | 聊天室 | `/chats/:conversationId` | 見 [08 §1.7](08-chat-and-time-off.md) |
-| S07 | 設定 | `/settings` | 個人資料、通知、行事曆同步、切換為店家、隱私權政策、登出、刪除帳號；非 prod 另有「傳送測試當機」（[02 §9](02-architecture.md)） |
+| S07 | 設定 | `/settings` | 個人資料、通知、行事曆同步、切換為店家、隱私權政策、服務條款（以瀏覽器開啟網站 `/privacy`、`/terms`）、登出、刪除帳號；非 prod 另有「傳送測試當機」（[02 §9](02-architecture.md)） |
 | S08 | 行事曆同步設定 | `/settings/calendar` | 開關、選擇行事曆、限制說明 |
 | S09 | 刪除帳號 | `/settings/delete-account` | 說明影響、寄驗證碼、輸入驗證碼後永久刪除，見 §3.10 |
 | S10 | 個人資料 | `/settings/profile` | 大頭貼、名稱、電話、登入 Email（唯讀），見 §3.11 |
@@ -268,9 +268,9 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `/` | App 簡介、下載按鈕 |
-| `/privacy` | 隱私權政策 |
-| `/terms` | 服務條款 |
+| `/` | App 簡介（給客人、給店家）、下載按鈕（上架前顯示「即將在 Google Play 推出」）、頁尾連結隱私權政策、服務條款、客服信箱 |
+| `/privacy` | 隱私權政策：依個資法第 8 條告知事項（蒐集者、目的、資料類別、利用期間／地區／對象／方式、當事人權利、不提供的影響），並列出第三方服務與刪除帳號後的處理（[06 §7](06-backend-functions.md)） |
+| `/terms` | 服務條款：服務說明、帳號、店家與客人的責任、平台不是交易當事人、禁止行為、停權、免責、條款變更、準據法 |
 | `/s/:shareCode` | 店家分享頁：店名、介紹、服務、[在 App 中開啟]、下載按鈕 |
 | `/.well-known/apple-app-site-association` | iOS Universal Links |
 | `/.well-known/assetlinks.json` | Android App Links |

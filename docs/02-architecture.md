@@ -222,3 +222,15 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 - iOS 的 dSYM 上傳設定延後到申請 Apple Developer 之後
 - 上架前：隱私權政策（8.1）與 Google Play「資料安全性」表單（8.8）要聲明收集「當機紀錄、診斷資料、App 互動」，用途為分析與除錯，不與第三方分享、不用於廣告
 
+## 10. 網站（/web）
+
+- 純 HTML／CSS，不使用框架、沒有建置步驟；共用樣式 `web/assets/site.css`，配色與 App 主色（`#2F6F73`）一致
+- 不載入外部字型、分析或追蹤程式（網站本身不收集個人資料）；8.2 的店家分享頁才加入少量 JavaScript 查詢 Supabase
+- 網址結構：每頁一個資料夾（`web/privacy/index.html` → `/privacy`），`web/404.html` 為找不到頁面
+- `web/_headers`：安全性 header（`X-Content-Type-Options`、`Referrer-Policy`、禁止被嵌入 iframe）
+- 部署：Cloudflare Pages 連結 GitHub repo（Git integration），push 到 main 自動部署
+  - Production branch `main`、Root directory `web`、Build command 留空、Build output directory `/`
+  - Build watch paths 只包含 `web/*`，只改 App 時不會重新部署
+  - 自訂網域 `anybooking.page`；`www.anybooking.page` 轉址到 `anybooking.page`
+- 隱私權政策與服務條款的內容以網站上的頁面為準，修改時更新頁面上的「最後更新日期」
+
