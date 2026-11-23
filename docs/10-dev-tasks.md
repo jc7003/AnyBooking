@@ -9,7 +9,7 @@
 - [ ] 申請 Apple Developer Program（延後：目前沒有 iPhone，先做 Android；約在 M5 前 1～2 週申請）
 - [x] 申請 Google Play Console 開發者帳號
 - [x] 建立 Firebase 專案 `anybooking`（單一專案，dev／prod 以不同 App 區分；只用 Cloud Messaging）
-- [x] 建立 Supabase 專案 `anybooking-dev`（區域 Tokyo，Project ID `xvjorlbgdhtwujfaaqka`）
+- [x] 建立 Supabase 專案 `anybooking-dev`（區域 Mumbai ap-south-1，prod 改選 Tokyo，Project ID `xvjorlbgdhtwujfaaqka`）
 - [x] 購買網域：anybooking.page（Cloudflare）
 - [x] 決定 Bundle ID：`com.jc7003.anybooking`（dev：`com.jc7003.anybooking.dev`）
 - [ ] 安裝：Flutter SDK、Xcode、Android Studio、Docker、Supabase CLI
@@ -112,7 +112,7 @@
 | [x] 8.4 | 刪除帳號：`_delete_account` + Edge Function `delete-account`（需 Email 驗證碼，伺服器檢查 JWT `amr`）+ S09 | 刪除後對方看到「已刪除的使用者」；沒有剛驗證過驗證碼的 session 無法刪除（Android 已於 2026-11-23 通過） |
 | 8.5 | Crashlytics、基本事件分析 | — |
 | 8.6 | App 圖示、啟動畫面、商店截圖與說明 | — |
-| 8.7 | 建立 prod 環境（Supabase Pro、Firebase prod App），套用 migration | — |
+| 8.7 | 建立 prod 環境（Supabase 區域 Tokyo、先用免費方案；Firebase prod App），套用 migration | — |
 | 8.8 | TestFlight、Google Play 封閉測試 | 測試人員可以安裝 |
 
 ## 優化項目
@@ -130,6 +130,7 @@
 
 ## M9 試營運
 
+- [ ] 試營運前把 prod 的 Supabase 升級為 Pro（[02 §6](02-architecture.md)）
 - [ ] 找 2～3 位理髮師與他們的熟客實際使用 2～4 週
 - [ ] 收集問題，更新 [11 待決事項](11-open-questions.md) 與規格文件
 - [ ] 修正後正式上架

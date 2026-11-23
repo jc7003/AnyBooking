@@ -44,7 +44,7 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 | GitHub repo | `jc7003/AnyBooking`（私人） |
 | 網域 | `anybooking.page`（Cloudflare Registrar，自動續約，2026-11-11 購買） |
 | 客服信箱（規劃） | `support@anybooking.page`（Cloudflare Email Routing 轉寄） |
-| Supabase 專案 | `anybooking-dev`（已建立，Tokyo，Project ID `xvjorlbgdhtwujfaaqka`）；`anybooking-prod` 在 M8.7 建立 |
+| Supabase 專案 | `anybooking-dev`（已建立，Mumbai ap-south-1，Project ID `xvjorlbgdhtwujfaaqka`）；`anybooking-prod` 在 M8.7 建立 |
 | Firebase 專案 | 名稱 `anybooking`，專案 ID `anybooking-eee7b`（Spark 方案；dev／prod 為同專案內不同 App） |
 | Bundle ID／Package name | `com.jc7003.anybooking`，dev 為 `com.jc7003.anybooking.dev`（已在 Firebase 註冊） |
 | 本機專案路徑 | `~/Documents/claude_projects/AnyBookingPage` |

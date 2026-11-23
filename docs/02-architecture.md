@@ -142,9 +142,14 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | 環境 | Supabase 專案 | Firebase 專案 | App 進入點 |
 |---|---|---|---|
 | local | Supabase CLI（Docker） | `anybooking`（dev App） | `main_dev.dart` |
-| dev | `anybooking-dev`（Tokyo） | `anybooking`（dev App） | `main_dev.dart` |
-| prod | `anybooking-prod`（Tokyo，Pro 方案） | `anybooking`（prod App） | `main_prod.dart` |
+| dev | `anybooking-dev`（Mumbai，ap-south-1） | `anybooking`（dev App） | `main_dev.dart` |
+| prod | `anybooking-prod`（Tokyo，先用免費方案，M9 前升級 Pro） | `anybooking`（prod App） | `main_prod.dart` |
 
+- Supabase 區域：dev 建立時誤選 Mumbai，專案建立後不能改區域；dev 只供開發，維持不動。prod 建立時選 **Northeast Asia (Tokyo)**，離台灣較近
+- Supabase 方案：
+  - 8.7、8.8 期間 prod 用免費方案（免費方案最多 2 個專案：dev + prod）
+  - M9 試營運前把 prod 升級為 Pro（約 US$25／月；以官方價格為準）。原因：免費專案一週沒有使用會被暫停，期間 App、推播、排程都停；免費方案沒有每日備份。升級是在原專案切換，網址、資料、App 都不用改
+  - 計費以組織為單位：prod 放在另一個組織升級 Pro，dev 留在原本的免費組織，避免 dev 也開始計費
 - Firebase 只有一個專案 `anybooking`，裡面依 flavor 註冊不同 App（dev 的 package name 加 `.dev`），Firebase 專案 ID `anybooking-eee7b`。Android 設定檔 `google-services.json` 放在 `app/android/app/src/<flavor>/`（不進版控）
 
 - Supabase URL / publishable key（新版 Supabase 對 anon key 的名稱）以 `--dart-define-from-file=env/<檔名>.json` 傳入，env 檔不進版控，提供 `env/example.json`
