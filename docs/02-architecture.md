@@ -211,9 +211,9 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
   | `account_deleted` | 刪除帳號成功 | — |
 
 - **使用者識別**：登入後以 Supabase 使用者 UUID 設定 Crashlytics 的 user identifier 與 Analytics 的 user ID，登出時清除；不送 Email、名稱、電話
-- **收集時機**：debug build（`flutter run` 預設）不收集，避免開發中的錯誤混入；profile／release build 收集。dev 與 prod 是 Firebase 裡不同的 App，資料分開
+- **收集時機**：所有 build（debug、profile、release）都收集，依 flavor 送到 Firebase 專案 `anybooking-eee7b` 裡不同的 App，資料不會混在一起：dev（`com.jc7003.anybooking.dev`）→ App「anybooking.dev」；prod（`com.jc7003.anybooking`）→ App「anybooking」。分流由 `google-services.json` 依 package name 自動決定。debug build 的錯誤同時照常印在主控台
 - 程式集中在 `core/telemetry/`（介面 + Firebase 實作），ViewModel 透過 provider 呼叫，測試用假的實作；Firebase 初始化失敗時一律不做事，不影響 App
-- **測試當機**：非 prod 環境在 S07 最下方顯示「傳送測試當機」，用 release build 執行後點擊，到 Firebase Console → Crashlytics 確認
+- **測試當機**：非 prod 環境在 S07 最下方顯示「傳送測試當機」，點擊後 App 關閉，重新開啟時上傳，到 Firebase Console → Crashlytics（App 選 anybooking.dev）確認
 - iOS 的 dSYM 上傳設定延後到申請 Apple Developer 之後
 - 上架前：隱私權政策（8.1）與 Google Play「資料安全性」表單（8.8）要聲明收集「當機紀錄、診斷資料、App 互動」，用途為分析與除錯，不與第三方分享、不用於廣告
 
