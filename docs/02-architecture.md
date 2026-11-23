@@ -242,3 +242,17 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 - 上線：在 `main` 確認後執行 `git push origin main:master`，讓 `master` 快轉到 `main`；只在使用者要求上線時執行，不 force push
 - `master` 不直接 commit；萬一需要緊急修正，也先 commit 到 `main` 再推到 `master`
 
+## 12. App 圖示、啟動畫面與商店素材
+
+- 設計與網站圖示（`web/assets/icon.svg`）相同：月曆加打勾，白色圖形、主色 `#2F6F73` 底
+- 所有圖片由 `tool/brand/generate.py`（Python + Pillow）產生，改設計只要改腳本重跑；不使用額外的 Flutter 套件
+- Android 圖示
+  - 自適應圖示（Android 8+）：`mipmap-anydpi-v26/ic_launcher.xml`，前景白色圖形（在 108dp 中的 66dp 安全範圍內）、背景色 `@color/ic_launcher_background`，含單色圖示（Android 13 主題圖示）
+  - Android 7 以下使用 `mipmap-*/ic_launcher.png`
+  - **dev flavor 背景改為橘色 `#C2671F`**（`src/dev/res` 覆蓋背景色與舊版圖示），同一支手機裝兩個版本時容易分辨
+- 啟動畫面：主色底、中間白色圖形，淺色與深色模式相同
+  - Android 12+：系統啟動畫面（`values-v31`、`values-night-v31` 的 `windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`）
+  - Android 11 以下：`launch_background.xml`（底色 + 置中圖形）
+- iOS：先更新 `AppIcon`（不含透明度）；啟動畫面延後到申請 Apple Developer 之後
+- Google Play 素材放在 `store/google-play/`：512×512 圖示、1024×500 主題圖片、商店說明（`listing.md`）、手機截圖（`screenshots/`）
+
