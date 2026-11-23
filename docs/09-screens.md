@@ -12,7 +12,7 @@
 | S04 | 通知中心 | `/notifications` | 通知列表、全部標為已讀；入口是 C01／M02 AppBar 的鈴鐺（含未讀徽章，[07 §2.3](07-notifications-calendar.md)） |
 | S05 | 對話列表 | `/chats` | 依最後訊息時間排序，未讀圓點 |
 | S06 | 聊天室 | `/chats/:conversationId` | 見 [08 §1.7](08-chat-and-time-off.md) |
-| S07 | 設定 | `/settings` | 個人資料、通知、行事曆同步、切換為店家、隱私權政策、登出、刪除帳號 |
+| S07 | 設定 | `/settings` | 個人資料、通知、行事曆同步、切換為店家、隱私權政策、登出、刪除帳號；非 prod 另有「傳送測試當機」（[02 §9](02-architecture.md)） |
 | S08 | 行事曆同步設定 | `/settings/calendar` | 開關、選擇行事曆、限制說明 |
 | S09 | 刪除帳號 | `/settings/delete-account` | 說明影響、寄驗證碼、輸入驗證碼後永久刪除，見 §3.10 |
 | S10 | 個人資料 | `/settings/profile` | 大頭貼、名稱、電話、登入 Email（唯讀），見 §3.11 |

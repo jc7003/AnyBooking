@@ -133,6 +133,7 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | Google 登入 | `google_sign_in` |
 | QR Code | `qr_flutter` |
 | 開啟地圖導航、撥號 | `url_launcher` |
+| 當機回報、事件分析 | `firebase_crashlytics`、`firebase_analytics`（§9） |
 
 > 套件版本與 API 以 pub.dev 最新文件為準，加入前先確認仍有維護。
 
@@ -193,3 +194,26 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 - RPC 函式使用 `security definer`，函式內一律以 `auth.uid()` 驗證身分，並設定 `set search_path = public`
 - 每張表都必須啟用 RLS，沒有 policy 就等於全部拒絕
 - RLS 必須有 pgTAP 測試，例如「客人 A 不能讀取客人 B 的預約」
+
+## 9. 當機回報與事件分析
+
+- **Crashlytics**：記錄未處理的錯誤（`FlutterError.onError`、`PlatformDispatcher.onError`，視為當機），以及 Repository 轉成 `AppErrorCode.unknown` 的錯誤（非當機，方便找出沒預料到的後端錯誤）
+- **Analytics**：只記錄下列事件，不記錄畫面瀏覽，參數不含任何個人資料或 ID
+
+  | 事件 | 時機 | 參數 |
+  |---|---|---|
+  | `sign_up` | Email 驗證碼驗證成功 | `method`: `email` |
+  | `login` | 登入成功 | `method`: `email`／`google` |
+  | `booking_created` | 客人送出預約成功 | — |
+  | `booking_confirmed` | 店家確認預約 | — |
+  | `booking_cancelled` | 客人或店家取消預約 | `by`: `customer`／`merchant` |
+  | `shop_published` | 店家公開店家頁（建立流程或店家資料頁） | — |
+  | `account_deleted` | 刪除帳號成功 | — |
+
+- **使用者識別**：登入後以 Supabase 使用者 UUID 設定 Crashlytics 的 user identifier 與 Analytics 的 user ID，登出時清除；不送 Email、名稱、電話
+- **收集時機**：debug build（`flutter run` 預設）不收集，避免開發中的錯誤混入；profile／release build 收集。dev 與 prod 是 Firebase 裡不同的 App，資料分開
+- 程式集中在 `core/telemetry/`（介面 + Firebase 實作），ViewModel 透過 provider 呼叫，測試用假的實作；Firebase 初始化失敗時一律不做事，不影響 App
+- **測試當機**：非 prod 環境在 S07 最下方顯示「傳送測試當機」，用 release build 執行後點擊，到 Firebase Console → Crashlytics 確認
+- iOS 的 dSYM 上傳設定延後到申請 Apple Developer 之後
+- 上架前：隱私權政策（8.1）與 Google Play「資料安全性」表單（8.8）要聲明收集「當機紀錄、診斷資料、App 互動」，用途為分析與除錯，不與第三方分享、不用於廣告
+
