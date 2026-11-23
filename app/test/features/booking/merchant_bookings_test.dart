@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/time/clock.dart';
@@ -17,6 +18,7 @@ import 'package:anybooking/features/shop/domain/business_hours.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_booking_repository.dart';
 import '../../helpers/fake_business_hours_repository.dart';
@@ -27,6 +29,7 @@ DateTime tpe(int day, int hour, [int minute = 0]) =>
     DateTime.utc(2026, 11, day, hour - 8, minute);
 
 void main() {
+  late FakeTelemetry telemetry;
   group('merchant rules (docs/04 §2 T2/T3/T7/T9)', () {
     final b = testBooking('b', startsAt: tpe(13, 10), expiresAt: tpe(12, 21));
 
@@ -158,8 +161,10 @@ void main() {
             ])
             ..names = {'c1': '王小明', 'c2': '林小姐'}
             ..cancelActor = BookingActor.merchant;
+      telemetry = FakeTelemetry();
       container = ProviderContainer(
         overrides: [
+          telemetryProvider.overrideWithValue(telemetry),
           authRepositoryProvider.overrideWithValue(
             FakeAuthRepository(signedInAs: const AuthUser(id: 'u1')),
           ),
@@ -286,6 +291,7 @@ void main() {
         expect(await container.read(provider.notifier).cancel('  '), isFalse);
         expect(state().error, AppErrorCode.reasonRequired);
         expect(bookings.calls.where((c) => c.startsWith('cancel')), isEmpty);
+        expect(telemetry.events, isEmpty);
       });
 
       test('cancel with a reason reloads the booking', () async {
@@ -298,6 +304,15 @@ void main() {
         expect(state().booking.status, BookingStatus.cancelled);
         expect(state().booking.cancelledBy, BookingActor.merchant);
         expect(state().isBusy, isFalse);
+        expect(telemetry.events, ['booking_cancelled{by: merchant}']);
+      });
+
+      test('confirming a pending booking logs the event', () async {
+        final pending = merchantBookingDetailViewModelProvider('pending');
+        container.listen(pending, (_, _) {});
+        await container.read(pending.future);
+        expect(await container.read(pending.notifier).confirm(), isTrue);
+        expect(telemetry.events, ['booking_confirmed']);
       });
 
       test('mark no-show', () async {

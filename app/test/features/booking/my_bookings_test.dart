@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/launch/external_links.dart';
@@ -15,6 +16,7 @@ import 'package:anybooking/l10n/app_localizations_zh.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_booking_repository.dart';
 import '../../helpers/fake_chat_repository.dart';
@@ -24,6 +26,7 @@ import '../../helpers/fake_external_links.dart';
 final now = DateTime.utc(2026, 11, 13, 1);
 
 void main() {
+  late FakeTelemetry telemetry;
   group('booking rules (docs/04 §2, docs/09 §2.3)', () {
     test('customer can cancel active bookings before they start', () {
       final b = testBooking('b');
@@ -113,8 +116,10 @@ void main() {
       ]);
       links = FakeExternalLinks();
       chats = FakeChatRepository()..bookedShops = {'shop-1'};
+      telemetry = FakeTelemetry();
       container = ProviderContainer(
         overrides: [
+          telemetryProvider.overrideWithValue(telemetry),
           authRepositoryProvider.overrideWithValue(
             FakeAuthRepository(signedInAs: const AuthUser(id: 'u1')),
           ),
@@ -165,6 +170,7 @@ void main() {
 
         expect(await detail().cancel('  有事  '), isTrue);
         expect(bookings.calls, ['cancel:mine:有事']);
+        expect(telemetry.events, ['booking_cancelled{by: customer}']);
         expect(detailState().booking.status, BookingStatus.cancelled);
         expect(detailState().booking.shop?.name, '小明理髮');
 
@@ -190,6 +196,7 @@ void main() {
 
       expect(await detail().cancel(''), isFalse);
       expect(detailState().error, AppErrorCode.invalidState);
+      expect(telemetry.events, isEmpty);
       expect(detailState().booking.status, BookingStatus.rejected);
       expect(detailState().isBusy, isFalse);
     });

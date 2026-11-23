@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/time/clock.dart';
@@ -6,9 +7,11 @@ import 'package:anybooking/features/auth/ui/verify_email/verify_email_view_model
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   const email = 'new@test.dev';
   late FakeAuthRepository repository;
   late ProviderContainer container;
@@ -21,8 +24,10 @@ void main() {
   setUp(() {
     now = DateTime.utc(2026, 11, 16, 10);
     repository = FakeAuthRepository();
+    telemetry = FakeTelemetry();
     container = ProviderContainer(
       overrides: [
+        telemetryProvider.overrideWithValue(telemetry),
         authRepositoryProvider.overrideWithValue(repository),
         clockProvider.overrideWithValue(() => now),
       ],
@@ -45,6 +50,7 @@ void main() {
   test('correct code verifies and signs in', () async {
     await viewModel().submit('123456');
     expect(repository.calls, ['verify:$email:123456']);
+    expect(telemetry.events, ['sign_up{method: email}']);
     expect(repository.currentUser?.email, email);
     expect(state().isSubmitting, isFalse);
     expect(state().error, isNull);
@@ -59,6 +65,7 @@ void main() {
     await viewModel().submit('000000');
     expect(state().error, AppErrorCode.otpInvalid);
     expect(repository.currentUser, isNull);
+    expect(telemetry.events, isEmpty);
   });
 
   test('resend is ignored during the cooldown', () async {

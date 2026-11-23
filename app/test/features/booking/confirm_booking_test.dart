@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/time/clock.dart';
@@ -9,6 +10,7 @@ import 'package:anybooking/features/shop/data/shop_settings_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_booking_repository.dart';
 import '../../helpers/fake_service_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
@@ -16,6 +18,7 @@ import '../../helpers/fake_shop_settings_repository.dart';
 import '../../helpers/fake_slot_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   group('Booking json', () {
     test('parses snake_case columns, no_show and the embedded shop', () {
       final b = Booking.fromJson({
@@ -63,8 +66,10 @@ void main() {
 
     setUp(() {
       bookings = FakeBookingRepository();
+      telemetry = FakeTelemetry();
       container = ProviderContainer(
         overrides: [
+          telemetryProvider.overrideWithValue(telemetry),
           bookingRepositoryProvider.overrideWithValue(bookings),
           shopSettingsRepositoryProvider.overrideWithValue(
             FakeShopSettingsRepository(),
@@ -102,6 +107,7 @@ void main() {
       final booking = await notifier.submit('  第一次來  ');
       expect(booking?.startsAt, draft.slot.startsAt);
       expect(bookings.calls, ['create:第一次來']);
+      expect(telemetry.events, ['booking_created']);
 
       await notifier.submit('   ');
       expect(bookings.calls.last, 'create:-');
@@ -117,6 +123,7 @@ void main() {
       final s = container.read(provider).requireValue;
       expect(s.error, AppErrorCode.slotUnavailable);
       expect(s.isSubmitting, isFalse);
+      expect(telemetry.events, isEmpty);
     });
 
     test('slot errors return to the slot picker, network errors do not', () {

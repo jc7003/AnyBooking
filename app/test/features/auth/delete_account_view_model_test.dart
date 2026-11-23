@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/core/time/clock.dart';
@@ -7,9 +8,11 @@ import 'package:anybooking/features/auth/ui/delete_account/delete_account_view_m
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   late FakeAuthRepository repository;
   late ProviderContainer container;
   var now = DateTime.utc(2026, 11, 20, 10);
@@ -23,8 +26,10 @@ void main() {
     repository = FakeAuthRepository(
       signedInAs: const AuthUser(id: 'u1', email: 'u1@test.dev'),
     );
+    telemetry = FakeTelemetry();
     container = ProviderContainer(
       overrides: [
+        telemetryProvider.overrideWithValue(telemetry),
         authRepositoryProvider.overrideWithValue(repository),
         clockProvider.overrideWithValue(() => now),
       ],
@@ -71,6 +76,7 @@ void main() {
       'deleteAccount',
     ]);
     expect(repository.currentUser, isNull);
+    expect(telemetry.events, ['account_deleted']);
   });
 
   test(

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
@@ -10,16 +11,20 @@ import 'package:anybooking/features/shop/ui/profile/shop_profile_view_model.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   late FakeShopRepository shops;
   late ProviderContainer container;
 
   void createContainer() {
+    telemetry = FakeTelemetry();
     container = ProviderContainer(
       overrides: [
+        telemetryProvider.overrideWithValue(telemetry),
         authRepositoryProvider.overrideWithValue(
           FakeAuthRepository(signedInAs: const AuthUser(id: 'u1')),
         ),
@@ -126,6 +131,7 @@ void main() {
       expect(state().shop.isPublished, isFalse);
       expect(state().publishBlockedBy?.hasBusinessHours, isFalse);
       expect(shops.calls, isNot(contains('publish:true')));
+      expect(telemetry.events, isEmpty);
     });
 
     test('publishes when requirements are met', () async {
@@ -137,6 +143,7 @@ void main() {
       await viewModel().setPublished(true);
       expect(state().shop.isPublished, isTrue);
       expect(state().publishBlockedBy, isNull);
+      expect(telemetry.events, ['shop_published']);
     });
   });
 

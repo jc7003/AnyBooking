@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
@@ -5,9 +6,11 @@ import 'package:anybooking/features/auth/ui/login/login_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   late FakeAuthRepository repository;
   late ProviderContainer container;
 
@@ -16,8 +19,12 @@ void main() {
 
   setUp(() {
     repository = FakeAuthRepository();
+    telemetry = FakeTelemetry();
     container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        telemetryProvider.overrideWithValue(telemetry),
+        authRepositoryProvider.overrideWithValue(repository),
+      ],
     );
     // 保持 autoDispose 的 ViewModel 存活
     container.listen(loginViewModelProvider, (_, _) {});
@@ -40,12 +47,14 @@ void main() {
     expect(repository.currentUser?.id, 'google-user');
     expect(state().isSubmitting, isFalse);
     expect(state().error, isNull);
+    expect(telemetry.events, ['login{method: google}']);
   });
 
   test('cancelling google sign-in shows no error', () async {
     repository.googleCancels = true;
     await viewModel().signInWithGoogle();
     expect(repository.currentUser, isNull);
+    expect(telemetry.events, isEmpty);
     expect(state().error, isNull);
     expect(state().isSubmitting, isFalse);
   });
@@ -69,6 +78,7 @@ void main() {
   test('signs in with trimmed email', () async {
     await viewModel().submit(email: '  a@test.dev ', password: 'password123');
     expect(repository.calls, ['signIn:a@test.dev']);
+    expect(telemetry.events, ['login{method: email}']);
     expect(repository.currentUser?.email, 'a@test.dev');
     expect(state().isSubmitting, isFalse);
     expect(state().error, isNull);
@@ -80,6 +90,7 @@ void main() {
     expect(state().error, AppErrorCode.invalidCredentials);
     expect(state().isSubmitting, isFalse);
     expect(repository.currentUser, isNull);
+    expect(telemetry.events, isEmpty);
   });
 
   test('toggleMode switches to sign-up and clears errors', () async {

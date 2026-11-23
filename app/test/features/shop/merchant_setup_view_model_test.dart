@@ -1,3 +1,4 @@
+import 'package:anybooking/core/telemetry/telemetry.dart';
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
@@ -8,16 +9,20 @@ import 'package:anybooking/features/shop/ui/setup/merchant_setup_view_model.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fake_telemetry.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_shop_repository.dart';
 
 void main() {
+  late FakeTelemetry telemetry;
   late FakeShopRepository shops;
   late ProviderContainer container;
 
   void createContainer() {
+    telemetry = FakeTelemetry();
     container = ProviderContainer(
       overrides: [
+        telemetryProvider.overrideWithValue(telemetry),
         authRepositoryProvider.overrideWithValue(
           FakeAuthRepository(signedInAs: const AuthUser(id: 'u1')),
         ),
@@ -134,6 +139,7 @@ void main() {
       await viewModel().publish();
       expect(shops.calls, isNot(contains('publish:true')));
       expect(state().completed, isFalse);
+      expect(telemetry.events, isEmpty);
     });
 
     test('publishes when requirements are met', () async {
@@ -145,6 +151,7 @@ void main() {
       await viewModel().publish();
       expect(shops.calls, contains('publish:true'));
       expect(state().completed, isTrue);
+      expect(telemetry.events, ['shop_published']);
       expect(state().shop?.isPublished, isTrue);
     });
 
