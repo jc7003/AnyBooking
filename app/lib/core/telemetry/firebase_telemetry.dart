@@ -16,23 +16,25 @@ abstract final class TelemetrySetup {
   static Future<void> initialize({required bool firebaseReady}) async {
     if (!firebaseReady) return;
     try {
-      // debug build（flutter run）不收集，避免開發中的錯誤混入
-      const collect = !kDebugMode;
+      // 所有 build 都收集；dev／prod 依 package name 送到 Firebase 裡不同的 App
       final crashlytics = FirebaseCrashlytics.instance;
-      await crashlytics.setCrashlyticsCollectionEnabled(collect);
-      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(collect);
-      if (collect) {
-        // 未處理的錯誤視為當機
-        FlutterError.onError = crashlytics.recordFlutterFatalError;
-        PlatformDispatcher.instance.onError = (error, stack) {
-          unawaited(crashlytics.recordError(error, stack, fatal: true));
-          return true;
-        };
-        // 沒預料到的後端錯誤（AppErrorCode.unknown）記成非當機錯誤
-        AppException.onUnknown = (error, stack) => unawaited(
-          crashlytics.recordError(error, stack, reason: 'AppErrorCode.unknown'),
-        );
-      }
+      await crashlytics.setCrashlyticsCollectionEnabled(true);
+      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
+
+      // 未處理的錯誤視為當機；debug build 同時照常印在主控台
+      FlutterError.onError = (details) {
+        if (kDebugMode) FlutterError.presentError(details);
+        unawaited(crashlytics.recordFlutterFatalError(details));
+      };
+      PlatformDispatcher.instance.onError = (error, stack) {
+        if (kDebugMode) debugPrint('Uncaught error: $error\n$stack');
+        unawaited(crashlytics.recordError(error, stack, fatal: true));
+        return true;
+      };
+      // 沒預料到的後端錯誤（AppErrorCode.unknown）記成非當機錯誤
+      AppException.onUnknown = (error, stack) => unawaited(
+        crashlytics.recordError(error, stack, reason: 'AppErrorCode.unknown'),
+      );
       ready = true;
     } catch (e) {
       debugPrint('Telemetry setup failed: $e');
