@@ -1,5 +1,6 @@
 import 'package:anybooking/core/error/app_error_code.dart';
 import 'package:anybooking/core/error/app_exception.dart';
+import 'package:anybooking/core/launch/external_links.dart';
 import 'package:anybooking/features/auth/data/auth_repository.dart';
 import 'package:anybooking/features/auth/domain/auth_user.dart';
 import 'package:anybooking/features/settings/ui/settings/settings_view_model.dart';
@@ -14,6 +15,7 @@ import 'package:anybooking/features/shop/data/shop_repository.dart';
 
 import '../../helpers/fake_app_mode_repository.dart';
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_external_links.dart';
 import '../../helpers/fake_push.dart';
 import '../../helpers/fake_shop_repository.dart';
 
@@ -22,15 +24,18 @@ void main() {
   late FakeShopRepository shops;
   late FakeAppModeRepository modes;
   late FakeDeviceRepository devices;
+  late FakeExternalLinks links;
   late ProviderContainer container;
 
   setUp(() {
+    links = FakeExternalLinks();
     devices = FakeDeviceRepository();
     repository = FakeAuthRepository(signedInAs: const AuthUser(id: 'u1'));
     shops = FakeShopRepository();
     modes = FakeAppModeRepository();
     container = ProviderContainer(
       overrides: [
+        externalLinksProvider.overrideWithValue(links),
         authRepositoryProvider.overrideWithValue(repository),
         shopRepositoryProvider.overrideWithValue(shops),
         appModeRepositoryProvider.overrideWithValue(modes),
@@ -114,5 +119,14 @@ void main() {
       expect(await viewModel().switchToMerchant(), MerchantSwitchResult.failed);
       expect(container.read(settingsViewModelProvider), AppErrorCode.network);
     });
+  });
+
+  test('privacy policy and terms open the website (docs/09 §4)', () async {
+    await viewModel().openPrivacyPolicy();
+    await viewModel().openTerms();
+    expect(links.opened, [
+      'https://anybooking.page/privacy',
+      'https://anybooking.page/terms',
+    ]);
   });
 }

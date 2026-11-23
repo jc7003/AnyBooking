@@ -1205,4 +1205,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTestCrash => '傳送測試當機（開發版）';
+
+  @override
+  String get settingsTerms => '服務條款';
 }

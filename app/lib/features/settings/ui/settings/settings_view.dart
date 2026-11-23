@@ -12,7 +12,6 @@ import 'settings_view_model.dart';
 
 /// S07 設定（/settings）。依模式顯示「切換為店家／切換為客人」；
 /// 店家模式另有「店家管理」區塊（docs/09 §3.4）。
-/// 其他項目在之後的任務實作：隱私權政策（M8.1）。
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 
@@ -125,7 +124,21 @@ class SettingsView extends ConsumerWidget {
               key: const Key('settings.switchToMerchant'),
               onTap: () => _switchToMerchant(context, ref),
             ),
-          item(Icons.privacy_tip_outlined, l10n.settingsPrivacyPolicy),
+          item(
+            Icons.privacy_tip_outlined,
+            l10n.settingsPrivacyPolicy,
+            key: const Key('settings.privacy'),
+            onTap: () => ref
+                .read(settingsViewModelProvider.notifier)
+                .openPrivacyPolicy(),
+          ),
+          item(
+            Icons.description_outlined,
+            l10n.settingsTerms,
+            key: const Key('settings.terms'),
+            onTap: () =>
+                ref.read(settingsViewModelProvider.notifier).openTerms(),
+          ),
           if (merchant) ...[
             const Divider(),
             ListTile(

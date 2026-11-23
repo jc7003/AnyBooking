@@ -734,5 +734,6 @@
   "chatHideDeletedMessage": "對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。",
   "chatHideConfirm": "移除",
   "chatHidden": "已移除對話",
-  "settingsTestCrash": "傳送測試當機（開發版）"
+  "settingsTestCrash": "傳送測試當機（開發版）",
+  "settingsTerms": "服務條款"
 }

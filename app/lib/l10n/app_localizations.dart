@@ -2307,6 +2307,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'傳送測試當機（開發版）'**
   String get settingsTestCrash;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In zh, this message translates to:
+  /// **'服務條款'**
+  String get settingsTerms;
 }
 
 class _AppLocalizationsDelegate

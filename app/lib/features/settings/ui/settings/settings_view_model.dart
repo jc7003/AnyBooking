@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/launch/external_links.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../../mode/data/app_mode_repository.dart';
@@ -27,6 +28,13 @@ enum MerchantSwitchResult {
 class SettingsViewModel extends _$SettingsViewModel {
   @override
   AppErrorCode? build() => null;
+
+  /// 以瀏覽器開啟網站上的隱私權政策、服務條款（docs/09 §4）
+  Future<void> openPrivacyPolicy() =>
+      ref.read(externalLinksProvider).openWebPage(WebsiteLinks.privacy);
+
+  Future<void> openTerms() =>
+      ref.read(externalLinksProvider).openWebPage(WebsiteLinks.terms);
 
   /// 非 prod 的「傳送測試當機」（docs/02 §9）：App 會立即關閉
   void sendTestCrash() => ref.read(telemetryProvider).testCrash();

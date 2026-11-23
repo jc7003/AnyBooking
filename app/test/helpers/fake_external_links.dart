@@ -14,4 +14,10 @@ class FakeExternalLinks implements ExternalLinks {
     opened.add('tel:$phone');
     return true;
   }
+
+  @override
+  Future<bool> openWebPage(Uri uri) async {
+    opened.add(uri.toString());
+    return true;
+  }
 }

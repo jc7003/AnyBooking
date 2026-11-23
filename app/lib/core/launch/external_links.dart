@@ -10,6 +10,15 @@ abstract interface class ExternalLinks {
 
   /// 開啟撥號畫面；無法開啟時回傳 false
   Future<bool> dial(String phone);
+
+  /// 以瀏覽器開啟網頁；無法開啟時回傳 false
+  Future<bool> openWebPage(Uri uri);
+}
+
+/// 網站 anybooking.page 上的頁面（docs/09 §4）
+abstract final class WebsiteLinks {
+  static final privacy = Uri.https('anybooking.page', '/privacy');
+  static final terms = Uri.https('anybooking.page', '/terms');
 }
 
 class UrlLauncherLinks implements ExternalLinks {
@@ -24,6 +33,9 @@ class UrlLauncherLinks implements ExternalLinks {
   @override
   Future<bool> dial(String phone) =>
       _open(Uri(scheme: 'tel', path: phone.replaceAll(RegExp(r'[^\d+]'), '')));
+
+  @override
+  Future<bool> openWebPage(Uri uri) => _open(uri);
 
   static Future<bool> _open(Uri uri) async {
     try {
