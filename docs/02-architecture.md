@@ -188,7 +188,7 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | Edge Function | `supabase functions deploy send-push` |
 | Edge Function 密鑰 | `supabase secrets set FCM_SERVICE_ACCOUNT=... PUSH_WEBHOOK_SECRET=...`（本機放 `supabase/functions/.env`，範本 `.env.example`） |
 | 推播 trigger 設定 | 每個環境在 SQL Editor 執行一次 `vault.create_secret`：`send_push_url`、`send_push_secret`（[06 §10](06-backend-functions.md)）；本機由 `seed.sql` 設定 |
-| 網站 | push 到 main 時由 Cloudflare Pages 自動部署 |
+| 網站 | push 到 `master` 時由 Cloudflare Pages 自動部署到正式網站；push 到 `main` 只產生預覽網址（§10） |
 | App | 先 TestFlight / Google Play 封閉測試，之後再正式上架 |
 
 之後可以加 GitHub Actions：PR 時跑 `flutter analyze`、`flutter test`、`supabase test db`。
@@ -228,9 +228,17 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 - 不載入外部字型、分析或追蹤程式（網站本身不收集個人資料）；8.2 的店家分享頁才加入少量 JavaScript 查詢 Supabase
 - 網址結構：每頁一個資料夾（`web/privacy/index.html` → `/privacy`），`web/404.html` 為找不到頁面
 - `web/_headers`：安全性 header（`X-Content-Type-Options`、`Referrer-Policy`、禁止被嵌入 iframe）
-- 部署：Cloudflare Pages 連結 GitHub repo（Git integration），push 到 main 自動部署
-  - Production branch `main`、Root directory `web`、Build command 留空、Build output directory `/`
+- 部署：Cloudflare Pages 連結 GitHub repo（Git integration）
+  - Production branch **`master`**、Root directory `web`、Build command 留空、Build output directory `/`
+  - push 到 `main` 只產生預覽網址 `https://main.anybooking.pages.dev`，可以先確認再上線
   - Build watch paths 只包含 `web/*`，只改 App 時不會重新部署
   - 自訂網域 `anybooking.page`；`www.anybooking.page` 轉址到 `anybooking.page`
 - 隱私權政策與服務條款的內容以網站上的頁面為準，修改時更新頁面上的「最後更新日期」
+
+## 11. Branch
+
+- `main`：開發用，所有 commit 都先進 `main`
+- `master`：線上環境，Cloudflare Pages 的正式網站只從這裡部署
+- 上線：在 `main` 確認後執行 `git push origin main:master`，讓 `master` 快轉到 `main`；只在使用者要求上線時執行，不 force push
+- `master` 不直接 commit；萬一需要緊急修正，也先 commit 到 `main` 再推到 `master`
 

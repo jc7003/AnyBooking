@@ -68,6 +68,7 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 - 不要 commit 任何密鑰（`.env`、`google-services.json`、`GoogleService-Info.plist`、service account、`*.jks` keystore）
   - 例外：`app/android/key.properties`（keystore 密碼）依開發者決定進版控（見 `docs/02-architecture.md §6`）
 - 未經使用者同意，不要 `push --force`、不要改寫已推送的歷史
+- Branch：commit 一律在 `main`；`master` 是線上環境（正式網站由它部署），只在使用者要求上線時以 `git push origin main:master` 更新（`docs/02-architecture.md §11`）
 
 ## 資料庫（/supabase）
 
