@@ -23,6 +23,8 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.4.0" apply false
     // FCM：讀取 src/<flavor>/google-services.json
     id("com.google.gms.google-services") version "4.4.4" apply false
+    // Crashlytics：release build 上傳對照檔，讓當機紀錄對回原始碼位置
+    id("com.google.firebase.crashlytics") version "3.0.8" apply false
 }
 
 include(":app")
