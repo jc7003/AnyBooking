@@ -8,6 +8,7 @@ import '../features/notifications/data/push_registration.dart';
 import '../l10n/app_localizations.dart';
 import 'push_handler.dart';
 import 'router.dart';
+import 'telemetry_user_sync.dart';
 import 'theme.dart';
 
 /// 介面固定為繁體中文（台灣）。
@@ -24,6 +25,8 @@ class AnyBookingApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // 登入後註冊推播 token（docs/07 §2.1）
     ref.watch(pushRegistrationProvider);
+    // 當機回報與事件分析的使用者 ID（docs/02 §9）
+    ref.watch(telemetryUserSyncProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: !Env.isProd,

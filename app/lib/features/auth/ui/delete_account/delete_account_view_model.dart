@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../core/time/clock.dart';
 import '../../data/auth_repository.dart';
 import '../verify_email/verify_email_view_model.dart';
@@ -86,6 +87,7 @@ class DeleteAccountViewModel extends _$DeleteAccountViewModel {
         if (ref.mounted) state = state.copyWith(codeVerified: true);
       }
       await _repository.deleteAccount();
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.accountDeleted);
       if (ref.mounted) state = state.copyWith(isDeleting: false);
       return true;
     } on AppException catch (e) {

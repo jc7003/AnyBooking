@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../../mode/data/app_mode_repository.dart';
 import '../../../notifications/data/push_registration.dart';
@@ -26,6 +27,9 @@ enum MerchantSwitchResult {
 class SettingsViewModel extends _$SettingsViewModel {
   @override
   AppErrorCode? build() => null;
+
+  /// 非 prod 的「傳送測試當機」（docs/02 §9）：App 會立即關閉
+  void sendTestCrash() => ref.read(telemetryProvider).testCrash();
 
   Future<void> signOut() async {
     state = null;

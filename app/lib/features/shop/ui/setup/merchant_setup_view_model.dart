@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../auth/data/auth_repository.dart';
 import '../../data/shop_repository.dart';
 import '../../domain/shop.dart';
@@ -142,6 +143,7 @@ class MerchantSetupViewModel extends _$MerchantSetupViewModel {
       final updated = await ref
           .read(shopRepositoryProvider)
           .setPublished(shop.id, published: true);
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.shopPublished);
       if (!ref.mounted) return;
       ref.invalidate(myShopProvider);
       _emit(

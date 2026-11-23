@@ -2301,6 +2301,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'已移除對話'**
   String get chatHidden;
+
+  /// No description provided for @settingsTestCrash.
+  ///
+  /// In zh, this message translates to:
+  /// **'傳送測試當機（開發版）'**
+  String get settingsTestCrash;
 }
 
 class _AppLocalizationsDelegate

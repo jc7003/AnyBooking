@@ -30,8 +30,20 @@ class AppException implements Exception {
     'over_request_rate_limit': AppErrorCode.tooManyRequests,
   };
 
+  /// 轉成 [AppErrorCode.unknown] 的原始錯誤要回報到哪裡（Crashlytics，docs/02 §9）；
+  /// 啟動時設定，測試中為 null
+  static void Function(Object error, StackTrace stack)? onUnknown;
+
   /// 把 Supabase／網路等任何錯誤轉成 [AppException]。
   factory AppException.from(Object error) {
+    final result = _map(error);
+    if (result.code == AppErrorCode.unknown && error is! AppException) {
+      onUnknown?.call(error, StackTrace.current);
+    }
+    return result;
+  }
+
+  static AppException _map(Object error) {
     return switch (error) {
       AppException() => error,
       PostgrestException(code: businessRuleErrcode, :final message) =>

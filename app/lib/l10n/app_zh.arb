@@ -733,5 +733,6 @@
   "chatHideMessage": "移除後這個對話會從你的列表隱藏，對方傳來新訊息時會再出現。",
   "chatHideDeletedMessage": "對方已刪除帳號，移除後對話紀錄會永久刪除，無法復原。",
   "chatHideConfirm": "移除",
-  "chatHidden": "已移除對話"
+  "chatHidden": "已移除對話",
+  "settingsTestCrash": "傳送測試當機（開發版）"
 }

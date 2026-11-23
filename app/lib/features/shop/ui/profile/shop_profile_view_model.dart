@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../data/shop_repository.dart';
 import '../../domain/shop.dart';
 
@@ -124,6 +125,9 @@ class ShopProfileViewModel extends _$ShopProfileViewModel {
         current.shop.id,
         published: published,
       );
+      if (published) {
+        ref.read(telemetryProvider).logEvent(AnalyticsEvent.shopPublished);
+      }
       if (!ref.mounted) return;
       ref.invalidate(myShopProvider);
       _emit(current.copyWith(shop: shop, isSaving: false));

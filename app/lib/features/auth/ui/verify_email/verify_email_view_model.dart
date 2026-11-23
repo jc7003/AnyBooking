@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../core/time/clock.dart';
 import '../../data/auth_repository.dart';
 
@@ -49,6 +50,9 @@ class VerifyEmailViewModel extends _$VerifyEmailViewModel {
       await ref
           .read(authRepositoryProvider)
           .verifySignUpCode(email: email, code: code);
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.signUp, {
+        'method': 'email',
+      });
       if (!ref.mounted) return;
       state = state.copyWith(isSubmitting: false);
     } on AppException catch (e) {

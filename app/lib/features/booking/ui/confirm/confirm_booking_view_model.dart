@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../core/time/clock.dart';
 import '../../../shop/data/shop_settings_repository.dart';
 import '../../data/booking_repository.dart';
@@ -74,6 +75,7 @@ class ConfirmBookingViewModel extends _$ConfirmBookingViewModel {
             startsAt: current.draft.slot.startsAt,
             note: trimmed.isEmpty ? null : trimmed,
           );
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.bookingCreated);
       if (ref.mounted) state = AsyncData(current);
       return booking;
     } on AppException catch (e) {

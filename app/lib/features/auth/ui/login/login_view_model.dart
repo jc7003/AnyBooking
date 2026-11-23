@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../data/auth_repository.dart';
 
 part 'login_view_model.freezed.dart';
@@ -61,7 +62,14 @@ class LoginViewModel extends _$LoginViewModel {
     );
     try {
       // 使用者取消時回傳 false：回到原畫面，不顯示錯誤
-      await ref.read(authRepositoryProvider).signInWithGoogle();
+      final signedIn = await ref
+          .read(authRepositoryProvider)
+          .signInWithGoogle();
+      if (signedIn) {
+        ref.read(telemetryProvider).logEvent(AnalyticsEvent.login, {
+          'method': 'google',
+        });
+      }
       if (!ref.mounted) return;
       state = state.copyWith(isSubmitting: false);
     } on AppException catch (e) {
@@ -126,6 +134,9 @@ class LoginViewModel extends _$LoginViewModel {
     final repository = ref.read(authRepositoryProvider);
     try {
       await repository.signIn(email: email, password: password);
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.login, {
+        'method': 'email',
+      });
       return false;
     } on AppException catch (e) {
       if (e.code != AppErrorCode.emailNotConfirmed) rethrow;

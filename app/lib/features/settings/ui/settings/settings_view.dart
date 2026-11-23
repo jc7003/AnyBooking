@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 
+import '../../../../core/config/env.dart';
 import '../../../../core/error/error_messages.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../mode/data/app_mode_repository.dart';
@@ -189,6 +190,15 @@ class SettingsView extends ConsumerWidget {
             ),
             onTap: () => context.push(Routes.settingsDeleteAccount),
           ),
+          // 只在非 prod 顯示：用 release build 確認 Crashlytics 有收到
+          if (!Env.isProd)
+            ListTile(
+              key: const Key('settings.testCrash'),
+              leading: const Icon(Icons.bug_report_outlined),
+              title: Text(l10n.settingsTestCrash),
+              onTap: () =>
+                  ref.read(settingsViewModelProvider.notifier).sendTestCrash(),
+            ),
         ],
       ),
     );

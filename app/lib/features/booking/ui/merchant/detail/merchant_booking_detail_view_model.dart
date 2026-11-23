@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/error/app_error_code.dart';
 import '../../../../../core/error/app_exception.dart';
+import '../../../../../core/telemetry/telemetry.dart';
 import '../../../../chat/data/chat_repository.dart';
 import '../../../data/booking_realtime.dart';
 import '../../../data/booking_repository.dart';
@@ -71,7 +72,10 @@ class MerchantBookingDetailViewModel extends _$MerchantBookingDetailViewModel {
     }
   }
 
-  Future<bool> confirm() => _run(() => _repository.confirm(bookingId));
+  Future<bool> confirm() => _run(
+    () => _repository.confirm(bookingId),
+    event: AnalyticsEvent.bookingConfirmed,
+  );
 
   Future<bool> reject(String reason) =>
       _run(() => _repository.reject(bookingId, reason: _optional(reason)));
@@ -86,7 +90,11 @@ class MerchantBookingDetailViewModel extends _$MerchantBookingDetailViewModel {
       }
       return false;
     }
-    return _run(() => _repository.cancel(bookingId, reason: trimmed));
+    return _run(
+      () => _repository.cancel(bookingId, reason: trimmed),
+      event: AnalyticsEvent.bookingCancelled,
+      parameters: const {'by': 'merchant'},
+    );
   }
 
   Future<bool> markNoShow() => _run(() => _repository.markNoShow(bookingId));
@@ -97,13 +105,21 @@ class MerchantBookingDetailViewModel extends _$MerchantBookingDetailViewModel {
   }
 
   /// 成功或失敗都重新讀取（INVALID_STATE 代表狀態已被別人或系統改變）
-  Future<bool> _run(Future<Booking> Function() action) async {
+  /// [event]：成功時記錄的分析事件（docs/02 §9）
+  Future<bool> _run(
+    Future<Booking> Function() action, {
+    AnalyticsEvent? event,
+    Map<String, String> parameters = const {},
+  }) async {
     final current = state.value;
     if (current == null || current.isBusy) return false;
     state = AsyncData(current.copyWith(isBusy: true, error: null));
     AppErrorCode? error;
     try {
       await action();
+      if (event != null) {
+        ref.read(telemetryProvider).logEvent(event, parameters);
+      }
     } on AppException catch (e) {
       error = e.code;
     }

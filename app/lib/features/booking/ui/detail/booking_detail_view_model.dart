@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/error/app_error_code.dart';
 import '../../../../core/error/app_exception.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../core/launch/external_links.dart';
 import '../../../calendar_sync/data/calendar_sync_controller.dart';
 import '../../../chat/data/chat_repository.dart';
@@ -54,6 +55,9 @@ class BookingDetailViewModel extends _$BookingDetailViewModel {
         bookingId,
         reason: trimmed.isEmpty ? null : trimmed,
       );
+      ref.read(telemetryProvider).logEvent(AnalyticsEvent.bookingCancelled, {
+        'by': 'customer',
+      });
       // RPC 回傳的預約沒有店家資料，沿用原本的
       _done(
         current.copyWith(booking: updated.copyWith(shop: current.booking.shop)),

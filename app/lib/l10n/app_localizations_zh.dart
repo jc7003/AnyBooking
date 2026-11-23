@@ -1202,4 +1202,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatHidden => '已移除對話';
+
+  @override
+  String get settingsTestCrash => '傳送測試當機（開發版）';
 }
