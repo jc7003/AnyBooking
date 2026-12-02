@@ -225,7 +225,8 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 ## 10. 網站（/web）
 
 - 純 HTML／CSS，不使用框架、沒有建置步驟；共用樣式 `web/assets/site.css`，配色與 App 主色（`#2F6F73`）一致
-- 不載入外部字型、分析或追蹤程式（網站本身不收集個人資料）；8.2 的店家分享頁才加入少量 JavaScript 查詢 Supabase
+- 不載入外部字型、分析或追蹤程式（網站本身不收集個人資料）；8.2 的店家分享頁才加入少量 JavaScript 查詢 Supabase（[09 §4.1](09-screens.md)）
+- Supabase 連線設定放在 `web/assets/config.js`（URL 與 publishable key；這把 key 本來就公開在前端，權限由 RLS 控制）。目前指向 dev，**8.7 建立 prod 後改成 prod**
 - 網址結構：每頁一個資料夾（`web/privacy/index.html` → `/privacy`），`web/404.html` 為找不到頁面
 - `web/_headers`：安全性 header（`X-Content-Type-Options`、`Referrer-Policy`、禁止被嵌入 iframe）
 - 部署：Cloudflare Pages 連結 GitHub repo（Git integration）

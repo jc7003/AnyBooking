@@ -276,3 +276,22 @@
 | `/.well-known/assetlinks.json` | Android App Links |
 
 `/s/:shareCode` 需要讀取店家資料：可以在頁面上以 anon key 直接查詢 Supabase（店家公開資料本來就允許讀取），不需要另外的後端。
+
+### 4.1 店家分享頁 `/s/:shareCode`（8.2）
+
+- 檔案 `web/s/index.html`；`web/_redirects` 把 `/s/*` 改寫（200）到這個檔案，網址不變
+- 頁面上的 JavaScript 從網址取出分享碼（8 碼小寫英數，格式不符直接顯示「找不到」），以 publishable key 查詢 `shops`（`share_code`、`is_published = true`）與其上架中的 `services`；RLS 本來就只讓匿名讀到已公開的店家與上架中的服務
+- 顯示：封面照（有才顯示）、店名、介紹、地址、服務列表（名稱、時長、價格；價格有填才顯示，[11 Q5](11-open-questions.md)）
+- 按鈕：
+  - **[在 App 中開啟]**：Android 用 intent 網址 `intent://anybooking.page/s/<code>#Intent;scheme=https;package=com.jc7003.anybooking;S.browser_fallback_url=<Google Play 網址>;end`，已安裝就開啟 App 的店家頁，沒安裝就轉到 Google Play；其他裝置隱藏此按鈕
+  - **下載**：上架前與首頁相同，顯示「Google Play 即將推出」
+- 讀取中顯示「載入中…」；找不到、未公開、讀取失敗顯示「找不到這家店」與回首頁連結；沒有 JavaScript 時顯示提示
+- `<meta name="robots" content="noindex">`：內容由 JavaScript 載入，不讓搜尋引擎收錄空殼；OG 標籤使用固定文字（「在 AnyBooking 預約」），之後需要依店家顯示預覽再考慮 Cloudflare Pages Functions
+- 已安裝 App 的人點連結會直接開啟 App（Android App Links），不會看到這頁；App 端的處理在 8.3
+
+### 4.2 Deep link 驗證檔
+
+- `/.well-known/assetlinks.json`：`com.jc7003.anybooking` 與 `com.jc7003.anybooking.dev` 兩個 package，填上傳金鑰（`app/android/keystore.jks`）的 SHA-256 指紋
+  - 上架後 Google Play 會以「應用程式簽署金鑰」重新簽章，**8.8 上傳後要把 Play Console 顯示的 SHA-256 加進同一個陣列**，否則從 Play 安裝的 App 無法驗證
+- `/.well-known/apple-app-site-association`：需要 Apple Developer 的 Team ID，延後到申請 Apple Developer 之後
+- `web/_headers` 讓 `/.well-known/*` 回應 `Content-Type: application/json`
