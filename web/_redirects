@@ -1,0 +1,2 @@
+# 店家分享頁：/s/<share_code> 一律回應 /s/index.html，網址不變（docs/09 §4.1）
+/s/*  /s/index.html  200
