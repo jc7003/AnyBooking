@@ -38,3 +38,6 @@ app/env/*.json
 
 # 開發者個人參考檔，不進版控
 /import_files/
+
+# Python 快取（.claude/hooks、tool/ 的腳本）
+__pycache__/
