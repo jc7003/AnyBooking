@@ -49,6 +49,15 @@ class FakeExploreRepository implements ExploreRepository {
   }
 
   @override
+  Future<Shop?> fetchShopByShareCode(String shareCode) async {
+    _throwIfNeeded();
+    for (final s in shops) {
+      if (s.shareCode == shareCode && s.isPublished) return s;
+    }
+    return null;
+  }
+
+  @override
   Future<List<Service>> fetchActiveServices(String shopId) async {
     _throwIfNeeded();
     return [

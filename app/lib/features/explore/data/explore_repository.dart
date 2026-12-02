@@ -17,6 +17,9 @@ abstract interface class ExploreRepository {
   /// 已公開的店家；不存在或未公開時為 null
   Future<Shop?> fetchShop(String shopId);
 
+  /// 以分享碼查詢已公開的店家（分享連結 /s/:shareCode，docs/09 §4.3）；不存在或未公開時為 null
+  Future<Shop?> fetchShopByShareCode(String shareCode);
+
   /// 上架中的服務，依店家排序
   Future<List<Service>> fetchActiveServices(String shopId);
 
@@ -55,6 +58,18 @@ class SupabaseExploreRepository implements ExploreRepository {
         .from('shops')
         .select(_shopColumns)
         .eq('id', shopId)
+        // 店家本人也讀得到自己未公開的店，這裡只要公開的
+        .eq('is_published', true)
+        .maybeSingle();
+    return row == null ? null : Shop.fromJson(row);
+  });
+
+  @override
+  Future<Shop?> fetchShopByShareCode(String shareCode) => _guard(() async {
+    final row = await _client
+        .from('shops')
+        .select(_shopColumns)
+        .eq('share_code', shareCode)
         // 店家本人也讀得到自己未公開的店，這裡只要公開的
         .eq('is_published', true)
         .maybeSingle();
