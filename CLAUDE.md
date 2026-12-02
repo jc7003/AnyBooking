@@ -86,16 +86,8 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 
 ## Flutter（/app）
 
-- 架構：**MVVM**（見 `docs/02-architecture.md §4.1`），feature-first：`features/<name>/{data,domain,ui/<畫面>}`
-  - View（`*_view.dart`）只顯示狀態與轉發操作；ViewModel（`*_view_model.dart`）不碰 `BuildContext`；Supabase 只在 Repository
-- 狀態管理：Riverpod；ViewModel 用 `@riverpod` 的 `Notifier`／`AsyncNotifier`
-- Model：`freezed` + `json_serializable`
-- 路由：go_router，路由路徑以 `docs/09-screens.md` 為準
-- 所有 Supabase 呼叫都放在 repository，畫面不要直接呼叫 Supabase
-- 介面文字一律繁體中文（zh-TW），集中管理，不要散落在 widget 中
-- 時間顯示一律轉成店家時區，格式 `M/d（E）HH:mm`
-- 推播只是提示，進入畫面時一律重新查詢資料
-- 業務邏輯（範例文字計算、行事曆同步）與 ViewModel 要有單元測試（以假 Repository 測）
+- **寫 `/app` 的程式前，先載入 `flutter-dev` skill**（`.claude/skills/flutter-dev/`）：MVVM 分層、Repository／ViewModel／View 寫法、測試方式與新功能骨架
+- 介面文字一律繁體中文（zh-TW），集中在 `lib/l10n/app_zh.arb`；時間顯示一律轉成店家時區，格式 `M/d（E）HH:mm`
 
 ## 安全
 
