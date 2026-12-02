@@ -4,7 +4,9 @@
 | 操作 | 需要的 skill |
 |---|---|
 | Edit／Write／MultiEdit 一個 .dart 檔 | flutter-dev |
+| Edit／Write／MultiEdit `supabase/` 底下的檔案 | supabase-dev |
 | Bash 執行 git commit 或 git push | git-workflow |
+| Bash 執行 supabase CLI | supabase-dev |
 
 Claude Code 從 stdin 傳入工具呼叫的 JSON。需要的 skill 不在 session 紀錄（transcript）中，
 就擋下這次操作，並告訴 Claude 先載入。其他情況一律放行（exit 0、不輸出）。
@@ -18,6 +20,9 @@ import sys
 GIT_WRITE = re.compile(
     r"(?:^|[;&|(\n])\s*git\s+(?:-\S+\s+\S+\s+)*(?:commit|push)\b", re.MULTILINE
 )
+# supabase CLI，同樣只認指令位置
+SUPABASE_CLI = re.compile(r"(?:^|[;&|(\n])\s*supabase\s", re.MULTILINE)
+PROJECT_SUPABASE = re.compile(r"(?:^|/)supabase/")
 
 
 def required_skill(data: dict) -> tuple[str, str] | None:
@@ -27,9 +32,14 @@ def required_skill(data: dict) -> tuple[str, str] | None:
     if tool == "Bash":
         if GIT_WRITE.search(tool_input.get("command") or ""):
             return "git-workflow", "執行 git commit／push 之前"
+        if SUPABASE_CLI.search(tool_input.get("command") or ""):
+            return "supabase-dev", "執行 supabase CLI 之前"
         return None
-    if (tool_input.get("file_path") or "").endswith(".dart"):
+    path = tool_input.get("file_path") or ""
+    if path.endswith(".dart"):
         return "flutter-dev", "修改 .dart 檔之前"
+    if PROJECT_SUPABASE.search(path) and "/.claude/" not in path:
+        return "supabase-dev", "修改 supabase/ 底下的檔案之前"
     return None
 
 
