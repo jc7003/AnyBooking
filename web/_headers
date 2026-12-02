@@ -4,3 +4,7 @@
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/.well-known/*
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

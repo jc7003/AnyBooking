@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jc7003.anybooking",
+      "sha256_cert_fingerprints": [
+        "F2:8D:AD:5A:D9:F1:A7:AB:D6:D1:02:51:87:09:3B:2E:76:D3:B8:BE:05:C0:66:68:B0:4F:89:B8:CB:47:1C:A6"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jc7003.anybooking.dev",
+      "sha256_cert_fingerprints": [
+        "F2:8D:AD:5A:D9:F1:A7:AB:D6:D1:02:51:87:09:3B:2E:76:D3:B8:BE:05:C0:66:68:B0:4F:89:B8:CB:47:1C:A6"
+      ]
+    }
+  }
+]
