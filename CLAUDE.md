@@ -61,17 +61,8 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 
 ## 資料庫（/supabase）
 
-- **只新增 migration，不修改已套用的 migration 檔**。要修正就寫一個新的 migration
-- 檔名：`supabase migration new <snake_case_name>`
-- 每張新表都要 `enable row level security`，並同時加上 policy
-- 有商業規則的寫入只能經由 RPC（見 `docs/02-architecture.md §2`）
-- RPC：`security definer` + `set search_path = public`，開頭檢查 `auth.uid()`
-- 錯誤用 `docs/06-backend-functions.md §1` 的錯誤碼，不要自創
-- 時間一律 `timestamptz`；「日期」以店家時區計算
-- 區間一律左閉右開 `[start, end)`
-- **RPC 與 RLS 一定要有 pgTAP 測試**（`supabase/tests/`），執行 `supabase test db`
-- 時段與預約邏輯：`docs/05-slot-algorithm.md §3` 的每個案例都要有對應的測試，測試名稱標上案例編號（例如 `B3`）
-- 測試中的「現在時間」要可以注入：內部函式接受 `p_now timestamptz default now()` 參數
+- **修改 `supabase/` 底下任何檔案、或執行 supabase CLI 之前，必須先載入 `supabase-dev` skill**（`.claude/skills/supabase-dev/`；hook 會檢查）：migration、RLS 與 GRANT、RPC 兩層函式、錯誤碼、時間、pgTAP、cron、Edge Function、雲端操作
+- 最重要的三條：只新增 migration，不修改已套用的；有商業規則的寫入只能經由 RPC，RPC 與 RLS 一定要有 pgTAP 測試；supabase CLI 一律加 `</dev/null`，雲端操作先問使用者
 
 ## Flutter（/app）
 
