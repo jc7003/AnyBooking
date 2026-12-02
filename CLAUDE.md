@@ -86,7 +86,7 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 
 ## Flutter（/app）
 
-- **寫 `/app` 的程式前，先載入 `flutter-dev` skill**（`.claude/skills/flutter-dev/`）：MVVM 分層、Repository／ViewModel／View 寫法、測試方式與新功能骨架
+- **新增或修改任何 `.dart` 檔案之前，必須先載入 `flutter-dev` skill**（`.claude/skills/flutter-dev/`；hook 會檢查，沒載入會被擋下）：MVVM 分層、Repository／ViewModel／View 寫法、測試方式與新功能骨架
 - 介面文字一律繁體中文（zh-TW），集中在 `lib/l10n/app_zh.arb`；時間顯示一律轉成店家時區，格式 `M/d（E）HH:mm`
 
 ## 安全

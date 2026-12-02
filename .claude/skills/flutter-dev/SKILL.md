@@ -1,6 +1,6 @@
 ---
 name: flutter-dev
-description: AnyBooking App（/app）的 Flutter 寫法與架構慣例：MVVM 分層、Repository、ViewModel、View、freezed Model、文字、時間、測試。在 /app 新增或修改 Dart 程式（畫面、ViewModel、Repository、Model、測試）之前使用。
+description: AnyBooking App（/app）的 Flutter 寫法與架構慣例：MVVM 分層、Repository、ViewModel、View、freezed Model、文字、時間、測試。新增或修改任何 .dart 檔案之前必須使用（含測試與小修正）。
 ---
 
 # AnyBooking Flutter 慣例
