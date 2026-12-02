@@ -10,12 +10,14 @@ import '../features/notifications/domain/push_message.dart';
 import '../features/notifications/domain/push_route.dart';
 import '../l10n/app_localizations.dart';
 import 'open_route.dart';
+import 'pending_route.dart';
 import 'router.dart';
 
 /// 收到推播時的行為（docs/07 §2.2）：
 /// - 前景：App 內橫幅（SnackBar），按「查看」開啟相關畫面（已經在該畫面時不顯示）
 /// - 背景點擊通知、冷啟動點擊通知：開啟 `data.route`
-/// 冷啟動時路由還在啟動頁／登入頁，先記下目的地，進入主畫面後再開啟。
+/// 冷啟動時路由還在啟動頁／登入頁，先記下目的地（[pendingRouteProvider]），進入主畫面後再開啟。
+/// 分享連結（docs/09 §4.3）也用同一個機制開啟。
 class PushHandler extends ConsumerStatefulWidget {
   const PushHandler({super.key, required this.child});
 
@@ -27,7 +29,6 @@ class PushHandler extends ConsumerStatefulWidget {
 
 class _PushHandlerState extends ConsumerState<PushHandler> {
   final _subscriptions = <StreamSubscription<PushMessage>>[];
-  String? _pending;
 
   late final GoRouter _router;
 
@@ -67,13 +68,14 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
   void _open(String? route) {
     final target = resolvePushRoute(route);
     if (target == null) return;
-    _pending = target;
+    ref.read(pendingRouteProvider).target = target;
     _flush();
   }
 
   /// 已登入且離開啟動流程後才開啟（否則 redirect 會把目的地蓋掉）
   void _flush() {
-    final target = _pending;
+    final pending = ref.read(pendingRouteProvider);
+    final target = pending.target;
     if (target == null) return;
     if (ref.read(authRepositoryProvider).currentUser == null) return;
     final configuration = _router.routerDelegate.currentConfiguration;
@@ -81,7 +83,7 @@ class _PushHandlerState extends ConsumerState<PushHandler> {
         _entryRoutes.contains(configuration.uri.path)) {
       return;
     }
-    _pending = null;
+    pending.target = null;
     // 不在 router 通知監聽者的過程中導航
     scheduleMicrotask(() {
       if (mounted) openAppRoute(_router, target);
