@@ -56,19 +56,8 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 
 ## Git 規則（必須遵守）
 
-- **每一個小變更就是一個 commit**。一個 commit 只做一件事，例如：一個 migration、一個 RPC 函式、一組測試、一個畫面、一個 bug 修正
-- 不要把不相關的修改混在同一個 commit
-- Commit message 使用 Conventional Commits，描述用英文：
-  - `feat(booking): add create_booking rpc`
-  - `test(slots): add cutoff edge cases`
-  - `fix(app): handle SLOT_UNAVAILABLE on confirm screen`
-  - `docs: ...`、`chore: ...`、`refactor: ...`、`ci: ...`
-  - scope：`db`、`rpc`、`cron`、`push`、`app`、`booking`、`slots`、`chat`、`calendar`、`web`、`auth`
-- commit 前要確認：測試通過、`flutter analyze` 無錯誤
-- 不要 commit 任何密鑰（`.env`、`google-services.json`、`GoogleService-Info.plist`、service account、`*.jks` keystore）
-  - 例外：`app/android/key.properties`（keystore 密碼）依開發者決定進版控（見 `docs/02-architecture.md §6`）
-- 未經使用者同意，不要 `push --force`、不要改寫已推送的歷史
-- Branch：commit 一律在 `main`；`master` 是線上環境（正式網站由它部署），只在使用者要求上線時以 `git push origin main:master` 更新（`docs/02-architecture.md §11`）
+- **執行 `git commit`／`git push` 之前，必須先載入 `git-workflow` skill**（`.claude/skills/git-workflow/`；hook 會檢查）：commit 粒度與訊息格式、commit 前檢查、不可 commit 的檔案、main／master 與上線
+- 最重要的三條：一個 commit 只做一件事；不 commit 任何密鑰（`app/android/key.properties` 例外，要進版控）；commit 一律在 `main`，`push` 與上線只在使用者要求時執行，不 force push
 
 ## 資料庫（/supabase）
 
@@ -86,7 +75,7 @@ supabase functions deploy delete-account   # 刪除帳號（需 Email 驗證碼�
 
 ## Flutter（/app）
 
-- **新增或修改任何 `.dart` 檔案之前，必須先載入 `flutter-dev` skill**（`.claude/skills/flutter-dev/`；hook 會檢查，沒載入會被擋下）：MVVM 分層、Repository／ViewModel／View 寫法、測試方式與新功能骨架
+- **新增或修改任何 `.dart` 檔案之前，必須先載入 `flutter-dev` skill**（`.claude/skills/flutter-dev/`；hook 會檢查）：MVVM 分層、Repository／ViewModel／View 寫法、測試方式與新功能骨架
 - 介面文字一律繁體中文（zh-TW），集中在 `lib/l10n/app_zh.arb`；時間顯示一律轉成店家時區，格式 `M/d（E）HH:mm`
 
 ## 安全
