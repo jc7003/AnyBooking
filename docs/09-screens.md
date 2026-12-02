@@ -287,7 +287,15 @@
   - **下載**：上架前與首頁相同，顯示「Google Play 即將推出」
 - 讀取中顯示「載入中…」；找不到、未公開、讀取失敗顯示「找不到這家店」與回首頁連結；沒有 JavaScript 時顯示提示
 - `<meta name="robots" content="noindex">`：內容由 JavaScript 載入，不讓搜尋引擎收錄空殼；OG 標籤使用固定文字（「在 AnyBooking 預約」），之後需要依店家顯示預覽再考慮 Cloudflare Pages Functions
-- 已安裝 App 的人點連結會直接開啟 App（Android App Links），不會看到這頁；App 端的處理在 8.3
+- 已安裝 App 的人點連結會直接開啟 App（Android App Links），不會看到這頁；App 端的處理在 8.3（§4.3）
+
+### 4.3 App 開啟分享連結（8.3）
+
+- Android：`MainActivity` 宣告 `autoVerify` 的 intent-filter（`https://anybooking.page`，`pathPrefix="/s/"`），dev／prod 兩個 flavor 都有，以 §4.2 的 `assetlinks.json` 驗證
+  - 網站的 [在 App 中開啟] 只指定正式版 package；dev 版用 `adb shell am start -a android.intent.action.VIEW -d <網址> com.jc7003.anybooking.dev` 或直接點連結測試
+- App 路由 `/s/:shareCode`：以分享碼查詢已公開的店家，找到後回到目前模式的首頁並開啟 C03 店家頁（返回時回到首頁）；找不到或未公開顯示「找不到這家店」與 [回到首頁]
+- 尚未登入、個人資料讀取中或尚未完成 S03 時：先記住這個連結，完成登入流程、進入首頁後再開啟（與推播開啟畫面的做法相同，[07 §2.2](07-notifications-calendar.md)）
+- 店家模式也可以開啟，看到的是客人視角的店家頁
 
 ### 4.2 Deep link 驗證檔
 
