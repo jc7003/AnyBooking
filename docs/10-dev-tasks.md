@@ -107,7 +107,7 @@
 | # | 任務 | 完成條件 |
 |---|---|---|
 | [x] 8.1 | `/web` 靜態網站：首頁、隱私權政策、服務條款 | 部署到 anybooking.page（2026-11-23 上線，`master` 部署） |
-| 8.2 | 店家分享頁 `/s/:shareCode` + deep link 驗證檔（[09 §4.1、§4.2](09-screens.md)） | 分享頁顯示店家與服務；`assetlinks.json` 通過 Google 的驗證 API |
+| [x] 8.2 | 店家分享頁 `/s/:shareCode` + deep link 驗證檔（[09 §4.1、§4.2](09-screens.md)） | 分享頁顯示店家與服務；`assetlinks.json` 通過 Google 的驗證 API（2026-12-02，dev／prod 兩個 package 皆 `linked`） |
 | 8.3 | App：deep link 處理（App Links intent-filter、`/s/:shareCode` → 店家頁）、M11 分享與 QR Code | 點連結可以直接開啟 App |
 | [x] 8.4 | 刪除帳號：`_delete_account` + Edge Function `delete-account`（需 Email 驗證碼，伺服器檢查 JWT `amr`）+ S09 | 刪除後對方看到「已刪除的使用者」；沒有剛驗證過驗證碼的 session 無法刪除（Android 已於 2026-11-23 通過） |
 | [x] 8.5 | Crashlytics、基本事件分析 | Android 測試當機已出現在 Firebase Crashlytics（2026-11-24） |
