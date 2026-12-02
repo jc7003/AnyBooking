@@ -1,2 +1,3 @@
-# 店家分享頁：/s/<share_code> 一律回應 /s/index.html，網址不變（docs/09 §4.1）
-/s/*  /s/index.html  200
+# 店家分享頁：/s/<share_code> 一律回應 /s/ 的頁面（web/s/index.html），網址不變（docs/09 §4.1）
+# 目標要寫 /s/ 而不是 /s/index.html：Cloudflare Pages 會把 /s/index.html 轉址到 /s/，改寫就會失敗
+/s/*  /s/  200
