@@ -39,6 +39,10 @@ abstract final class Routes {
   /// C03 店家頁
   static String shop(String shopId) => '/shops/$shopId';
 
+  /// 店家分享連結（`https://anybooking.page/s/<shareCode>`，docs/09 §4.3）
+  static const shareLinkPrefix = '/s/';
+  static String shareLink(String shareCode) => '$shareLinkPrefix$shareCode';
+
   /// C04 選擇時段
   static String bookSlot(String shopId, {required String serviceId}) => Uri(
     path: '/shops/$shopId/book',

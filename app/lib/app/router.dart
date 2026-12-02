@@ -10,6 +10,7 @@ import '../features/auth/ui/login/login_view.dart';
 import '../features/auth/ui/reset_password/reset_password_view.dart';
 import '../features/auth/ui/verify_email/verify_email_view.dart';
 import '../features/booking/domain/booking_draft.dart';
+import '../features/explore/ui/share_link/share_link_view.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
 import '../features/booking/ui/detail/booking_detail_view.dart';
 import '../features/booking/ui/merchant/detail/merchant_booking_detail_view.dart';
@@ -40,6 +41,7 @@ import '../features/shop/ui/setup/merchant_setup_view.dart';
 import '../features/time_off/ui/list/time_off_list_view.dart';
 import '../features/time_off/ui/new/new_time_off_view.dart';
 import 'app_shell.dart';
+import 'pending_route.dart';
 import 'routes.dart';
 import 'splash/splash_view.dart';
 
@@ -59,8 +61,10 @@ GoRouter router(Ref ref) {
   return GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: refresh,
-    redirect: (context, state) => _redirect(
+    redirect: (context, state) => appRedirect(
       location: state.matchedLocation,
+      // 分享連結被登入流程導走時先記下，進入主畫面後由 PushHandler 開啟
+      defer: (location) => ref.read(pendingRouteProvider).target = location,
       loggedIn: ref.read(authRepositoryProvider).currentUser != null,
       profile: ref.read(myProfileProvider),
       // 模式讀取中或失敗時視為客人模式
@@ -161,6 +165,11 @@ GoRouter router(Ref ref) {
             MerchantBookingDetailView(bookingId: state.pathParameters['id']!),
       ),
       GoRoute(
+        path: '/s/:shareCode',
+        builder: (_, state) =>
+            ShareLinkView(shareCode: state.pathParameters['shareCode']!),
+      ),
+      GoRoute(
         path: '/shops/:shopId',
         builder: (_, state) =>
             ShopPageView(shopId: state.pathParameters['shopId']!),
@@ -258,8 +267,11 @@ GoRouter router(Ref ref) {
 /// - 已登入、資料完整，但在 / 、/login（含 S02a、S02b）、/onboarding → 目前模式的首頁
 /// - 客人模式的分頁（首頁、我的預約）與店家模式的分頁（今日、預約）
 ///   依目前模式互相導向；共用的對話、設定與店家設定畫面不受影響
-String? _redirect({
+/// - 分享連結 `/s/:shareCode` 因上述原因被導走時，呼叫 [defer] 記下，完成後再開啟（docs/09 §4.3）
+@visibleForTesting
+String? appRedirect({
   required String location,
+  required void Function(String location) defer,
   required bool loggedIn,
   required AsyncValue<Profile?> profile,
   required AppMode mode,
@@ -269,17 +281,25 @@ String? _redirect({
     Routes.loginVerify,
     Routes.loginResetPassword,
   };
+  // 登入流程要把使用者導走時，分享連結先記下來
+  String away(String target) {
+    if (location.startsWith(Routes.shareLinkPrefix)) defer(location);
+    return target;
+  }
+
   if (!loggedIn) {
-    return loggedOutRoutes.contains(location) ? null : Routes.login;
+    return loggedOutRoutes.contains(location) ? null : away(Routes.login);
   }
 
   final current = profile.value;
-  if (current == null) return location == Routes.splash ? null : Routes.splash;
+  if (current == null) {
+    return location == Routes.splash ? null : away(Routes.splash);
+  }
 
   if (current.needsOnboarding) {
     return location == Routes.onboardingProfile
         ? null
-        : Routes.onboardingProfile;
+        : away(Routes.onboardingProfile);
   }
 
   final modeHome = mode == AppMode.merchant

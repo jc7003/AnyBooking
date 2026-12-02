@@ -735,5 +735,8 @@
   "chatHideConfirm": "移除",
   "chatHidden": "已移除對話",
   "settingsTestCrash": "傳送測試當機（開發版）",
-  "settingsTerms": "服務條款"
+  "settingsTerms": "服務條款",
+  "shareLinkNotFoundTitle": "找不到這家店",
+  "shareLinkNotFoundMessage": "連結可能有誤，或店家目前沒有開放預約。",
+  "shareLinkGoHome": "回到首頁"
 }

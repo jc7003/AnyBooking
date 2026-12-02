@@ -2313,6 +2313,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'服務條款'**
   String get settingsTerms;
+
+  /// No description provided for @shareLinkNotFoundTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到這家店'**
+  String get shareLinkNotFoundTitle;
+
+  /// No description provided for @shareLinkNotFoundMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'連結可能有誤，或店家目前沒有開放預約。'**
+  String get shareLinkNotFoundMessage;
+
+  /// No description provided for @shareLinkGoHome.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到首頁'**
+  String get shareLinkGoHome;
 }
 
 class _AppLocalizationsDelegate

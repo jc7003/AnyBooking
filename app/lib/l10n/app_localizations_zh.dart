@@ -1208,4 +1208,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTerms => '服務條款';
+
+  @override
+  String get shareLinkNotFoundTitle => '找不到這家店';
+
+  @override
+  String get shareLinkNotFoundMessage => '連結可能有誤，或店家目前沒有開放預約。';
+
+  @override
+  String get shareLinkGoHome => '回到首頁';
 }
