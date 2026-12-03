@@ -132,6 +132,8 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 | Apple 登入 | `sign_in_with_apple` |
 | Google 登入 | `google_sign_in` |
 | QR Code | `qr_flutter` |
+| 系統分享選單 | `share_plus`（M11 分享連結與圖片） |
+| 儲存圖片到相簿 | `gal`（M11 儲存 QR Code） |
 | 開啟地圖導航、撥號 | `url_launcher` |
 | 當機回報、事件分析 | `firebase_crashlytics`、`firebase_analytics`（§9） |
 

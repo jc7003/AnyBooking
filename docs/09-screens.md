@@ -155,7 +155,7 @@
 - 目前模式存在**手機本地**（`shared_preferences`），不同帳號登入時重設為客人模式；沒有店家的帳號一律為客人模式
 - S07 設定：
   - 客人模式：「切換為店家」→ 沒有店家時進入 M01，有店家時切換並導向 `/merchant/today`
-  - 店家模式：「切換為客人」→ 導向 `/home`；另有「店家管理」區塊：店家資料（M05）、服務項目（M06）、營業時間（M07）、預約規則（M08）。請假見 §3.8、封鎖名單見 §3.7；分享在之後的任務加入
+  - 店家模式：「切換為客人」→ 導向 `/home`；另有「店家管理」區塊：店家資料（M05）、服務項目（M06）、營業時間（M07）、預約規則（M08）。請假見 §3.8、封鎖名單見 §3.7、分享店家見 §3.14
 - 底部導覽列依模式顯示（§1）；「對話」「設定」兩種模式共用
 
 ### 3.5 M07 營業時間儲存
@@ -264,6 +264,18 @@
 - Google／Apple 登入的帳號也可以用這個流程設定密碼，之後可用 Email + 密碼登入
 - 雲端的「Reset Password」Email 範本使用 `{{ .Token }}`（範本存在 `supabase/templates/recovery.html`，貼到 Dashboard）
 
+### 3.14 M11 分享店家（8.3）
+
+- 入口：S07 店家模式「店家管理」區塊的「分享店家」
+- 內容：
+  - **QR Code 卡片**：店名、QR Code（內容為 `https://anybooking.page/s/<share_code>`）、網址、「掃描 QR Code，在 AnyBooking 預約」。這張卡片就是 [分享圖片]、[儲存圖片] 輸出的圖片
+  - 網址列與 [複製]：複製到剪貼簿，顯示「已複製連結」
+  - [分享連結]：系統分享選單，文字為「在 AnyBooking 預約 <店名>：<網址>」
+  - [分享圖片]：系統分享選單，分享 QR Code 卡片的 PNG
+  - [儲存圖片]：存到手機相簿（相簿名稱 AnyBooking），顯示「已儲存到相簿」；失敗顯示「無法儲存圖片」
+- 店家尚未公開時，頁面上方提示「店家尚未公開，客人打開連結會看到『找不到這家店』」，仍可以分享（方便先準備）
+- 套件：`share_plus`（分享選單）、`gal`（存到相簿；Android 10 以上不需要權限，Android 9 以下需要儲存權限）
+
 ## 4. 網站（/web）
 
 | 路徑 | 內容 |
@@ -289,6 +301,13 @@
 - `<meta name="robots" content="noindex">`：內容由 JavaScript 載入，不讓搜尋引擎收錄空殼；OG 標籤使用固定文字（「在 AnyBooking 預約」），之後需要依店家顯示預覽再考慮 Cloudflare Pages Functions
 - 已安裝 App 的人點連結會直接開啟 App（Android App Links），不會看到這頁；App 端的處理在 8.3（§4.3）
 
+### 4.2 Deep link 驗證檔
+
+- `/.well-known/assetlinks.json`：`com.jc7003.anybooking` 與 `com.jc7003.anybooking.dev` 兩個 package，填上傳金鑰（`app/android/keystore.jks`）的 SHA-256 指紋
+  - 上架後 Google Play 會以「應用程式簽署金鑰」重新簽章，**8.8 上傳後要把 Play Console 顯示的 SHA-256 加進同一個陣列**，否則從 Play 安裝的 App 無法驗證
+- `/.well-known/apple-app-site-association`：需要 Apple Developer 的 Team ID，延後到申請 Apple Developer 之後
+- `web/_headers` 讓 `/.well-known/*` 回應 `Content-Type: application/json`
+
 ### 4.3 App 開啟分享連結（8.3）
 
 - Android：`MainActivity` 宣告 `autoVerify` 的 intent-filter（`https://anybooking.page`，`pathPrefix="/s/"`），dev／prod 兩個 flavor 都有，以 §4.2 的 `assetlinks.json` 驗證
@@ -296,10 +315,3 @@
 - App 路由 `/s/:shareCode`：以分享碼查詢已公開的店家，找到後回到目前模式的首頁並開啟 C03 店家頁（返回時回到首頁）；找不到或未公開顯示「找不到這家店」與 [回到首頁]
 - 尚未登入、個人資料讀取中或尚未完成 S03 時：先記住這個連結，完成登入流程、進入首頁後再開啟（與推播開啟畫面的做法相同，[07 §2.2](07-notifications-calendar.md)）
 - 店家模式也可以開啟，看到的是客人視角的店家頁
-
-### 4.2 Deep link 驗證檔
-
-- `/.well-known/assetlinks.json`：`com.jc7003.anybooking` 與 `com.jc7003.anybooking.dev` 兩個 package，填上傳金鑰（`app/android/keystore.jks`）的 SHA-256 指紋
-  - 上架後 Google Play 會以「應用程式簽署金鑰」重新簽章，**8.8 上傳後要把 Play Console 顯示的 SHA-256 加進同一個陣列**，否則從 Play 安裝的 App 無法驗證
-- `/.well-known/apple-app-site-association`：需要 Apple Developer 的 Team ID，延後到申請 Apple Developer 之後
-- `web/_headers` 讓 `/.well-known/*` 回應 `Content-Type: application/json`
