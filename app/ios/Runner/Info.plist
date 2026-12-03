@@ -68,5 +68,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>將店家的 QR Code 圖片儲存到相簿。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>將店家的 QR Code 圖片儲存到 AnyBooking 相簿。</string>
 </dict>
 </plist>
