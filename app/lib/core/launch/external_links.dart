@@ -19,6 +19,10 @@ abstract interface class ExternalLinks {
 abstract final class WebsiteLinks {
   static final privacy = Uri.https('anybooking.page', '/privacy');
   static final terms = Uri.https('anybooking.page', '/terms');
+
+  /// 店家分享連結（docs/01 §8）
+  static String shareLink(String shareCode) =>
+      Uri.https('anybooking.page', '/s/$shareCode').toString();
 }
 
 class UrlLauncherLinks implements ExternalLinks {
