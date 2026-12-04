@@ -305,13 +305,15 @@
 
 - `/.well-known/assetlinks.json`：`com.jc7003.anybooking` 與 `com.jc7003.anybooking.dev` 兩個 package，填上傳金鑰（`app/android/keystore.jks`）的 SHA-256 指紋
   - 上架後 Google Play 會以「應用程式簽署金鑰」重新簽章，**8.8 上傳後要把 Play Console 顯示的 SHA-256 加進同一個陣列**，否則從 Play 安裝的 App 無法驗證
-- `/.well-known/apple-app-site-association`：需要 Apple Developer 的 Team ID，延後到申請 Apple Developer 之後
+- `/.well-known/apple-app-site-association`（沒有副檔名）：Team ID `J3UG76T5P5`，App ID `J3UG76T5P5.com.jc7003.anybooking`，以及之後 iOS dev flavor 用的 `J3UG76T5P5.com.jc7003.anybooking.dev`，路徑只有 `/s/*`
+  - Apple 透過自己的 CDN 讀取這個檔案（不是手機直接讀），網站更新後可能要等一段時間才生效
 - `web/_headers` 讓 `/.well-known/*` 回應 `Content-Type: application/json`
 
 ### 4.3 App 開啟分享連結（8.3）
 
 - Android：`MainActivity` 宣告 `autoVerify` 的 intent-filter（`https://anybooking.page`，`pathPrefix="/s/"`），dev／prod 兩個 flavor 都有，以 §4.2 的 `assetlinks.json` 驗證
   - 網站的 [在 App 中開啟] 只指定正式版 package；dev 版用 `adb shell am start -a android.intent.action.VIEW -d <網址> com.jc7003.anybooking.dev` 或直接點連結測試
+- iOS：`Runner.entitlements` 宣告 Associated Domains `applinks:anybooking.page`（Universal Links），以 §4.2 的 `apple-app-site-association` 驗證；App ID 要開啟 Associated Domains 功能（Xcode 自動簽章時會一併設定）。網址由 Flutter 交給 go_router，與 Android 相同
 - App 路由 `/s/:shareCode`：以分享碼查詢已公開的店家，找到後回到目前模式的首頁並開啟 C03 店家頁（返回時回到首頁）；找不到或未公開顯示「找不到這家店」與 [回到首頁]
 - 尚未登入、個人資料讀取中或尚未完成 S03 時：先記住這個連結，完成登入流程、進入首頁後再開啟（與推播開啟畫面的做法相同，[07 §2.2](07-notifications-calendar.md)）
 - 店家模式也可以開啟，看到的是客人視角的店家頁
