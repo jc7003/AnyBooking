@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "J3UG76T5P5.com.jc7003.anybooking",
+          "J3UG76T5P5.com.jc7003.anybooking.dev"
+        ],
+        "components": [
+          { "/": "/s/*", "comment": "店家分享頁（docs/09 §4.2）" }
+        ]
+      }
+    ]
+  }
+}
