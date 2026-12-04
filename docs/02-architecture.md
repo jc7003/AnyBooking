@@ -247,12 +247,17 @@ View ──呼叫方法──▶ ViewModel ──▶ Repository ──▶ Supaba
 
 ## 12. App 圖示、啟動畫面與商店素材
 
-- 設計與網站圖示（`web/assets/icon.svg`）相同：月曆加打勾，白色圖形、主色 `#2F6F73` 底
+- 設計與網站圖示（`web/assets/icon.svg`）相同：月曆加打勾，白色圖形、主色底（顏色見下方）
 - 所有圖片由 `tool/brand/generate.py`（Python + Pillow）產生，改設計只要改腳本重跑；不使用額外的 Flutter 套件
 - Android 圖示
   - 自適應圖示（Android 8+）：`mipmap-anydpi-v26/ic_launcher.xml`，前景白色圖形（在 108dp 中的 66dp 安全範圍內）、背景色 `@color/ic_launcher_background`，含單色圖示（Android 13 主題圖示）
   - Android 7 以下使用 `mipmap-*/ic_launcher.png`
   - **dev flavor 背景改為橘色 `#C2671F`**（`src/dev/res` 覆蓋背景色與舊版圖示），同一支手機裝兩個版本時容易分辨
+- **Android 用 Flutter 實際產生的配色**：App 主題是 `ColorScheme.fromSeed(#2F6F73)`，算出的主色是 `#00696E`、背景色淺色 `#F4FAFA`／深色 `#0E1415`，與種子色不同
+  - 啟動畫面與自適應圖示背景、Android 7 以下的舊版圖示：`#00696E`
+  - 視窗底色（`NormalTheme` 的 `windowBackground`）與底部導覽列：背景色（`values/colors.xml`、`values-night/colors.xml` 的 `app_surface`），避免啟動或轉場時閃白或閃黑
+  - 網站、商店圖示（`store/google-play/`）維持 `#2F6F73`
+  - 改了 `theme.dart` 的 `_seedColor` 時，要重新計算並更新 Android 的 `colors.xml`
 - 啟動畫面：主色底、中間白色圖形，淺色與深色模式相同
   - Android 12+：系統啟動畫面（`values-v31`、`values-night-v31` 的 `windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`）
   - Android 11 以下：`launch_background.xml`（底色 + 置中圖形）
