@@ -11,6 +11,7 @@ import '../features/auth/ui/reset_password/reset_password_view.dart';
 import '../features/auth/ui/verify_email/verify_email_view.dart';
 import '../features/booking/domain/booking_draft.dart';
 import '../features/explore/ui/share_link/share_link_view.dart';
+import '../features/shop/ui/share/share_shop_view.dart';
 import '../features/booking/ui/confirm/confirm_booking_view.dart';
 import '../features/booking/ui/detail/booking_detail_view.dart';
 import '../features/booking/ui/merchant/detail/merchant_booking_detail_view.dart';
@@ -122,6 +123,10 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.merchantBlocks,
         builder: (_, _) => const BlocksView(),
+      ),
+      GoRoute(
+        path: Routes.merchantShare,
+        builder: (_, _) => const ShareShopView(),
       ),
       GoRoute(
         path: Routes.merchantTimeOff,

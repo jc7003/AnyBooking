@@ -738,5 +738,26 @@
   "settingsTerms": "服務條款",
   "shareLinkNotFoundTitle": "找不到這家店",
   "shareLinkNotFoundMessage": "連結可能有誤，或店家目前沒有開放預約。",
-  "shareLinkGoHome": "回到首頁"
+  "shareLinkGoHome": "回到首頁",
+  "shareShopTitle": "分享店家",
+  "shareShopUnpublished": "店家尚未公開，客人打開連結會看到「找不到這家店」",
+  "shareShopCardCaption": "掃描 QR Code，在 AnyBooking 預約",
+  "shareShopCopy": "複製",
+  "shareShopCopied": "已複製連結",
+  "shareShopShareLink": "分享連結",
+  "shareShopShareImage": "分享圖片",
+  "shareShopSaveImage": "儲存圖片",
+  "shareShopSaved": "已儲存到相簿",
+  "shareShopSaveFailed": "無法儲存圖片",
+  "shareShopMessage": "在 AnyBooking 預約 {name}：{link}",
+  "@shareShopMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  }
 }

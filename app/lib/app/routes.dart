@@ -36,6 +36,9 @@ abstract final class Routes {
   static const merchantTimeOff = '/merchant/time-off';
   static const merchantTimeOffNew = '/merchant/time-off/new';
 
+  /// M11 分享店家
+  static const merchantShare = '/merchant/share';
+
   /// C03 店家頁
   static String shop(String shopId) => '/shops/$shopId';
 

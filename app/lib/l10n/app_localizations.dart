@@ -2331,6 +2331,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'回到首頁'**
   String get shareLinkGoHome;
+
+  /// No description provided for @shareShopTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享店家'**
+  String get shareShopTitle;
+
+  /// No description provided for @shareShopUnpublished.
+  ///
+  /// In zh, this message translates to:
+  /// **'店家尚未公開，客人打開連結會看到「找不到這家店」'**
+  String get shareShopUnpublished;
+
+  /// No description provided for @shareShopCardCaption.
+  ///
+  /// In zh, this message translates to:
+  /// **'掃描 QR Code，在 AnyBooking 預約'**
+  String get shareShopCardCaption;
+
+  /// No description provided for @shareShopCopy.
+  ///
+  /// In zh, this message translates to:
+  /// **'複製'**
+  String get shareShopCopy;
+
+  /// No description provided for @shareShopCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'已複製連結'**
+  String get shareShopCopied;
+
+  /// No description provided for @shareShopShareLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享連結'**
+  String get shareShopShareLink;
+
+  /// No description provided for @shareShopShareImage.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享圖片'**
+  String get shareShopShareImage;
+
+  /// No description provided for @shareShopSaveImage.
+  ///
+  /// In zh, this message translates to:
+  /// **'儲存圖片'**
+  String get shareShopSaveImage;
+
+  /// No description provided for @shareShopSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已儲存到相簿'**
+  String get shareShopSaved;
+
+  /// No description provided for @shareShopSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'無法儲存圖片'**
+  String get shareShopSaveFailed;
+
+  /// No description provided for @shareShopMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'在 AnyBooking 預約 {name}：{link}'**
+  String shareShopMessage(String name, String link);
 }
 
 class _AppLocalizationsDelegate

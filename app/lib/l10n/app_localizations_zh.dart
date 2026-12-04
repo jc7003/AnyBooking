@@ -1217,4 +1217,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareLinkGoHome => '回到首頁';
+
+  @override
+  String get shareShopTitle => '分享店家';
+
+  @override
+  String get shareShopUnpublished => '店家尚未公開，客人打開連結會看到「找不到這家店」';
+
+  @override
+  String get shareShopCardCaption => '掃描 QR Code，在 AnyBooking 預約';
+
+  @override
+  String get shareShopCopy => '複製';
+
+  @override
+  String get shareShopCopied => '已複製連結';
+
+  @override
+  String get shareShopShareLink => '分享連結';
+
+  @override
+  String get shareShopShareImage => '分享圖片';
+
+  @override
+  String get shareShopSaveImage => '儲存圖片';
+
+  @override
+  String get shareShopSaved => '已儲存到相簿';
+
+  @override
+  String get shareShopSaveFailed => '無法儲存圖片';
+
+  @override
+  String shareShopMessage(String name, String link) {
+    return '在 AnyBooking 預約 $name：$link';
+  }
 }

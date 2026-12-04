@@ -148,6 +148,12 @@ class SettingsView extends ConsumerWidget {
               ),
             ),
             item(
+              Icons.qr_code_2,
+              l10n.shareShopTitle,
+              key: const Key('settings.merchantShare'),
+              onTap: () => context.push(Routes.merchantShare),
+            ),
+            item(
               Icons.storefront_outlined,
               l10n.shopProfileTitle,
               key: const Key('settings.merchantProfile'),
