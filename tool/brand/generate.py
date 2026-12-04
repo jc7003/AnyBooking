@@ -17,7 +17,8 @@ ANDROID = ROOT / "app/android/app/src"
 IOS_ICONS = ROOT / "app/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 STORE = ROOT / "store/google-play"
 
-BRAND = (0x2F, 0x6F, 0x73)  # 主色，與 App 主題、網站一致
+BRAND = (0x2F, 0x6F, 0x73)  # 主色（App 主題的種子色），網站與商店素材使用
+ANDROID_BRAND = (0x00, 0x69, 0x6E)  # Flutter 由種子色算出的主色，Android 圖示使用（docs/02 §12）
 DEV = (0xC2, 0x67, 0x1F)  # dev flavor 圖示背景
 WHITE = (255, 255, 255)
 SS = 4  # 超取樣倍數
@@ -92,7 +93,7 @@ def android_icons():
         save(fg, ANDROID / f"main/res/mipmap-{name}/ic_launcher_foreground.png")
         save(fg, ANDROID / f"main/res/mipmap-{name}/ic_launcher_monochrome.png")
         # Android 7 以下的圖示：48dp 圓角方形
-        for flavor_dir, color in (("main", BRAND), ("dev", DEV)):
+        for flavor_dir, color in (("main", ANDROID_BRAND), ("dev", DEV)):
             legacy = render(round(48 * scale), color, 0.5, rounded=0.22, margin=1 / 24)
             save(legacy, ANDROID / f"{flavor_dir}/res/mipmap-{name}/ic_launcher.png")
         # Android 11 以下啟動畫面中間的圖形：96dp

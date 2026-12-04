@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 品牌主色（docs/02 §12）：圖示背景與啟動畫面底色 -->
-    <color name="ic_launcher_background">#2F6F73</color>
-    <color name="splash_background">#2F6F73</color>
+    <!-- 與 Flutter 實際配色一致（docs/02 §12）：ColorScheme.fromSeed(#2F6F73) 算出的主色 -->
+    <color name="ic_launcher_background">#00696E</color>
+    <color name="splash_background">#00696E</color>
+    <!-- Flutter 淺色背景色（surface）：視窗底色與底部導覽列 -->
+    <color name="app_surface">#F4FAFA</color>
 </resources>
