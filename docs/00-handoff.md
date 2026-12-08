@@ -1,5 +1,7 @@
 # 00 交接紀錄（2026-11-11）
 
+> **專案狀態（2026-12-08）**：已停止上架與銷售，轉為個人作品集。M1～M8.5 已完成；M8 剩下的 8.6～8.8 與 M9 試營運不再進行（見 `docs/10`）。作品集說明見根目錄的 `README.md`／`README.zh-TW.md`。
+
 > 本專案的規劃是在 claude.ai 的一段對話中完成的。這份文件整理該對話的結論、重要取捨與目前進度，讓之後在 Claude Code CLI 的開發可以直接接手。
 > 規則的細節以 `docs/01`～`docs/11` 為準；本文件只說明「為什麼這樣決定」與「現在做到哪」。
 
@@ -58,8 +60,9 @@ AnyBooking：讓客人向店家（初期以理髮師為主）預約時段的 Flu
 - [x] Google Play Console 開發者帳號
 - [x] Firebase 專案 `anybooking`
 - [x] Supabase 專案 `anybooking-dev`、Bundle ID
-- [ ] M0 其餘準備工作：Xcode 升級（iOS 用）、Apple Developer（皆延後）
-- [ ] M1 之後的開發：照 `docs/10-dev-tasks.md` 依序進行
+- [x] Apple Developer Program（2026-12-04 開通；iOS 只完成 Universal Links，其餘 iOS 項目隨專案轉為作品集不再進行）
+- [x] M1～M8.5 開發（照 `docs/10-dev-tasks.md`）
+- 2026-12-08 停止上架，轉為作品集：8.6～8.8、M9 不做
 
 ## 6. 時程預估
 

@@ -2,6 +2,8 @@
 
 > 每個任務的大小，都是「一次交給 AI、一個 PR 或一組 commit 可以完成」。依序進行，前一個里程碑完成前不要開始下一個。
 > 任務完成後，在此文件把 `[ ]` 改成 `[x]`，並一起 commit。
+>
+> **2026-12-08**：專案停止上架，轉為作品集。標示「不做（轉為作品集）」的項目不再進行。
 > M2 的每張表在建立的 migration 中就開啟 RLS 並加上「只涉及該表」的 policy 與測試；需要跨表判斷的 policy 在 2.8 補上。
 
 ## M0 準備（你自己做，不寫程式）
@@ -111,9 +113,9 @@
 | [x] 8.3 | App：deep link 處理（App Links intent-filter、`/s/:shareCode` → 店家頁）、M11 分享與 QR Code | 點連結可以直接開啟 App（2026-12-02 Android dev 版驗證通過；M11 待真機確認分享與儲存圖片） |
 | [x] 8.4 | 刪除帳號：`_delete_account` + Edge Function `delete-account`（需 Email 驗證碼，伺服器檢查 JWT `amr`）+ S09 | 刪除後對方看到「已刪除的使用者」；沒有剛驗證過驗證碼的 session 無法刪除（Android 已於 2026-11-23 通過） |
 | [x] 8.5 | Crashlytics、基本事件分析 | Android 測試當機已出現在 Firebase Crashlytics（2026-11-24） |
-| 8.6 | App 圖示、啟動畫面、商店截圖與說明 | — |
-| 8.7 | 建立 prod 環境（Supabase 區域 Tokyo、先用免費方案；Firebase prod App），套用 migration | — |
-| 8.8 | TestFlight、Google Play 封閉測試 | 測試人員可以安裝 |
+| 8.6 | App 圖示、啟動畫面、商店截圖與說明 | —（不做：轉為作品集） |
+| 8.7 | 建立 prod 環境（Supabase 區域 Tokyo、先用免費方案；Firebase prod App），套用 migration | —（不做：轉為作品集） |
+| 8.8 | TestFlight、Google Play 封閉測試 | 測試人員可以安裝（不做：轉為作品集） |
 
 ## 優化項目
 
@@ -128,7 +130,7 @@
 | [x] O5 | S07「通知」設定頁 | 目前 S07 的「通知」只顯示「即將推出」。使用者選 (a)：只顯示系統通知權限狀態＋[開啟通知]／[前往系統設定]（不需改資料庫），見 09 §3.12、07 §2.4。(b) 依類型開關（偏好存在資料庫、由 `send-push` 判斷）留待之後 |
 | [x] O6 | 忘記密碼 | S02 [忘記密碼？] → S02b（09 §3.13）：寄 6 位數驗證碼，輸入驗證碼與新密碼後重設並登入；Reset Password 範本改用 `{{ .Token }}` |
 
-## M9 試營運
+## M9 試營運（不做：轉為作品集）
 
 - [ ] 試營運前把 prod 的 Supabase 升級為 Pro（[02 §6](02-architecture.md)）
 - [ ] 找 2～3 位理髮師與他們的熟客實際使用 2～4 週
